@@ -1671,42 +1671,6 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     });
   }
 
-  /* Copiar código: un solo oyente en el documento (fase de captura) en vez de uno por botón, así
-     sigue funcionando aunque otro script clone o reemplace el mensaje, y también si algo
-     transparente queda encima del botón. En la consola (F12) sale "[BTS] copiar: ...". */
-  function copiarCodigo(bt) {
-    var cb = bt.closest ? bt.closest('.codebox') : null;
-    var f = cb && (cb.querySelector('code') || cb.querySelector('pre') || cb.querySelector('dd'));
-    if (!f) { try { console.log('[BTS] copiar: no encuentro el código'); } catch (e) {} return; }
-    var txt = (f.innerText || f.textContent || '').replace(/ /g, ' ');
-    var base = bt.getAttribute('data-bts-txt') || bt.textContent;
-    bt.setAttribute('data-bts-txt', base);
-    var vuelve = function () { setTimeout(function () { bt.textContent = base; }, 1800); };
-    var bien = function (via) { try { console.log('[BTS] copiar: ok (' + via + '), ' + txt.length + ' caracteres'); } catch (e) {} bt.textContent = '¡Copiado!'; vuelve(); };
-    var mal = function () {
-      try { console.log('[BTS] copiar: el navegador no dejó copiar; se selecciona el texto'); } catch (e) {}
-      try { var r = document.createRange(); r.selectNodeContents(f); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
-      bt.textContent = 'Texto seleccionado: Ctrl+C'; vuelve();
-    };
-    var viaTextarea = function () { if (copiaViejo(txt)) bien('textarea'); else mal(); };
-    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
-      navigator.clipboard.writeText(txt).then(function () { bien('clipboard'); }, viaTextarea);
-    } else viaTextarea();
-  }
-  if (!window.__btsCopiarCodigo) {
-    window.__btsCopiarCodigo = true;
-    document.addEventListener('click', function (e) {
-      var t = e.target && e.target.closest ? e.target.closest('.rcode__btn') : null;
-      if (!t && e.target && e.target.closest && !e.target.closest('a, button, input, select, textarea, label') && document.elementsFromPoint) {
-        var pila = document.elementsFromPoint(e.clientX, e.clientY);
-        for (var i = 0; i < pila.length; i++) { if (pila[i].classList && pila[i].classList.contains('rcode__btn')) { t = pila[i]; break; } }
-      }
-      if (!t) return;
-      e.preventDefault(); e.stopPropagation();
-      copiarCodigo(t);
-    }, true);
-  }
-
   /* Cajas [code]: barra "CÓDIGO: / COPIAR CÓDIGO" y, si justo antes hay un título en negrita
      ([b]Físico[/b]), ese título pasa a estilo de encabezado. */
   function cajasCodigo() {
@@ -1720,6 +1684,12 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       var head = document.createElement('div'); head.className = 'rcode__head';
       var lb = document.createElement('span'); lb.textContent = 'Código:';
       var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'rcode__btn'; bt.textContent = 'Copiar código';
+      bt.addEventListener('click', function () {
+        var txt = (fuente.innerText || fuente.textContent || '').replace(/\u00a0/g, ' ');
+        var ok = function () { bt.textContent = '¡Copiado!'; setTimeout(function () { bt.textContent = 'Copiar código'; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { copiaViejo(txt); ok(); });
+        else { copiaViejo(txt); ok(); }
+      });
       head.appendChild(lb); head.appendChild(bt);
       cb.insertBefore(head, cb.firstChild);
       cb.classList.add('rcode');
@@ -1730,8 +1700,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   }
   function copiaViejo(t) {
     var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
-    var ok = false; document.body.appendChild(a); a.select(); try { a.setSelectionRange(0, a.value.length); ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(a);
-    return ok;
+    document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a);
   }
 
   /* ==========================================================================

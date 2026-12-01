@@ -7092,9 +7092,9 @@ html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky
 .burnts-section p { margin: 0 0 12px; font-size: 13px; line-height: 1.75; color: var(--burnthesky-white); text-align: justify; white-space: pre-line; }
 .burnts-section p:last-child { margin-bottom: 0; }
 /* imagen final del expediente (180x120), debajo de los datos extra: <div class="burnts-extra-img"><img src="..."></div> */
-.burnts-sheet .burnts-extra-img { margin: 18px 0 0; padding: 0; line-height: 0; white-space: normal; }
+.burnts-sheet .burnts-extra-img { margin: 18px 0 0; padding: 0; line-height: 0; white-space: normal; text-align: center; }
 .burnts-sheet .burnts-extra-img img {
-  display: block; width: 180px; max-width: 100%; height: 120px; object-fit: cover; margin: 0;
+  display: block; width: 180px; max-width: 100%; height: 120px; object-fit: cover; margin: 0 auto;
   border: 1px solid color-mix(in srgb, var(--burnts-acc) 35%, var(--burnthesky-line)); border-radius: var(--burnthesky-r-sm);
   box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
 }
