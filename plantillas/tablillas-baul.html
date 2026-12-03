@@ -1,0 +1,49 @@
+<!-- TABLILLAS DE BAÚL · para el baúl de cada personaje (el tema donde reúne su índice, sus enlaces y su moodboard).
+Estilos: secciones 91 y 92 de bts/outer-card.css. Pégalas en el modo código fuente / HTML del editor.
+No uses style="…": Foroactivo lo borra. Se pueden usar solas o juntas en el mismo mensaje.
+
+1) BAÚL ESTILO ÍNDICE  (.bbaul)
+   .bbaul__img imagen de 150x150 (cualquier imagen: se recorta al cuadrado) · .bbaul__tit nombre · .bbaul__sub alias, clase o lo que quieras en pequeño
+   .bbaul__txt frase corta (admite Enter) · .bbaul__nav enlaces (repite los <a>, ponles su URL en href)
+   Cualquier pieza se puede quitar. En el móvil la imagen pasa arriba y todo se centra.
+
+2) BAÚL ESTILO MOODBOARD  (.bmood)
+   Cuadrícula de imágenes de 150x150. Cada imagen es un <div class="bmood__it"> (repítelo tantas veces como quieras). Cualquier imagen, grande o pequeña,
+   se recorta para llenar el cuadrado. Al pasar el ratón por encima se oscurece y aparece, centrado:
+     <h4 class="bmood__tit"> título en negrita · <p class="bmood__sub"> subtítulo · <div class="bmood__txt"><p>…</p></div> texto con barra de desplazamiento
+   El texto solo aparece si lo rellenas: para no usarlo borra la línea del <div class="bmood__txt"> completa (o déjalo sin nada dentro, sin espacios ni Enter).
+   Lo mismo con el título y el subtítulo: si borras su línea, no se muestran. Un cuadrado sin <div class="bmood__ov"> es solo una imagen.
+   .bmood__cab es un rótulo opcional encima de la cuadrícula.
+-->
+
+
+<!-- ============================ 1) BAÚL ESTILO ÍNDICE ============================ -->
+<div class="bbaul">
+  <div class="bbaul__img"><img src="https://placehold.co/150" alt=""></div>
+  <div class="bbaul__main">
+    <h3 class="bbaul__tit">Nombre del personaje</h3>
+    <p class="bbaul__sub">Alias · Clase B · Rising</p>
+    <p class="bbaul__txt">Una frase corta que defina al personaje.</p>
+    <div class="bbaul__nav">
+      <a href="#">Expediente</a><a href="#">Relaciones</a><a href="#">Cronología</a><a href="#">Moodboard</a><a href="#">Tramas</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================ 2) BAÚL ESTILO MOODBOARD ============================ -->
+<div class="bmood">
+  <p class="bmood__cab">moodboard · nombre del personaje</p>
+  <div class="bmood__grid">
+    <div class="bmood__it"><img src="https://placehold.co/400x300" alt="">
+      <div class="bmood__ov"><h4 class="bmood__tit">Título</h4><p class="bmood__sub">Subtítulo</p><div class="bmood__txt"><p>Texto largo que aparece solo si lo rellenas. Si es más largo que el hueco, se desplaza con la rueda del ratón.</p></div></div>
+    </div>
+    <div class="bmood__it"><img src="https://placehold.co/150x400" alt="">
+      <div class="bmood__ov"><h4 class="bmood__tit">Solo título</h4><p class="bmood__sub">y subtítulo</p></div>
+    </div>
+    <div class="bmood__it"><img src="https://placehold.co/600" alt=""></div>
+    <div class="bmood__it"><img src="https://placehold.co/300x120" alt="">
+      <div class="bmood__ov"><h4 class="bmood__tit">Otro nombre</h4></div>
+    </div>
+  </div>
+</div>

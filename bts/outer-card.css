@@ -8035,15 +8035,15 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
    Escribir libre: los textos (clase …__txt) respetan Enter y líneas en blanco; los Enter que solo
    separan etiquetas se ignoran. Imágenes: cualquier tamaño, se recortan al hueco (object-fit: cover).
    ========================================================================== */
-:is(.big, .btw, .bphone, .bgos) { box-sizing: border-box; text-align: left; font-family: var(--burnthesky-ff-sans); line-height: 1.45; }
-:is(.big, .btw, .bphone, .bgos) *, :is(.big, .btw, .bphone, .bgos) *::before, :is(.big, .btw, .bphone, .bgos) *::after { box-sizing: border-box; white-space: normal; }
-:is(.big, .btw, .bphone, .bgos) :is(p, h3, h4) { margin: 0; padding: 0; background: none; border: 0; }
-:is(.big, .btw, .bphone, .bgos) br { display: none !important; }
-:is(.big, .btw, .bphone, .bgos) [class*="__txt"] { white-space: pre-line; }
-:is(.big, .btw, .bphone, .bgos) [class*="__txt"] br { display: inline !important; }
-:is(.big, .btw, .bphone, .bgos) img { display: block; max-width: none; border: 0; float: none; margin: 0; object-fit: cover; }
-:is(.big, .btw, .bphone, .bgos) a { color: inherit; font-weight: inherit; text-decoration: none; }
-:is(.big, .btw, .bphone, .bgos) i[class*="fa-"] { font-style: normal; line-height: 1; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) { box-sizing: border-box; text-align: left; font-family: var(--burnthesky-ff-sans); line-height: 1.45; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) *, :is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) *::before, :is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) *::after { box-sizing: border-box; white-space: normal; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) :is(p, h3, h4) { margin: 0; padding: 0; background: none; border: 0; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) br { display: none !important; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) [class*="__txt"] { white-space: pre-line; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) [class*="__txt"] br { display: inline !important; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) img { display: block; max-width: none; border: 0; float: none; margin: 0; object-fit: cover; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) a { color: inherit; font-weight: inherit; text-decoration: none; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) i[class*="fa-"] { font-style: normal; line-height: 1; }
 
 /* ---------- 87 · Perfil tipo Instagram ---------- */
 .big {
@@ -8189,7 +8189,70 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .bgos__input i:last-child { color: var(--bsoc-acc); }
 .bgos__nav { height: 5px; width: 34%; margin: 6px auto 8px; border-radius: 999px; background: #3a4244; }
 
+/* pantalla de inicio estática (opcional): al desplazar hacia abajo dentro del móvil aparece la app.
+   Estructura: .bgos__screen > .bgos__scroll > (.bgos__home + .bgos__app). Sin .bgos__scroll todo sigue como antes. */
+.bgos { --bgos-h: 560px; }
+.bgos__scroll { height: var(--bgos-h); overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.bgos__scroll::-webkit-scrollbar { display: none; }
+.bgos__scroll > * { scroll-snap-align: start; }
+.bgos__home { height: 100%; display: flex; flex-direction: column; background: radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--bsoc-acc) 13%, transparent), transparent 70%), #000; }
+.bgos__clock { margin-top: 56px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bgos__clock b { font-size: 58px; font-weight: 300; letter-spacing: -1px; line-height: 1; }
+.bgos__clock span { font-size: 13px; color: var(--bgs-mute); }
+.bgos__welcome { margin: auto 0; padding: 0 26px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.bgos__welcome span { font-size: 15px; color: var(--bgs-mute); letter-spacing: 1px; }
+.bgos__welcome b { font-size: 27px; font-weight: 600; line-height: 1.2; color: var(--bsoc-acc); overflow-wrap: anywhere; }
+.bgos__welcome small { margin-top: 8px; font-size: 11px; color: var(--bgs-mute); }
+.bgos__welcome small i { margin-right: 5px; color: var(--bsoc-acc); }
+.bgos__hint { padding: 0 0 18px; text-align: center; font-size: 11px; color: var(--bgs-mute); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bgos__hint i { animation: bgos-baja 1.8s ease-in-out infinite; }
+@keyframes bgos-baja { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(5px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bgos__hint i { animation: none; } }
+.bgos__app { min-height: 100%; display: flex; flex-direction: column; }
+
 @media (max-width: 520px) {
   .big__top { gap: 14px; } .big__ava { width: 72px; height: 72px; }
   .btw__post { padding: 10px 12px; }
 }
+
+/* ============================================================================
+   91-92 · TABLILLAS DE BAÚL: índice (.bbaul) y moodboard (.bmood)
+   Plantillas y manual en plantillas/tablillas-baul.html. Acento: --bsoc-acc (el rojo del foro por defecto).
+   ========================================================================== */
+.bbaul, .bmood {
+  --bsoc-acc: var(--burnthesky-red-vivid);
+  max-width: 100%; margin: 18px auto; color: var(--burnthesky-white);
+  background: var(--burnthesky-void-2); border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-lg);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .3), 0 0 50px color-mix(in srgb, var(--bsoc-acc) 8%, transparent);
+}
+
+/* ---------- 91 · Baúl estilo índice ---------- */
+.bbaul { --bbaul-w: 620px; --bbaul-img: 150px; max-width: var(--bbaul-w); display: flex; gap: 22px; align-items: flex-start; padding: 22px; overflow: hidden; }
+.bbaul__img { flex: none; width: var(--bbaul-img); height: var(--bbaul-img); padding: 5px; border: 1px solid var(--burnthesky-line-2); border-radius: var(--burnthesky-r-md); background: var(--burnthesky-void-3); }
+.bbaul__img img { width: 100%; height: 100%; border-radius: calc(var(--burnthesky-r-md) - 4px); filter: grayscale(.25); transition: filter var(--burnthesky-ease); }
+.bbaul:hover .bbaul__img img { filter: none; }
+.bbaul__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.bbaul__tit { font: 600 24px / 1.1 var(--burnthesky-ff-display); letter-spacing: -.3px; color: var(--burnthesky-white); overflow-wrap: anywhere; }
+.bbaul__sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--bsoc-acc); }
+.bbaul__txt { margin: 4px 0 2px; padding: 4px 0 4px 14px; border-left: 2px solid var(--bsoc-acc); font: italic 14px / 1.6 var(--burnthesky-ff-serif); color: var(--burnthesky-gray-lt); }
+.bbaul__nav { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--burnthesky-line); }
+.bbaul__nav a { padding: 2px 12px; border-left: 1px solid var(--burnthesky-line-2); font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--burnthesky-white); transition: color var(--burnthesky-ease); }
+.bbaul__nav a:first-child { padding-left: 0; border-left: 0; }
+.bbaul__nav a:hover { color: var(--bsoc-acc); }
+@media (max-width: 520px) { .bbaul { flex-direction: column; align-items: center; text-align: center; } .bbaul__txt { border-left: 0; padding-left: 0; } .bbaul__nav { justify-content: center; } }
+
+/* ---------- 92 · Baúl estilo moodboard ---------- */
+.bmood { --bmood-size: 150px; --bmood-gap: 6px; width: 100%; max-width: 680px; padding: 16px; text-align: center; }
+.bmood__cab { margin: 0 0 12px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--bsoc-acc); text-align: center; }
+.bmood__grid { display: grid; grid-template-columns: repeat(auto-fill, var(--bmood-size)); justify-content: center; gap: var(--bmood-gap); }
+.bmood__it { position: relative; width: var(--bmood-size); height: var(--bmood-size); overflow: hidden; border-radius: var(--burnthesky-r-sm); background: var(--burnthesky-void-3); }
+.bmood__it > img { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; transition: transform var(--burnthesky-ease), filter var(--burnthesky-ease); }
+.bmood__it:hover > img { transform: scale(1.08); filter: blur(2px) brightness(.45); }
+.bmood__ov { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px; text-align: center; opacity: 0; transition: opacity var(--burnthesky-ease); pointer-events: none; }
+.bmood__it:hover .bmood__ov, .bmood__it:focus-within .bmood__ov { opacity: 1; pointer-events: auto; }
+.bmood__tit { flex: none; width: 100%; font: 700 13px / 1.2 var(--burnthesky-ff-sans); color: #fff; text-align: center; overflow-wrap: anywhere; }
+.bmood__sub { flex: none; width: 100%; font-size: 10.5px; line-height: 1.3; color: var(--bsoc-acc); text-align: center; }
+.bmood__txt { flex: 0 1 auto; min-height: 0; max-height: 64px; width: 100%; margin-top: 3px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--bsoc-acc) transparent; font-size: 10.5px; line-height: 1.45; color: #e6e1e8; text-align: center; }
+.bmood__txt:empty { display: none; }
+.bmood .bmood__txt { white-space: normal; }
+.bmood .bmood__txt p { margin: 0; white-space: pre-line; }

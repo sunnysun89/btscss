@@ -26,7 +26,9 @@ NORMAS COMUNES
    Para separar días: <div class="bphone__day">Ayer</div>
 
 4) MÓVIL CON MENSAJERÍA CIFRADA  (.bgos)  estilo GrapheneOS: negro, plano, sin adornos
-   Misma estructura que el móvil normal, con .bgos__sys para avisos del sistema (código de seguridad, mensajes temporales…).
+   Pantalla de inicio con "Welcome, alias" (.bgos__home) y, al desplazar hacia abajo dentro del móvil, la mensajería (.bgos__app).
+   La mensajería es como la del móvil normal, con .bgos__sys para avisos del sistema (código de seguridad, mensajes temporales…).
+   Altura del móvil: variable --bgos-h (560px).
    .bgos__ava admite una imagen o solo la inicial del contacto. La app no tiene marca: pon el nombre que quieras en el chat.
 -->
 
@@ -114,24 +116,36 @@ y usar Enter.</p><span class="bphone__hr">22:39 <i class="fa-solid fa-check-doub
 </div>
 
 
-<!-- ============================ 4) MÓVIL CON MENSAJERÍA CIFRADA (estilo GrapheneOS) ============================ -->
+<!-- ============================ 4) MÓVIL CON MENSAJERÍA CIFRADA (estilo GrapheneOS) ============================
+Primero se ve la pantalla de inicio con "Welcome, alias"; al desplazar hacia abajo dentro del móvil aparece la mensajería.
+Cambia la hora, la fecha y el nombre/alias. Si no quieres pantalla de inicio, quita .bgos__scroll, .bgos__home y deja solo el contenido de .bgos__app. -->
 <div class="bgos">
   <div class="bgos__screen">
-    <div class="bgos__status"><span>22:41</span><span><i class="fa-solid fa-shield-halved"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div>
-    <div class="bgos__head">
-      <i class="fa-solid fa-chevron-left"></i>
-      <div class="bgos__ava">N</div>
-      <div><b class="bgos__name">Nombre del contacto</b><span class="bgos__st"><i class="fa-solid fa-lock"></i>cifrado de extremo a extremo</span></div>
-      <i class="fa-solid fa-ellipsis-vertical"></i>
-    </div>
-    <div class="bgos__chat">
-      <div class="bgos__sys"><i class="fa-solid fa-key"></i>Código de seguridad verificado<code>4F2A 91C7 03BE D8E1</code></div>
-      <div class="bgos__sys"><i class="fa-solid fa-hourglass-half"></i>Los mensajes desaparecen tras 1 hora</div>
-      <div class="bgos__m bgos__m--in"><p class="bgos__txt">Mensaje recibido.</p><span class="bgos__hr">22:38</span></div>
-      <div class="bgos__m bgos__m--out"><p class="bgos__txt">Mensaje enviado. Puede tener varias líneas
+    <div class="bgos__scroll">
+      <div class="bgos__home">
+        <div class="bgos__status"><span>22:41</span><span><i class="fa-solid fa-shield-halved"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div>
+        <div class="bgos__clock"><b>22:41</b><span>miércoles, 2 de diciembre</span></div>
+        <div class="bgos__welcome"><span>Welcome,</span><b>Nombre / alias del vigilante</b><small><i class="fa-solid fa-lock"></i>Dispositivo protegido</small></div>
+        <div class="bgos__hint">Desliza hacia abajo<i class="fa-solid fa-chevron-down"></i></div>
+      </div>
+      <div class="bgos__app">
+        <div class="bgos__status"><span>22:41</span><span><i class="fa-solid fa-shield-halved"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div>
+        <div class="bgos__head">
+          <i class="fa-solid fa-chevron-left"></i>
+          <div class="bgos__ava">N</div>
+          <div><b class="bgos__name">Nombre del contacto</b><span class="bgos__st"><i class="fa-solid fa-lock"></i>cifrado de extremo a extremo</span></div>
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </div>
+        <div class="bgos__chat">
+          <div class="bgos__sys"><i class="fa-solid fa-key"></i>Código de seguridad verificado<code>4F2A 91C7 03BE D8E1</code></div>
+          <div class="bgos__sys"><i class="fa-solid fa-hourglass-half"></i>Los mensajes desaparecen tras 1 hora</div>
+          <div class="bgos__m bgos__m--in"><p class="bgos__txt">Mensaje recibido.</p><span class="bgos__hr">22:38</span></div>
+          <div class="bgos__m bgos__m--out"><p class="bgos__txt">Mensaje enviado. Puede tener varias líneas
 y usar Enter.</p><span class="bgos__hr"><i class="fa-solid fa-hourglass-half"></i>59 min<i class="fa-solid fa-check-double"></i></span></div>
+        </div>
+        <div class="bgos__input"><i class="fa-solid fa-paperclip"></i><span>Mensaje cifrado</span><i class="fa-solid fa-paper-plane"></i></div>
+        <div class="bgos__nav"></div>
+      </div>
     </div>
-    <div class="bgos__input"><i class="fa-solid fa-paperclip"></i><span>Mensaje cifrado</span><i class="fa-solid fa-paper-plane"></i></div>
-    <div class="bgos__nav"></div>
   </div>
 </div>
