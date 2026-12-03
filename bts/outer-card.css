@@ -8063,6 +8063,23 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn--none { grid-row: 5; }
 }
 
+/* 86.2 Esquinas redondeadas del mural (#mural .rmuralinfo y .rmuralnav) y de los paneles .rmensual.
+   La tabla .rmuralinfo pasa a border-collapse:separate: con "collapse" el navegador ignora border-radius. */
+#mural .rmuralinfo { border-collapse: separate; border-spacing: 0; border-radius: var(--burnthesky-r-md); overflow: clip; }
+#mural .rmuralnav  { border-radius: var(--burnthesky-r-md); overflow: clip; }
+.rmensual__grupo   { border-radius: var(--burnthesky-r-md); overflow: clip; }
+
+/* 86.3 Subrayado de los enlaces de .rc3__chips: nace en el centro y crece hacia los lados al pasar el ratón */
+.rc3__chips a { position: relative; }
+.rc3__chips a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--burnthesky-red-vivid);
+  transform: scaleX(0); transform-origin: center;
+  transition: transform .35s cubic-bezier(.22, .61, .36, 1);
+  pointer-events: none;
+}
+.rc3__chips a:hover::after, .rc3__chips a:focus-visible::after { transform: scaleX(1); }
+
 /* ============================================================================
    87-90 · TABLILLAS GENÉRICAS: perfil tipo Instagram (.big), publicaciones tipo X (.btw),
    móvil con mensajería (.bphone) y móvil con mensajería cifrada (.bgos)
