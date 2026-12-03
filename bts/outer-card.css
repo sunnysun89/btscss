@@ -8037,6 +8037,32 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side { grid-row: 4; }
 }
 
+/* 86.1 Foro simple: el último mensaje y su autor pasan DEBAJO de los enlaces (.rc3__chips), en la columna de texto.
+   Así la imagen conserva siempre su tamaño, haya o no mensajes nuevos. .rc3__side pasa a display:contents para
+   que imagen, avatar y botones sean piezas sueltas de la rejilla: [avatar | texto | imagen]. */
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3 {
+  grid-template-columns: var(--burnthesky-idx-av) minmax(0, 1fr) var(--burnthesky-idx-side-w-simple);
+  grid-template-rows: auto auto auto auto auto; align-content: start;
+}
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__desc  { grid-column: 1 / span 2; grid-row: 2; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__chips { grid-column: 1 / span 2; grid-row: 3; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side  { display: contents; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__img   { grid-column: 3; grid-row: 2 / span 4; align-self: start; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__av    { grid-column: 1; grid-row: 4 / span 2; align-self: start; margin-top: 4px; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn { grid-column: 2; grid-row: 4; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn--user { grid-row: 5; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side.sin-av > .rc3__btn { grid-column: 1 / span 2; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn--none { grid-column: 1 / span 2 !important; grid-row: 4; }
+@media (max-width: 860px) {
+  .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3 { grid-template-columns: var(--burnthesky-idx-av) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto auto; }
+  .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__desc, .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__chips { grid-column: 1 / -1; }
+  .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__img { grid-column: 1 / -1; grid-row: 4; }
+  .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__av { grid-row: 5 / span 2; }
+  .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn { grid-row: 5; }
+  .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn--user { grid-row: 6; }
+  .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn--none { grid-row: 5; }
+}
+
 /* ============================================================================
    87-90 · TABLILLAS GENÉRICAS: perfil tipo Instagram (.big), publicaciones tipo X (.btw),
    móvil con mensajería (.bphone) y móvil con mensajería cifrada (.bgos)
