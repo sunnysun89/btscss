@@ -7584,6 +7584,24 @@ html[data-bts-tema="claro"] #page-header .navbar { background: rgba(255, 255, 25
 #page-header a.mainmenu[href*="mode=editprofile"]::before { content: "\f4ff"; }
 #page-header a.mainmenu.rail-registros::before { content: "\f07c"; }
 
+/* 68b.1 Barra lateral: se quitan Ambientación, Registros y FAQ (se ocultan con CSS, sin tocar el JS) y se igualan los
+   huecos: todos los botones miden lo mismo y se separan con --burnthesky-rail-gap, estén los que estén. */
+#page-header .navbar li:has(> a.mainmenu.rail-ambientacion),
+#page-header .navbar li:has(> a.mainmenu.rail-registros),
+#page-header .navbar li:has(> a.mainmenu[href*="/faq"]),
+#page-header a.mainmenu.rail-ambientacion, #page-header a.mainmenu.rail-registros, #page-header a.mainmenu[href*="/faq"] { display: none !important; }
+@media (min-width: 641px) {
+  :root { --burnthesky-rail-gap: 6px; --burnthesky-rail-btn-h: 40px; }
+  #page-header .navbar ul.linklist.navlinks { gap: var(--burnthesky-rail-gap) !important; }
+  #page-header .navbar ul.linklist.navlinks li { margin: 0 !important; padding: 0 !important; }
+  #page-header .navbar ul.linklist.navlinks li > a.mainmenu {
+    display: flex !important; align-items: center; justify-content: center;
+    height: var(--burnthesky-rail-btn-h); padding: 0 !important;
+  }
+  .bts-rail-tools { gap: var(--burnthesky-rail-gap); }
+  .bts-rail-btn { height: var(--burnthesky-rail-btn-h); }
+}
+
 /* 68c. Tema claro: textos comunes oscuros y mensajes claros; el título del banner se mantiene claro sobre la imagen */
 html[data-bts-tema="claro"] .post, html[data-bts-tema="claro"] .post.bg2, html[data-bts-tema="claro"] .post.row2 { background: var(--burnthesky-void-2) !important; }
 html[data-bts-tema="claro"] .post .inner, html[data-bts-tema="claro"] .post .rpostcontainer { background: transparent; }
