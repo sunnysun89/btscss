@@ -7996,11 +7996,18 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
    El título y los contadores ocupan toda la fila de arriba (antes quedaban en la columna del texto y los
    contadores acababan detrás de la imagen); debajo, texto y enlaces a la izquierda y la imagen a la derecha.
    El título baja a --burnthesky-fortitle-doble y solo se parte entre palabras, nunca dentro de una. */
-:root { --burnthesky-fortitle-doble: 18px; --burnthesky-idx-side-w-doble: 240px; }
+:root {
+  --burnthesky-fortitle-doble: 18px;
+  --burnthesky-idx-side-w-doble: 290px;   /* columna derecha (imagen + último mensaje) en foro doble */
+  --burnthesky-idx-img-h-doble:  170px;   /* alto de la imagen en foro doble (antes 84px) */
+  --burnthesky-idx-side-w-simple: 400px;  /* idem en foro simple */
+  --burnthesky-idx-img-h-simple:  190px;
+}
 .forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)) .rc3 {
   grid-template-columns: minmax(0, 1fr) var(--burnthesky-idx-side-w-doble);
   grid-template-rows: auto auto 1fr;
 }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3 { grid-template-columns: minmax(0, 1fr) var(--burnthesky-idx-side-w-simple); }
 .forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)) .rc3__head { grid-column: 1 / -1; flex-wrap: wrap; row-gap: 8px; }
 .forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)) .rc3__title {
   flex: 0 1 auto; min-width: 0; font-size: var(--burnthesky-fortitle-doble);
@@ -8010,6 +8017,10 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)) .rc3__desc  { grid-row: 2; }
 .forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)) .rc3__chips { grid-row: 3; align-self: start; }
 .forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)) .rc3__side  { grid-row: 2 / span 2; }
+/* imagen más grande y con más color: las zonas de rol deben destacar frente a las categorías de administración */
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rdoubleforum) .rc3__img { height: var(--burnthesky-idx-img-h-doble);  filter: grayscale(.35) brightness(.9); }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__img { height: var(--burnthesky-idx-img-h-simple); filter: grayscale(.35) brightness(.9); }
+.forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)):hover .rc3__img { filter: none; }
 /* apilado: el foro doble (medio ancho) antes que el simple */
 @media (max-width: 1100px) {
   .forabg ul.topiclist.forums > li.row.rc3-row:has(.rdoubleforum) .rc3 { grid-template-columns: minmax(0, 1fr); }
