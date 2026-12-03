@@ -8025,3 +8025,171 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side { grid-column: 1; }
   .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side { grid-row: 4; }
 }
+
+/* ============================================================================
+   87-90 · TABLILLAS GENÉRICAS: perfil tipo Instagram (.big), publicaciones tipo X (.btw),
+   móvil con mensajería (.bphone) y móvil con mensajería cifrada (.bgos)
+   Plantillas y manual en plantillas/tablillas-genericas.html. Cada una trae su propia paleta oscura
+   (no cambia con el tema claro del foro, como una captura de pantalla). El color de acento es el rojo
+   del foro: cámbialo en la variable --bsoc-acc de cada familia. Sin style="…" (Foroactivo lo borra).
+   Escribir libre: los textos (clase …__txt) respetan Enter y líneas en blanco; los Enter que solo
+   separan etiquetas se ignoran. Imágenes: cualquier tamaño, se recortan al hueco (object-fit: cover).
+   ========================================================================== */
+:is(.big, .btw, .bphone, .bgos) { box-sizing: border-box; text-align: left; font-family: var(--burnthesky-ff-sans); line-height: 1.45; }
+:is(.big, .btw, .bphone, .bgos) *, :is(.big, .btw, .bphone, .bgos) *::before, :is(.big, .btw, .bphone, .bgos) *::after { box-sizing: border-box; white-space: normal; }
+:is(.big, .btw, .bphone, .bgos) :is(p, h3, h4) { margin: 0; padding: 0; background: none; border: 0; }
+:is(.big, .btw, .bphone, .bgos) br { display: none !important; }
+:is(.big, .btw, .bphone, .bgos) [class*="__txt"] { white-space: pre-line; }
+:is(.big, .btw, .bphone, .bgos) [class*="__txt"] br { display: inline !important; }
+:is(.big, .btw, .bphone, .bgos) img { display: block; max-width: none; border: 0; float: none; margin: 0; object-fit: cover; }
+:is(.big, .btw, .bphone, .bgos) a { color: inherit; font-weight: inherit; text-decoration: none; }
+:is(.big, .btw, .bphone, .bgos) i[class*="fa-"] { font-style: normal; line-height: 1; }
+
+/* ---------- 87 · Perfil tipo Instagram ---------- */
+.big {
+  --bsoc-acc: var(--burnthesky-red-vivid); --big-w: 470px;
+  --big-bg: #101014; --big-bg2: #1b1b21; --big-line: #2c2c34; --big-tx: #f5f5f7; --big-mute: #a3a3ad;
+  max-width: var(--big-w); margin: 18px auto; overflow: hidden; background: var(--big-bg); color: var(--big-tx);
+  border: 1px solid var(--big-line); border-radius: var(--burnthesky-r-lg);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 0 50px color-mix(in srgb, var(--bsoc-acc) 8%, transparent);
+}
+.big__bar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--big-line); font-weight: 700; font-size: 15px; }
+.big__bar .fa-circle-check { color: #3897f0; font-size: 13px; }
+.big__top { display: flex; align-items: center; gap: 22px; padding: 18px 20px 6px; }
+.big__ava { flex: none; width: 86px; height: 86px; padding: 3px; border-radius: 50%; background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+.big__ava img { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--big-bg); }
+.big__stats { flex: 1; display: flex; justify-content: space-around; text-align: center; min-width: 0; }
+.big__stats > div { display: flex; flex-direction: column; align-items: center; font-size: 12.5px; color: var(--big-mute); }
+.big__stats b { font-size: 17px; color: var(--big-tx); }
+.big__info { padding: 8px 20px 4px; font-size: 13.5px; }
+.big__name { display: block; font-weight: 700; }
+.big__cat { display: block; color: var(--big-mute); font-size: 12.5px; }
+.big__txt { margin: 4px 0 0; }
+.big__link { display: block; margin-top: 2px; color: #7fb7ff; font-weight: 600; }
+.big__btns { display: flex; gap: 6px; padding: 12px 20px; }
+.big__btns > * { flex: 1; text-align: center; padding: 7px 8px; border-radius: 8px; background: var(--big-bg2); font-weight: 700; font-size: 13px; }
+.big__btns > :first-child { background: #3797f0; color: #fff; }
+.big__hl { display: flex; gap: 16px; padding: 4px 20px 14px; overflow-x: auto; scrollbar-width: none; }
+.big__hl::-webkit-scrollbar { display: none; }
+.big__hl > div { flex: none; width: 64px; text-align: center; font-size: 11.5px; }
+.big__hl img { width: 60px; height: 60px; margin: 0 auto 4px; border-radius: 50%; border: 2px solid var(--big-line); padding: 2px; background: var(--big-bg); }
+.big__hl span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.big__tabs { display: flex; border-top: 1px solid var(--big-line); }
+.big__tabs > * { flex: 1; text-align: center; padding: 11px 0; color: var(--big-mute); font-size: 16px; }
+.big__tabs > :first-child { color: var(--big-tx); box-shadow: inset 0 -2px 0 var(--big-tx); }
+.big__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.big__grid > * { aspect-ratio: 1 / 1; overflow: hidden; background: var(--big-bg2); position: relative; }
+.big__grid img { width: 100%; height: 100%; transition: transform var(--burnthesky-ease); }
+.big__grid > *:hover img { transform: scale(1.06); }
+
+/* ---------- 88 · Publicaciones tipo X ---------- */
+.btw {
+  --bsoc-acc: var(--burnthesky-red-vivid); --btw-w: 600px;
+  --btw-bg: #000; --btw-line: #2f3336; --btw-tx: #e7e9ea; --btw-mute: #71767b; --btw-blue: #1d9bf0;
+  max-width: var(--btw-w); margin: 18px auto; overflow: hidden; background: var(--btw-bg); color: var(--btw-tx);
+  border: 1px solid var(--btw-line); border-radius: var(--burnthesky-r-lg);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 0 50px color-mix(in srgb, var(--bsoc-acc) 8%, transparent);
+}
+.btw__ctx { padding: 10px 16px 0 68px; color: var(--btw-mute); font-size: 12.5px; font-weight: 700; }
+.btw__ctx i { margin-right: 6px; }
+.btw__post { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--btw-line); }
+.btw > :last-child { border-bottom: 0; }
+.btw__ava { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; position: relative; }
+.btw__ava img { width: 100%; height: 100%; }
+.btw__post--hilo { border-bottom: 0; padding-bottom: 0; }
+.btw__post--hilo .btw__ava { overflow: visible; }
+.btw__post--hilo .btw__ava::after { content: ''; position: absolute; left: 21px; top: 50px; bottom: -100vh; width: 2px; background: var(--btw-line); max-height: calc(100% + 600px); }
+.btw__post--hilo { position: relative; overflow: hidden; }
+.btw__post--hilo .btw__ava img { border-radius: 50%; }
+.btw__body { flex: 1; min-width: 0; padding-bottom: 2px; }
+.btw__head { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 14.5px; }
+.btw__name { font-weight: 800; }
+.btw__ver { color: var(--btw-blue); font-size: 13px; }
+.btw__handle, .btw__time, .btw__dot { color: var(--btw-mute); }
+.btw__txt { margin: 2px 0 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.btw__txt a, .btw__txt b { color: var(--btw-blue); font-weight: 400; }
+.btw__media { margin-top: 10px; overflow: hidden; border: 1px solid var(--btw-line); border-radius: 16px; }
+.btw__media img { width: 100%; max-height: 340px; }
+.btw__quote { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--btw-line); border-radius: 16px; font-size: 14px; }
+.btw__quote .btw__head { font-size: 13.5px; }
+.btw__met { display: flex; justify-content: space-between; max-width: 400px; margin-top: 10px; color: var(--btw-mute); font-size: 13px; }
+.btw__met > span { display: inline-flex; align-items: center; gap: 7px; }
+.btw__met i { font-size: 14px; }
+.btw__met > span:nth-child(2):hover { color: #00ba7c; }
+.btw__met > span:nth-child(3):hover { color: #f91880; }
+.btw__met > span:nth-child(1):hover, .btw__met > span:nth-child(4):hover { color: var(--btw-blue); }
+
+/* ---------- 89 · Móvil con mensajería ---------- */
+.bphone {
+  --bsoc-acc: var(--burnthesky-red-vivid); --bphone-w: 340px;
+  --bph-bg: #0e1013; --bph-bar: #171a1f; --bph-in: #232830; --bph-out: color-mix(in srgb, var(--bsoc-acc) 82%, #000); --bph-tx: #eceff3; --bph-mute: #8b93a0;
+  position: relative; width: var(--bphone-w); max-width: 100%; margin: 22px auto; padding: 10px;
+  background: #050506; border-radius: 42px; border: 1px solid #2a2a30;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5), inset 0 0 0 2px #15151a, 0 0 60px color-mix(in srgb, var(--bsoc-acc) 10%, transparent);
+}
+.bphone::before { content: ''; position: absolute; z-index: 3; top: 19px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #17171c; }
+.bphone__screen { overflow: hidden; border-radius: 32px; background: var(--bph-bg); color: var(--bph-tx); display: flex; flex-direction: column; min-height: 520px; }
+.bphone__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px 6px; font-size: 12px; font-weight: 700; background: var(--bph-bar); }
+.bphone__status i { margin-left: 6px; font-size: 11px; }
+.bphone__head { display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; background: var(--bph-bar); border-bottom: 1px solid #22262c; }
+.bphone__head > i { color: var(--bph-mute); font-size: 15px; }
+.bphone__head > i:first-child { margin-right: 2px; }
+.bphone__head > div:not(.bphone__ava) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bphone__ava { flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; }
+.bphone__ava img { width: 100%; height: 100%; }
+.bphone__name { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bphone__st { font-size: 11.5px; color: var(--bph-mute); }
+.bphone__chat { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 12px; }
+.bphone__day { align-self: center; padding: 3px 10px; border-radius: 999px; background: #1d2128; color: var(--bph-mute); font-size: 11px; margin: 2px 0 6px; }
+.bphone__m { max-width: 80%; padding: 7px 11px 5px; border-radius: 16px; font-size: 13.5px; position: relative; overflow-wrap: anywhere; }
+.bphone__m--in { align-self: flex-start; background: var(--bph-in); border-bottom-left-radius: 5px; }
+.bphone__m--out { align-self: flex-end; background: var(--bph-out); color: #fff; border-bottom-right-radius: 5px; }
+.bphone__m .bphone__txt { display: block; }
+.bphone__hr { display: block; margin-top: 2px; text-align: right; font-size: 10px; opacity: .65; }
+.bphone__hr i { margin-left: 3px; font-size: 9px; }
+.bphone__m img { width: 100%; max-width: 230px; max-height: 220px; margin-bottom: 4px; border-radius: 10px; }
+.bphone__input { display: flex; align-items: center; gap: 10px; padding: 10px 12px 14px; background: var(--bph-bar); color: var(--bph-mute); }
+.bphone__input span { flex: 1; padding: 9px 14px; border-radius: 999px; background: #232830; font-size: 13px; }
+.bphone__input i { font-size: 16px; }
+.bphone__input i:last-child { color: var(--bsoc-acc); }
+
+/* ---------- 90 · Móvil con mensajería cifrada (estilo GrapheneOS: negro puro, plano, sin adornos) ---------- */
+.bgos {
+  --bsoc-acc: #7fd4c1; --bgos-w: 340px;
+  --bgs-bg: #000; --bgs-bar: #0b0d0e; --bgs-in: #15191a; --bgs-out: #0e3b34; --bgs-tx: #e6ebea; --bgs-mute: #7f8c8a; --bgs-line: #1e2526;
+  position: relative; width: var(--bgos-w); max-width: 100%; margin: 22px auto; padding: 8px;
+  background: #0a0a0b; border-radius: 30px; border: 1px solid #25282a;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5), 0 0 60px color-mix(in srgb, var(--bsoc-acc) 7%, transparent);
+}
+.bgos__screen { overflow: hidden; border-radius: 22px; background: var(--bgs-bg); color: var(--bgs-tx); display: flex; flex-direction: column; min-height: 520px; font-size: 13.5px; }
+.bgos__status { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px 4px; font-size: 11.5px; color: var(--bgs-mute); }
+.bgos__status i { margin-left: 6px; font-size: 10px; }
+.bgos__head { display: flex; align-items: center; gap: 10px; padding: 8px 12px 10px; background: var(--bgs-bar); border-bottom: 1px solid var(--bgs-line); }
+.bgos__head > i { color: var(--bgs-mute); font-size: 14px; }
+.bgos__head > div:not(.bgos__ava) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bgos__ava { flex: none; width: 34px; height: 34px; border-radius: 10px; overflow: hidden; background: #172220; color: var(--bsoc-acc); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; border: 1px solid var(--bgs-line); }
+.bgos__ava img { width: 100%; height: 100%; }
+.bgos__name { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bgos__st { font-size: 11px; color: var(--bsoc-acc); }
+.bgos__st i { margin-right: 4px; font-size: 9px; }
+.bgos__chat { flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 12px 10px; }
+.bgos__sys { align-self: center; max-width: 92%; text-align: center; padding: 6px 10px; border: 1px dashed var(--bgs-line); border-radius: 8px; color: var(--bgs-mute); font-size: 11px; }
+.bgos__sys i { margin-right: 5px; color: var(--bsoc-acc); }
+.bgos__sys code { display: block; margin-top: 3px; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: .5px; color: var(--bgs-tx); }
+.bgos__m { max-width: 82%; padding: 7px 10px 5px; border-radius: 8px; border: 1px solid var(--bgs-line); overflow-wrap: anywhere; }
+.bgos__m--in { align-self: flex-start; background: var(--bgs-in); }
+.bgos__m--out { align-self: flex-end; background: var(--bgs-out); border-color: color-mix(in srgb, var(--bsoc-acc) 28%, transparent); }
+.bgos__m .bgos__txt { display: block; }
+.bgos__hr { display: block; margin-top: 2px; text-align: right; font-size: 10px; color: var(--bgs-mute); }
+.bgos__hr i { margin-left: 4px; font-size: 9px; }
+.bgos__m img { width: 100%; max-width: 220px; max-height: 200px; margin-bottom: 4px; border-radius: 6px; }
+.bgos__input { display: flex; align-items: center; gap: 10px; padding: 8px 10px 4px; background: var(--bgs-bar); color: var(--bgs-mute); }
+.bgos__input span { flex: 1; padding: 8px 12px; border: 1px solid var(--bgs-line); border-radius: 8px; font-size: 12.5px; }
+.bgos__input i { font-size: 15px; }
+.bgos__input i:last-child { color: var(--bsoc-acc); }
+.bgos__nav { height: 5px; width: 34%; margin: 6px auto 8px; border-radius: 999px; background: #3a4244; }
+
+@media (max-width: 520px) {
+  .big__top { gap: 14px; } .big__ava { width: 72px; height: 72px; }
+  .btw__post { padding: 10px 12px; }
+}

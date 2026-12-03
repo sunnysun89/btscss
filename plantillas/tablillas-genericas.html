@@ -1,0 +1,137 @@
+<!-- TABLILLAS GENÉRICAS · para que los personajes enseñen sus redes, su móvil y sus chats dentro de un mensaje.
+Estilos: secciones 87 a 90 de bts/outer-card.css. Pégalas en el modo código fuente / HTML del editor.
+Hay cuatro, independientes entre sí. Copia solo la que necesites (de <div class="big"> a su </div> final).
+No uses style="…": Foroactivo lo borra. Cada una lleva su propia paleta oscura y se ve igual con el tema claro del foro.
+
+NORMAS COMUNES
+  · Imágenes: cualquier tamaño y forma; se recortan para llenar su hueco (object-fit: cover). Mejor imágenes cuadradas para avatares.
+  · Textos (clase …__txt): puedes escribir con Enter. Un Enter es un salto de línea y una línea en blanco es un párrafo nuevo.
+  · Las piezas se pueden repetir (más publicaciones, más mensajes, más fotos) o quitar. Los comentarios de este archivo son solo ayuda y puedes borrarlos.
+  · Iconos: Font Awesome, p. ej. <i class="fa-regular fa-heart"></i>. Los que ya van puestos están pensados para cada tablilla.
+  · Color de acento (burbujas propias, botones): variable --bsoc-acc al inicio de cada sección del CSS.
+
+1) PERFIL TIPO INSTAGRAM  (.big)
+   .big__bar usuario · .big__top avatar con anillo + cifras · .big__info nombre, categoría, biografía y enlace
+   .big__btns botones · .big__hl historias destacadas (círculos; repite los <div>) · .big__tabs pestañas · .big__grid cuadrícula (repite los <div>)
+   Para marcar la cuenta como verificada deja el icono fa-circle-check junto al usuario; si no, quítalo.
+
+2) PUBLICACIONES TIPO X  (.btw)
+   .btw__post cada publicación (repite). Añade la clase btw__post--hilo a una publicación para unirla con la siguiente con una línea de hilo.
+   .btw__ctx línea opcional encima ("Fulano ha republicado") · .btw__media imagen opcional · .btw__quote cita opcional · .btw__met cifras
+   En el texto: <a>@usuario</a> o <b>#etiqueta</b> salen en azul.
+
+3) MÓVIL CON MENSAJERÍA  (.bphone)
+   .bphone__status barra superior · .bphone__head contacto · .bphone__chat conversación · .bphone__input barra de escribir
+   Mensaje recibido: bphone__m--in · mensaje enviado: bphone__m--out. Una imagen va dentro del mensaje, antes del texto.
+   Para separar días: <div class="bphone__day">Ayer</div>
+
+4) MÓVIL CON MENSAJERÍA CIFRADA  (.bgos)  estilo GrapheneOS: negro, plano, sin adornos
+   Misma estructura que el móvil normal, con .bgos__sys para avisos del sistema (código de seguridad, mensajes temporales…).
+   .bgos__ava admite una imagen o solo la inicial del contacto. La app no tiene marca: pon el nombre que quieras en el chat.
+-->
+
+
+<!-- ============================ 1) PERFIL TIPO INSTAGRAM ============================ -->
+<div class="big">
+  <div class="big__bar">usuario_aqui <i class="fa-solid fa-circle-check"></i></div>
+  <div class="big__top">
+    <div class="big__ava"><img src="https://placehold.co/200" alt=""></div>
+    <div class="big__stats">
+      <div><b>128</b>publicaciones</div>
+      <div><b>2,4 M</b>seguidores</div>
+      <div><b>312</b>seguidos</div>
+    </div>
+  </div>
+  <div class="big__info">
+    <b class="big__name">Nombre del personaje</b>
+    <span class="big__cat">Figura pública · Clase B</span>
+    <p class="big__txt">Biografía en dos o tres líneas.
+Puedes escribir con Enter.
+📍 Auckland</p>
+    <a class="big__link" href="#">enlace.aqui/ejemplo</a>
+  </div>
+  <div class="big__btns"><span>Seguir</span><span>Mensaje</span><span><i class="fa-solid fa-chevron-down"></i></span></div>
+  <div class="big__hl">
+    <div><img src="https://placehold.co/120" alt=""><span>Destacada</span></div>
+    <div><img src="https://placehold.co/120" alt=""><span>Misiones</span></div>
+    <div><img src="https://placehold.co/120" alt=""><span>Viajes</span></div>
+    <div><img src="https://placehold.co/120" alt=""><span>Yo</span></div>
+  </div>
+  <div class="big__tabs"><i class="fa-solid fa-table-cells"></i><i class="fa-regular fa-square-caret-right"></i><i class="fa-regular fa-user"></i></div>
+  <div class="big__grid">
+    <div><img src="https://placehold.co/300" alt=""></div>
+    <div><img src="https://placehold.co/300" alt=""></div>
+    <div><img src="https://placehold.co/300" alt=""></div>
+    <div><img src="https://placehold.co/300" alt=""></div>
+    <div><img src="https://placehold.co/300" alt=""></div>
+    <div><img src="https://placehold.co/300" alt=""></div>
+  </div>
+</div>
+
+
+<!-- ============================ 2) PUBLICACIONES TIPO X ============================ -->
+<div class="btw">
+  <div class="btw__post btw__post--hilo">
+    <div class="btw__ava"><img src="https://placehold.co/120" alt=""></div>
+    <div class="btw__body">
+      <div class="btw__head"><b class="btw__name">Nombre del personaje</b><i class="fa-solid fa-circle-check btw__ver"></i><span class="btw__handle">@usuario</span><span class="btw__dot">·</span><span class="btw__time">2 h</span></div>
+      <p class="btw__txt">Texto de la publicación. Puedes mencionar a <a>@alguien</a> o usar una <b>#etiqueta</b>.
+Y escribir con Enter.</p>
+      <div class="btw__media"><img src="https://placehold.co/600x340" alt=""></div>
+      <div class="btw__met"><span><i class="fa-regular fa-comment"></i>24</span><span><i class="fa-solid fa-retweet"></i>12</span><span><i class="fa-regular fa-heart"></i>1,2 K</span><span><i class="fa-solid fa-chart-simple"></i>40 K</span></div>
+    </div>
+  </div>
+  <div class="btw__post">
+    <div class="btw__ava"><img src="https://placehold.co/120" alt=""></div>
+    <div class="btw__body">
+      <div class="btw__head"><b class="btw__name">Otro personaje</b><span class="btw__handle">@otro</span><span class="btw__dot">·</span><span class="btw__time">1 h</span></div>
+      <p class="btw__txt">Una respuesta o una publicación sin imagen.</p>
+      <div class="btw__met"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-retweet"></i>1</span><span><i class="fa-regular fa-heart"></i>86</span><span><i class="fa-solid fa-chart-simple"></i>2 K</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================ 3) MÓVIL CON MENSAJERÍA ============================ -->
+<div class="bphone">
+  <div class="bphone__screen">
+    <div class="bphone__status"><span>22:41</span><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div>
+    <div class="bphone__head">
+      <i class="fa-solid fa-chevron-left"></i>
+      <div class="bphone__ava"><img src="https://placehold.co/100" alt=""></div>
+      <div><b class="bphone__name">Nombre del contacto</b><span class="bphone__st">en línea</span></div>
+      <i class="fa-solid fa-phone"></i><i class="fa-solid fa-ellipsis-vertical"></i>
+    </div>
+    <div class="bphone__chat">
+      <div class="bphone__day">Hoy</div>
+      <div class="bphone__m bphone__m--in"><p class="bphone__txt">Mensaje recibido.</p><span class="bphone__hr">22:38</span></div>
+      <div class="bphone__m bphone__m--out"><p class="bphone__txt">Mensaje enviado. Puede tener varias líneas
+y usar Enter.</p><span class="bphone__hr">22:39 <i class="fa-solid fa-check-double"></i></span></div>
+      <div class="bphone__m bphone__m--in"><img src="https://placehold.co/300x200" alt=""><p class="bphone__txt">Un mensaje con imagen.</p><span class="bphone__hr">22:40</span></div>
+    </div>
+    <div class="bphone__input"><i class="fa-solid fa-plus"></i><span>Mensaje</span><i class="fa-solid fa-paper-plane"></i></div>
+  </div>
+</div>
+
+
+<!-- ============================ 4) MÓVIL CON MENSAJERÍA CIFRADA (estilo GrapheneOS) ============================ -->
+<div class="bgos">
+  <div class="bgos__screen">
+    <div class="bgos__status"><span>22:41</span><span><i class="fa-solid fa-shield-halved"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div>
+    <div class="bgos__head">
+      <i class="fa-solid fa-chevron-left"></i>
+      <div class="bgos__ava">N</div>
+      <div><b class="bgos__name">Nombre del contacto</b><span class="bgos__st"><i class="fa-solid fa-lock"></i>cifrado de extremo a extremo</span></div>
+      <i class="fa-solid fa-ellipsis-vertical"></i>
+    </div>
+    <div class="bgos__chat">
+      <div class="bgos__sys"><i class="fa-solid fa-key"></i>Código de seguridad verificado<code>4F2A 91C7 03BE D8E1</code></div>
+      <div class="bgos__sys"><i class="fa-solid fa-hourglass-half"></i>Los mensajes desaparecen tras 1 hora</div>
+      <div class="bgos__m bgos__m--in"><p class="bgos__txt">Mensaje recibido.</p><span class="bgos__hr">22:38</span></div>
+      <div class="bgos__m bgos__m--out"><p class="bgos__txt">Mensaje enviado. Puede tener varias líneas
+y usar Enter.</p><span class="bgos__hr"><i class="fa-solid fa-hourglass-half"></i>59 min<i class="fa-solid fa-check-double"></i></span></div>
+    </div>
+    <div class="bgos__input"><i class="fa-solid fa-paperclip"></i><span>Mensaje cifrado</span><i class="fa-solid fa-paper-plane"></i></div>
+    <div class="bgos__nav"></div>
+  </div>
+</div>

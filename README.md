@@ -56,6 +56,7 @@ Solo el fundador (u1) puede editar plantillas.
 | `plantillas/widget-leyenda-grupos.html` | Leyenda con iconos |
 | `plantillas/widget-pie.html` | Widget Footer (adaptado) |
 | `plantillas/tablilla-guia.html` | Tablilla para reglamento, guías, ambientación y anuncios largos (sección 85 del CSS) |
+| `plantillas/tablillas-genericas.html` | Cuatro tablillas para los personajes: perfil tipo Instagram, publicaciones tipo X, móvil con mensajería y móvil con mensajería cifrada estilo GrapheneOS (secciones 87 a 90 del CSS) |
 | `js/js-banner.js`, `js-botones.js` | Todas las páginas |
 | `js/js-indice.js` | Índice (cadenas en español) |
 | `js/js-temas.js`, `js/js-subforos.js` | Temas / subforos |
