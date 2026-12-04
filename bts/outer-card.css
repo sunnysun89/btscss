@@ -7611,6 +7611,12 @@ html[data-bts-tema="claro"] #page-header .navbar { background: rgba(255, 255, 25
   #page-header .navbar ul.linklist.navlinks > li:has(> a.mainmenu[href*="/faq"]) { display: none !important; }
 }
 
+/* 68b.2 Barra lateral: LISTA BLANCA. Solo se muestran los botones permitidos (inicio, mi perfil, buscar, miembros, editar perfil,
+   mensajes privados, desconectarse, conectarse y registrarse); cualquier otro <li> se oculta, aparezca donde aparezca.
+   Para permitir otro botón, añade su href a esta lista. */
+#page-header .navbar ul.linklist.navlinks > li:not(:has(> a.mainmenu[href="/"], > a.mainmenu.rail-perfil, > a.mainmenu[href*="/search"], > a.mainmenu[href*="/memberlist"],
+  > a.mainmenu[href*="mode=editprofile"], > a.mainmenu[href*="/privmsg"], > a.mainmenu[href*="logout"], > a.mainmenu[href*="/login"], > a.mainmenu[href*="/register"])) { display: none !important; }
+
 /* 68c. Tema claro: textos comunes oscuros y mensajes claros; el título del banner se mantiene claro sobre la imagen */
 html[data-bts-tema="claro"] .post, html[data-bts-tema="claro"] .post.bg2, html[data-bts-tema="claro"] .post.row2 { background: var(--burnthesky-void-2) !important; }
 html[data-bts-tema="claro"] .post .inner, html[data-bts-tema="claro"] .post .rpostcontainer { background: transparent; }
