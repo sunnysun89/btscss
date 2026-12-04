@@ -18,8 +18,8 @@ No uses style="…": Foroactivo lo borra. Las normas comunes (imágenes, textos 
 3) AVISO DE "ME GUSTA" (.blike)
    UN solo aviso, para ponerlo en el Instagram de otro personaje (en una respuesta o comentario) y señalar que tu personaje le dio me gusta:
    "A @usuario le gustó tu publicación". Lleva .blike__ava (avatar con un corazón), .blike__txt (texto con la hora en .blike__hr)
-   y, si quieres, .blike__thumb (miniatura de la publicación) o .blike__btn (botón). Quita la miniatura si no la usas.
-   Variantes: añade a la caja la clase blike--historia (le gustó tu historia) o blike--seguir (empezó a seguirte, con botón en lugar de miniatura).
+   y, en la variante de seguidor, un botón (.blike__btn). El avatar mide 100x100 px (cualquier imagen se recorta al círculo).
+   Variantes: añade a la caja la clase blike--historia (le gustó tu historia) o blike--seguir (empezó a seguirte, con botón).
    Para varios avisos, repite el bloque entero. Mantén el texto en una sola línea.
 
 CÓMO SUBIR UN VÍDEO
@@ -88,7 +88,6 @@ CÓMO SUBIR UN VÍDEO
 <div class="blike">
   <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
   <p class="blike__txt"><b>@usuario</b> le gustó tu publicación.<span class="blike__hr">2 h</span></p>
-  <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
 </div>
 
 
@@ -96,7 +95,6 @@ CÓMO SUBIR UN VÍDEO
 <div class="blike blike--historia">
   <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
   <p class="blike__txt"><b>@usuario</b> le gustó tu historia.<span class="blike__hr">3 h</span></p>
-  <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
 </div>
 
 
