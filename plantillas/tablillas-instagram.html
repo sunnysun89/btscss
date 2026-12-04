@@ -15,10 +15,12 @@ No uses style="…": Foroactivo lo borra. Las normas comunes (imágenes, textos 
    y barra de respuesta (.bstory__reply). El tamaño se toma de la imagen o del vídeo; si no, 9:16. Ancho máximo 300 px (variable --bstory-w).
    Con vídeo: se reproduce al pulsar sobre la historia, empieza sin sonido y hay un botón para activarlo.
 
-3) "ME GUSTA" Y ACTIVIDAD (.blike)
-   Lista de avisos tipo "A @usuario le gustó tu publicación". Cada aviso es un .blike__it con avatar (lleva un corazón), texto, hora y,
-   si quieres, miniatura (.blike__thumb) o botón (.blike__btn). Variantes: blike__it--seguir (nuevo seguidor, con botón) y
-   blike__it--historia (le gustó tu historia). Repite los avisos que necesites. Mantén cada texto en una sola línea.
+3) AVISO DE "ME GUSTA" (.blike)
+   UN solo aviso, para ponerlo en el Instagram de otro personaje (en una respuesta o comentario) y señalar que tu personaje le dio me gusta:
+   "A @usuario le gustó tu publicación". Lleva .blike__ava (avatar con un corazón), .blike__txt (texto con la hora en .blike__hr)
+   y, si quieres, .blike__thumb (miniatura de la publicación) o .blike__btn (botón). Quita la miniatura si no la usas.
+   Variantes: añade a la caja la clase blike--historia (le gustó tu historia) o blike--seguir (empezó a seguirte, con botón en lugar de miniatura).
+   Para varios avisos, repite el bloque entero. Mantén el texto en una sola línea.
 
 CÓMO SUBIR UN VÍDEO
    1. Sube el archivo a catbox.moe (admite hasta 200 MB) o a imgur y copia el ENLACE DIRECTO: debe terminar en .mp4, .mov o .webm
@@ -82,27 +84,25 @@ CÓMO SUBIR UN VÍDEO
 </div>
 
 
-<!-- ============================ 3) "ME GUSTA" Y ACTIVIDAD ============================ -->
+<!-- ============================ 3) AVISO DE "ME GUSTA" · a tu publicación ============================ -->
 <div class="blike">
-  <div class="blike__cab">Hoy</div>
-  <div class="blike__it">
-    <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
-    <p class="blike__txt"><b>@usuario</b> le gustó tu publicación.<span class="blike__hr">2 h</span></p>
-    <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
-  </div>
-  <div class="blike__it blike__it--historia">
-    <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
-    <p class="blike__txt"><b>@otro_personaje</b> le gustó tu historia.<span class="blike__hr">3 h</span></p>
-    <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
-  </div>
-  <div class="blike__it">
-    <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
-    <p class="blike__txt"><b>@alguien</b> y <b>12 personas más</b> les gustó tu publicación.<span class="blike__hr">1 d</span></p>
-    <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
-  </div>
-  <div class="blike__it blike__it--seguir">
-    <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
-    <p class="blike__txt"><b>@nuevo_seguidor</b> ha empezado a seguirte.<span class="blike__hr">2 d</span></p>
-    <div class="blike__btn">Seguir</div>
-  </div>
+  <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
+  <p class="blike__txt"><b>@usuario</b> le gustó tu publicación.<span class="blike__hr">2 h</span></p>
+  <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
+</div>
+
+
+<!-- 3b) a tu historia -->
+<div class="blike blike--historia">
+  <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
+  <p class="blike__txt"><b>@usuario</b> le gustó tu historia.<span class="blike__hr">3 h</span></p>
+  <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
+</div>
+
+
+<!-- 3c) nuevo seguidor -->
+<div class="blike blike--seguir">
+  <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
+  <p class="blike__txt"><b>@usuario</b> ha empezado a seguirte.<span class="blike__hr">1 d</span></p>
+  <div class="blike__btn">Seguir</div>
 </div>
