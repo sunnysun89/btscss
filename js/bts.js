@@ -2980,6 +2980,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
      (categorías, subforos) y la recuerda. Para fijarlas a mano, rellena estas dos líneas. */
   var RAIL_URL_AMBIENTACION = "";   // ej. "/f2-ambientacion"
   var RAIL_URL_REGISTROS = "";      // ej. "/f5-registros"
+  var RAIL_URL_MAPA = "";           // ej. "/h5-mapa" (página HTML del mapa); si se deja vacío busca un enlace llamado "Mapa"
   function enlacesRail() {
     var ul = document.querySelector("#page-header .navbar ul.linklist.navlinks");
     if (!ul) return false;
@@ -2991,7 +2992,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       for (var i = 0; i < as.length; i++) {
         if (as[i].closest && as[i].closest("#page-header .navbar")) continue;
         var h = as[i].getAttribute("href") || "";
-        if (/^\/?[fct]\d+/.test(h.replace(/^https?:\/\/[^\/]+/, "")) && re.test((as[i].textContent || "").trim())) {
+        if (/^\/?[fcth]\d+/.test(h.replace(/^https?:\/\/[^\/]+/, "")) && re.test((as[i].textContent || "").trim())) {
           mem[clave] = h; try { localStorage.setItem("bts-rail", JSON.stringify(mem)); } catch (e) {}
           return h;
         }
@@ -3000,6 +3001,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     };
     var items = [
       ["rail-perfil", id > 0 ? "/u" + id : "", "Mi perfil"],
+      ["rail-mapa", RAIL_URL_MAPA || hallar("map", /^mapa/i), "Mapa"],
       ["rail-ambientacion", RAIL_URL_AMBIENTACION || hallar("amb", /ambientaci[oó]n/i), "Ambientación"],
       ["rail-registros", RAIL_URL_REGISTROS || hallar("reg", /^registros/i), "Registros"]
     ];
