@@ -1586,7 +1586,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
           var b2 = el('a', 'rc3__btn rc3__btn--user'); b2.href = (ultimo || user).getAttribute('href');
           b2.title = user.textContent.trim() + ' · ' + (dlp.textContent.match(/\d{1,2}[:h]\d{2}[^\n]*$/) || [''])[0];
           b2.appendChild(el('span', 'rc3__uname', user.textContent.trim())); b2.appendChild(el('span', 'rc3__arrow', '→'));
-          var col = window.getComputedStyle(user).color; if (col) { b2.style.setProperty('--user-color', col); li.style.setProperty('--user-color', col); }
+          var cg = dlp.querySelector('.color-groups'); var col = window.getComputedStyle(cg || user).color; if (col) { b2.style.setProperty('--user-color', col); li.style.setProperty('--user-color', col); }
           side.appendChild(b2);
         }
       } else {
