@@ -8382,7 +8382,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   box-shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 0 50px color-mix(in srgb, var(--bsoc-acc) 8%, transparent);
 }
 .bpost__head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
-.bpost__ava { flex: none; width: 36px; height: 36px; padding: 2px; border-radius: 50%; background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+.bpost__ava { flex: none; width: 80px; height: 80px; padding: 2px; border-radius: 50%; background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); }
 .bpost__ava img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--bpost-bg); }
 .bpost__who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
 .bpost__user { font-weight: 600; font-size: 12.5px; }
@@ -8401,7 +8401,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 @keyframes bpost-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
 .bpost__likes { padding: 0 14px; font-size: 12px; font-weight: 500; }
 .bpost__likes a, .bpost__txt a { color: #8ab4ff; }
-.bpost__txt { padding: 4px 14px 0; font-size: 12.5px; line-height: 1.5; }
+.bpost__txt { padding: 4px 14px 0; font-size: 9px; line-height: 1.5; }
 .bpost__txt b { font-weight: 600; margin-right: 4px; }
 .bpost__txt--mute { color: var(--bpost-mute); }
 .bpost__time { padding: 8px 14px 14px; font-size: 9px; letter-spacing: .8px; text-transform: uppercase; color: var(--bpost-mute); }
@@ -8421,7 +8421,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .bstory__bar { position: absolute; z-index: 3; top: 8px; left: 10px; right: 10px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .3); overflow: hidden; }
 .bstory__bar span { display: block; width: 35%; height: 100%; border-radius: 3px; background: #fff; transition: width .2s linear; }
 .bstory__top { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 9px; padding: 20px 12px 26px; background: linear-gradient(rgba(0, 0, 0, .55), transparent); }
-.bstory__ava { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 1.5px solid #fff; }
+.bstory__ava { flex: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; border: 1.5px solid #fff; }
 .bstory__ava img { width: 100%; height: 100%; }
 .bstory__user { font-size: 12px; font-weight: 600; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
 .bstory__time { font-size: 11px; color: rgba(255, 255, 255, .75); }
