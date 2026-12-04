@@ -582,6 +582,29 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     });
   }
 
+
+  /* Tablillas genéricas (.big .btw .bphone .bgos .bbaul .bmood): quita lo que Foroactivo mete entre las piezas al guardar el mensaje
+     (saltos <br> y textos vacíos o con &nbsp;). En una rejilla o en una columna flex cada uno de esos restos ocupa un hueco y
+     descuadra la tablilla (celdas vacías, separaciones enormes). El texto de los .__txt no se toca. */
+  function limpiaTablillas(raiz) {
+    if (!raiz || !raiz.querySelectorAll) return;
+    var tabs = raiz.querySelectorAll('.big, .btw, .bphone, .bgos, .bbaul, .bmood');
+    function enLinea(x) { return x && x.nodeType === 1 && x.nodeName !== 'BR' && /^inline/.test(window.getComputedStyle(x).display); }
+    for (var i = 0; i < tabs.length; i++) {
+      var tw = document.createTreeWalker(tabs[i], NodeFilter.SHOW_TEXT, null, false), lista = [], n;
+      while ((n = tw.nextNode())) lista.push(n);
+      lista.forEach(function (t) {
+        var par = t.parentNode;
+        if (!par || /[^\s\u00a0]/.test(t.nodeValue)) return;
+        if (par.closest && par.closest('[class*="__txt"], pre, code')) return;
+        var d = window.getComputedStyle(par).display;
+        if (/flex|grid/.test(d) || !(enLinea(t.previousSibling) && enLinea(t.nextSibling))) par.removeChild(t);
+      });
+      var brs = tabs[i].querySelectorAll('br');
+      for (var k = 0; k < brs.length; k++) if (!brs[k].closest('[class*="__txt"]')) brs[k].parentNode.removeChild(brs[k]);
+    }
+  }
+
   function hueco(box, texto) {
     box.classList.add('vacio');
     box.textContent = texto;
@@ -2127,6 +2150,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       }
 
       limpiaSaltos(post.querySelector('.postbody .content'));
+      limpiaTablillas(post.querySelector('.postbody .content'));
       /* MENSAJE LIMPIO (solo Authority): si el texto lleva [limpio], se oculta la ficha del autor.
          Para que lo pueda usar cualquiera, pon SOLO_STAFF = false. */
       (function () {
