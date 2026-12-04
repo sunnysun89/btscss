@@ -7604,8 +7604,13 @@ html[data-bts-tema="claro"] #page-header .navbar { background: rgba(255, 255, 25
     display: flex !important; align-items: center; justify-content: center;
     box-sizing: border-box; width: 100%; height: 100% !important; margin: 0 !important; padding: 0 !important; line-height: 1 !important;
   }
-  /* el icono ocupa una caja de ancho fijo y centrada, sin espaciado de letras: así todos quedan alineados igual */
-  #page-header .navbar ul.linklist.navlinks > li a.mainmenu::before { display: block; flex: none; width: 24px; text-align: center; letter-spacing: 0 !important; text-indent: 0; line-height: 1; margin: 0; padding: 0; }
+  /* el icono se centra de forma absoluta en el botón: da igual qué lleve dentro el enlace (texto, <i>, espacios), todos quedan en el mismo eje */
+  #page-header .navbar ul.linklist.navlinks > li a.mainmenu { position: relative; }
+  #page-header .navbar ul.linklist.navlinks > li a.mainmenu > * { display: none !important; }
+  #page-header .navbar ul.linklist.navlinks > li a.mainmenu::before {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: block; width: 24px; text-align: center; letter-spacing: 0 !important; text-indent: 0; line-height: 1; margin: 0; padding: 0;
+  }
   .bts-rail-tools { gap: var(--burnthesky-rail-gap); }
   .bts-rail-btn { height: var(--burnthesky-rail-btn-h); }
   #page-header .navbar ul.linklist.navlinks > li:has(> a.mainmenu.rail-ambientacion),
