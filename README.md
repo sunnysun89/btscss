@@ -58,6 +58,7 @@ Solo el fundador (u1) puede editar plantillas.
 | `plantillas/tablilla-guia.html` | Tablilla para reglamento, guías, ambientación y anuncios largos (sección 85 del CSS) |
 | `plantillas/tablillas-genericas.html` | Cuatro tablillas para los personajes: perfil tipo Instagram, publicaciones tipo X, móvil con mensajería y móvil con mensajería cifrada estilo GrapheneOS (secciones 87 a 90 del CSS) |
 | `plantillas/tablillas-baul.html` | Dos tablillas para el baúl del personaje: índice con imagen 150x150, frase y enlaces, y moodboard con cuadrícula de 150x150 y título, subtítulo y texto al pasar el ratón (secciones 91 y 92 del CSS) |
+| `plantillas/tablillas-instagram.html` | Publicación de Instagram, historia y avisos de "me gusta", con vídeo (.mp4/.mov/.webm de catbox o imgur) que se adapta al tamaño del propio vídeo (secciones 93-95 del CSS y `activaVideos` de js-post.js) |
 | `js/js-banner.js`, `js-botones.js` | Todas las páginas |
 | `js/js-indice.js` | Índice (cadenas en español) |
 | `js/js-temas.js`, `js/js-subforos.js` | Temas / subforos |

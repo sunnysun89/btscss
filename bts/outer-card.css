@@ -8147,15 +8147,15 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
    Escribir libre: los textos (clase …__txt) respetan Enter y líneas en blanco; los Enter que solo
    separan etiquetas se ignoran. Imágenes: cualquier tamaño, se recortan al hueco (object-fit: cover).
    ========================================================================== */
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) { box-sizing: border-box; text-align: left; font-family: var(--burnthesky-ff-sans); line-height: 1.45; }
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) *, :is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) *::before, :is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) *::after { box-sizing: border-box; white-space: normal; }
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) :is(p, h3, h4) { margin: 0; padding: 0; background: none; border: 0; }
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) br { display: none !important; }
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) [class*="__txt"] { white-space: pre-line; }
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) [class*="__txt"] br { display: inline !important; }
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) img { display: block; max-width: none; border: 0; float: none; margin: 0; object-fit: cover; }
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) a { color: inherit; font-weight: inherit; text-decoration: none; }
-:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood) i[class*="fa-"] { font-style: normal; line-height: 1; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) { box-sizing: border-box; text-align: left; font-family: var(--burnthesky-ff-sans); line-height: 1.45; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) *, :is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) *::before, :is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) *::after { box-sizing: border-box; white-space: normal; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) :is(p, h3, h4) { margin: 0; padding: 0; background: none; border: 0; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) br { display: none !important; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) [class*="__txt"] { white-space: pre-line; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) [class*="__txt"] br { display: inline !important; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) img { display: block; max-width: none; border: 0; float: none; margin: 0; object-fit: cover; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) a { color: inherit; font-weight: inherit; text-decoration: none; }
+:is(.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike) i[class*="fa-"] { font-style: normal; line-height: 1; }
 
 /* ---------- 87 · Perfil tipo Instagram ---------- */
 .big {
@@ -8368,3 +8368,105 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .bmood__txt:empty { display: none; }
 .bmood .bmood__txt { white-space: normal; }
 .bmood .bmood__txt p { margin: 0; white-space: pre-line; }
+
+/* ---------- 93 · Publicación tipo Instagram (.bpost) ----------
+   Una publicación del feed: cabecera, imagen o vídeo, acciones, "me gusta", texto y comentarios.
+   El vídeo se pone como enlace .mp4/.mov/.webm dentro de .bpost__media y js-post.js lo convierte en reproductor
+   que se adapta al ancho y alto del propio vídeo. Plantilla y manual en plantillas/tablillas-instagram.html. */
+.bpost {
+  --bsoc-acc: var(--burnthesky-red-vivid); --bpost-w: 470px;
+  --bpost-bg: #101014; --bpost-line: #2c2c34; --bpost-tx: #f5f5f7; --bpost-mute: #a3a3ad;
+  max-width: var(--bpost-w); margin: 18px auto; overflow: hidden; background: var(--bpost-bg); color: var(--bpost-tx);
+  border: 1px solid var(--bpost-line); border-radius: var(--burnthesky-r-lg);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 0 50px color-mix(in srgb, var(--bsoc-acc) 8%, transparent);
+}
+.bpost__head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.bpost__ava { flex: none; width: 36px; height: 36px; padding: 2px; border-radius: 50%; background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+.bpost__ava img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--bpost-bg); }
+.bpost__who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.bpost__user { font-weight: 700; font-size: 13.5px; }
+.bpost__user .fa-circle-check { margin-left: 4px; font-size: 11px; color: #3897f0; }
+.bpost__loc { font-size: 11.5px; color: var(--bpost-mute); }
+.bpost__head > i { color: var(--bpost-tx); font-size: 14px; }
+.bpost__media { position: relative; background: #000; line-height: 0; text-align: center; }
+.bpost__media img, .bpost__media video { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; background: #000; }
+.bpost__media a:not([class*="bvid"]) { display: block; }
+.bpost__act { display: flex; align-items: center; gap: 16px; padding: 10px 14px 4px; font-size: 21px; }
+.bpost__act i { cursor: default; transition: transform .15s ease, color .15s ease; }
+.bpost__act .bpost__sp { flex: 1; }
+.bpost__act .bpost__like { cursor: pointer; }
+.bpost__act .bpost__like:hover { transform: scale(1.12); }
+.bpost__act .bpost__like.on { color: #ff3040; animation: bpost-pop .35s ease; }
+@keyframes bpost-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.bpost__likes { padding: 0 14px; font-size: 13px; font-weight: 600; }
+.bpost__likes a, .bpost__txt a { color: #8ab4ff; }
+.bpost__txt { padding: 4px 14px 0; font-size: 13.5px; line-height: 1.5; }
+.bpost__txt b { font-weight: 700; margin-right: 4px; }
+.bpost__txt--mute { color: var(--bpost-mute); }
+.bpost__time { padding: 8px 14px 14px; font-size: 10px; letter-spacing: .8px; text-transform: uppercase; color: var(--bpost-mute); }
+
+/* ---------- 94 · Historia (.bstory) ----------
+   Formato vertical con barra de progreso, cabecera y barra de respuesta. Imagen o vídeo en .bstory__media.
+   La proporción se adapta sola a la del vídeo o la imagen (por defecto 9:16). Un vídeo se reproduce al pulsar sobre la historia. */
+.bstory {
+  --bsoc-acc: var(--burnthesky-red-vivid); --bstory-w: 300px;
+  position: relative; max-width: var(--bstory-w); margin: 18px auto; overflow: hidden; background: #000; color: #fff;
+  aspect-ratio: var(--bs-ar, 9 / 16); border: 1px solid #2c2c34; border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 0 50px color-mix(in srgb, var(--bsoc-acc) 8%, transparent);
+}
+.bstory__media { position: absolute; inset: 0; line-height: 0; }
+.bstory__media a { display: block; width: 100%; height: 100%; }
+.bstory__media img, .bstory__media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bstory__bar { position: absolute; z-index: 3; top: 8px; left: 10px; right: 10px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.bstory__bar span { display: block; width: 35%; height: 100%; border-radius: 3px; background: #fff; transition: width .2s linear; }
+.bstory__top { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 9px; padding: 20px 12px 26px; background: linear-gradient(rgba(0, 0, 0, .55), transparent); }
+.bstory__ava { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 1.5px solid #fff; }
+.bstory__ava img { width: 100%; height: 100%; }
+.bstory__user { font-size: 13px; font-weight: 700; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+.bstory__time { font-size: 12px; color: rgba(255, 255, 255, .75); }
+.bstory__top > i { margin-left: auto; font-size: 14px; }
+.bstory__top > i + i { margin-left: 8px; }
+.bstory__txt { position: absolute; z-index: 3; left: 14px; right: 14px; bottom: 68px; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.35; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+.bstory__reply { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 30px 12px 12px; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); font-size: 20px; }
+.bstory__reply span { flex: 1; padding: 9px 14px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 22px; font-size: 13px; color: rgba(255, 255, 255, .85); }
+.bstory__reply i { cursor: default; transition: transform .15s ease, color .15s ease; }
+.bstory__reply .bstory__like { cursor: pointer; }
+.bstory__reply .bstory__like.on { color: #ff3040; animation: bpost-pop .35s ease; }
+.bstory--vid { cursor: pointer; }
+.bstory__play, .bstory__snd { position: absolute; z-index: 4; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .5); color: #fff; backdrop-filter: blur(4px); }
+.bstory__play { top: 50%; left: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; font-size: 22px; transition: opacity .2s ease; }
+.bstory.playing .bstory__play { opacity: 0; pointer-events: none; }
+.bstory__snd { top: 58px; right: 12px; width: 30px; height: 30px; font-size: 12px; cursor: pointer; }
+
+/* ---------- 95 · Avisos de "me gusta" y actividad (.blike) ----------
+   Una lista de notificaciones: "A @usuario le gustó tu publicación". Cada aviso lleva avatar con corazón, texto,
+   hora y, si quieres, una miniatura de la publicación o un botón. Variantes: blike__it--seguir, blike__it--historia. */
+.blike {
+  --bsoc-acc: var(--burnthesky-red-vivid); --blike-w: 470px;
+  --blike-bg: #101014; --blike-line: #2c2c34; --blike-tx: #f5f5f7; --blike-mute: #a3a3ad;
+  max-width: var(--blike-w); margin: 18px auto; overflow: hidden; background: var(--blike-bg); color: var(--blike-tx);
+  border: 1px solid var(--blike-line); border-radius: var(--burnthesky-r-lg);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 0 50px color-mix(in srgb, var(--bsoc-acc) 8%, transparent);
+}
+.blike__cab { padding: 14px 16px 6px; font-size: 14px; font-weight: 700; }
+.blike__it { display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+.blike__it + .blike__it { border-top: 1px solid rgba(255, 255, 255, .04); }
+.blike__ava { position: relative; flex: none; width: 44px; height: 44px; }
+.blike__ava img { width: 100%; height: 100%; border-radius: 50%; }
+.blike__ava::after { content: '\f004'; font: 900 9px / 1 'Font Awesome 6 Free', 'Font Awesome 5 Free'; position: absolute; right: -3px; bottom: -2px; display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #ff3040; color: #fff; border: 2px solid var(--blike-bg); box-sizing: content-box; }
+.blike__it--seguir .blike__ava::after { content: '\f234'; background: #3897f0; font-size: 8px; }
+.blike__it--historia .blike__ava::after { content: '\f03e'; background: #a855f7; font-size: 8px; }
+.blike__txt { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; }
+.blike__txt b, .blike__txt a { font-weight: 700; color: var(--blike-tx); }
+.blike__hr { margin-left: 5px; color: var(--blike-mute); font-size: 12px; white-space: nowrap; }
+.blike__thumb { flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: 6px; background: #000; }
+.blike__thumb img { width: 100%; height: 100%; }
+.blike__btn { flex: none; padding: 7px 14px; border-radius: 8px; background: #3897f0; font-size: 12.5px; font-weight: 700; color: #fff; }
+
+/* Reproductor de vídeo creado por js-post.js a partir de un enlace .mp4/.mov/.webm */
+.bpost__media video, .btw__media video, .big__grid video { display: block; width: 100%; height: auto; background: #000; }
+.big__grid video { height: 100%; object-fit: cover; }
+.btw__media video { max-height: 440px; object-fit: contain; }
+.bvid-error { display: inline-block; margin: 12px; padding: 9px 14px; border: 1px solid #3a3a44; border-radius: 10px; font-size: 12.5px; line-height: 1.4; color: #cfd3da !important; text-decoration: none; }
+.bvid-error::before { content: '\f144  '; font: 900 12px 'Font Awesome 6 Free', 'Font Awesome 5 Free'; }
+.bvid-video { background: #000; }

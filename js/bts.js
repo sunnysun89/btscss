@@ -588,7 +588,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
      descuadra la tablilla (celdas vacías, separaciones enormes). El texto de los .__txt no se toca. */
   function limpiaTablillas(raiz) {
     if (!raiz || !raiz.querySelectorAll) return;
-    var tabs = raiz.querySelectorAll('.big, .btw, .bphone, .bgos, .bbaul, .bmood');
+    var tabs = raiz.querySelectorAll('.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike');
     function enLinea(x) { return x && x.nodeType === 1 && x.nodeName !== 'BR' && /^inline/.test(window.getComputedStyle(x).display); }
     for (var i = 0; i < tabs.length; i++) {
       var tw = document.createTreeWalker(tabs[i], NodeFilter.SHOW_TEXT, null, false), lista = [], n;
@@ -602,6 +602,69 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       });
       var brs = tabs[i].querySelectorAll('br');
       for (var k = 0; k < brs.length; k++) if (!brs[k].closest('[class*="__txt"]')) brs[k].parentNode.removeChild(brs[k]);
+    }
+  }
+
+
+  /* Vídeos en las tablillas de Instagram/X: un enlace .mp4 / .mov / .webm (de catbox.moe, imgur, etc.) puesto dentro de
+     .bpost__media, .bstory__media, .btw__media o .big__grid se convierte en un reproductor que toma el ancho y el alto del propio vídeo.
+     También sirve cualquier enlace con la clase "bvid". Si el navegador no puede reproducirlo (p. ej. un .mov en Firefox) se deja el enlace.
+     Además activa el corazón de "me gusta" (.bpost__like y .bstory__like), que solo cambia en la pantalla de quien lo pulsa. */
+  function activaVideos(raiz) {
+    if (!raiz || !raiz.querySelectorAll) return;
+    var enlaces = raiz.querySelectorAll('a.bvid, .bpost__media a, .bstory__media a, .btw__media a, .big__grid a');
+    for (var i = 0; i < enlaces.length; i++) (function (a) {
+      if (a.getAttribute('data-bts-vid')) return;
+      var h = a.getAttribute('href') || '';
+      if (!/\.(mp4|mov|m4v|webm|gifv)([?#]|$)/i.test(h) && !a.classList.contains('bvid')) return;
+      a.setAttribute('data-bts-vid', '1');
+      var src = h.replace(/\.gifv([?#]|$)/i, '.mp4$1');
+      var historia = a.closest('.bstory'), cont = a.parentNode;
+      var v = document.createElement('video');
+      v.className = 'bvid-video'; v.setAttribute('data-bts-vid', '1');
+      v.preload = 'metadata'; v.playsInline = true; v.setAttribute('playsinline', '');
+      v.src = src + (/#/.test(src) ? '' : '#t=0.1');
+      if (historia) { v.muted = true; v.loop = true; } else v.controls = true;
+      v.addEventListener('loadedmetadata', function () {
+        if (historia && v.videoWidth && v.videoHeight) historia.style.setProperty('--bs-ar', v.videoWidth + ' / ' + v.videoHeight);
+      });
+      v.addEventListener('error', function () {
+        if (!v.parentNode) return;
+        a.classList.add('bvid-error'); if (!a.textContent.trim()) a.textContent = 'Abrir vídeo';
+        v.parentNode.replaceChild(a, v);
+        if (historia) { historia.classList.remove('bstory--vid', 'playing'); var x = historia.querySelectorAll('.bstory__play, .bstory__snd'); for (var q = 0; q < x.length; q++) x[q].parentNode.removeChild(x[q]); }
+      });
+      cont.replaceChild(v, a);
+      if (historia) {
+        historia.classList.add('bstory--vid');
+        var play = document.createElement('button'); play.type = 'button'; play.className = 'bstory__play'; play.setAttribute('aria-label', 'Reproducir');
+        play.innerHTML = '<i class="fa-solid fa-play"></i>';
+        var snd = document.createElement('button'); snd.type = 'button'; snd.className = 'bstory__snd'; snd.setAttribute('aria-label', 'Sonido');
+        snd.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+        historia.appendChild(play); historia.appendChild(snd);
+        var barra = historia.querySelector('.bstory__bar span');
+        historia.addEventListener('click', function (e) {
+          if (e.target.closest('.bstory__snd')) { v.muted = !v.muted; snd.firstChild.className = v.muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high'; return; }
+          if (e.target.closest('.bstory__like, a')) return;
+          if (v.paused) v.play(); else v.pause();
+        });
+        v.addEventListener('play', function () { historia.classList.add('playing'); });
+        v.addEventListener('pause', function () { historia.classList.remove('playing'); });
+        v.addEventListener('timeupdate', function () { if (barra && v.duration) barra.style.width = (100 * v.currentTime / v.duration).toFixed(1) + '%'; });
+      }
+    })(enlaces[i]);
+    if (!window.__btsVideoUnico) {
+      window.__btsVideoUnico = true;
+      document.addEventListener('play', function (e) {
+        var todos = document.querySelectorAll('video[data-bts-vid]');
+        for (var k = 0; k < todos.length; k++) if (todos[k] !== e.target && !todos[k].paused) todos[k].pause();
+      }, true);
+      document.addEventListener('click', function (e) {
+        var c = e.target.closest && e.target.closest('.bpost__like, .bstory__like');
+        if (!c) return;
+        var on = c.classList.toggle('on');
+        c.classList.toggle('fa-solid', on); c.classList.toggle('fa-regular', !on);
+      });
     }
   }
 
@@ -2151,6 +2214,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 
       limpiaSaltos(post.querySelector('.postbody .content'));
       limpiaTablillas(post.querySelector('.postbody .content'));
+      activaVideos(post.querySelector('.postbody .content'));
       /* MENSAJE LIMPIO (solo Authority): si el texto lleva [limpio], se oculta la ficha del autor.
          Para que lo pueda usar cualquiera, pon SOLO_STAFF = false. */
       (function () {

@@ -1,0 +1,108 @@
+<!-- TABLILLAS DE REDES · PUBLICACIÓN, HISTORIA Y "ME GUSTA" (con vídeo)
+Estilos: secciones 93, 94 y 95 de bts/outer-card.css. Pégalas en el modo código fuente / HTML del editor.
+Complementan el perfil (.big) y las publicaciones de X (.btw) de tablillas-genericas.html. Son independientes: copia solo la que necesites.
+No uses style="…": Foroactivo lo borra. Las normas comunes (imágenes, textos con Enter, iconos) son las mismas que en tablillas-genericas.html.
+
+1) PUBLICACIÓN (.bpost)
+   .bpost__head cabecera (avatar, usuario, lugar) · .bpost__media imagen o vídeo · .bpost__act iconos · .bpost__likes "Le gusta a…"
+   .bpost__txt texto: el primero suele ser el pie, con el usuario en <b>; los comentarios van en más .bpost__txt (añade bpost__txt--mute para atenuarlos)
+   .bpost__time fecha. La imagen se muestra entera, con su propio ancho y alto (hasta 640 px de alto).
+   El corazón .bpost__like se puede pulsar (se pone rojo), pero solo en la pantalla de quien lo pulsa: no cuenta ni se guarda para nadie más.
+   Para que salga ya marcado, cambia fa-regular por fa-solid y añade la clase "on": class="fa-solid fa-heart bpost__like on".
+
+2) HISTORIA (.bstory)
+   Formato vertical con barra de progreso (.bstory__bar), cabecera (.bstory__top), texto sobre la imagen (.bstory__txt, opcional)
+   y barra de respuesta (.bstory__reply). El tamaño se toma de la imagen o del vídeo; si no, 9:16. Ancho máximo 300 px (variable --bstory-w).
+   Con vídeo: se reproduce al pulsar sobre la historia, empieza sin sonido y hay un botón para activarlo.
+
+3) "ME GUSTA" Y ACTIVIDAD (.blike)
+   Lista de avisos tipo "A @usuario le gustó tu publicación". Cada aviso es un .blike__it con avatar (lleva un corazón), texto, hora y,
+   si quieres, miniatura (.blike__thumb) o botón (.blike__btn). Variantes: blike__it--seguir (nuevo seguidor, con botón) y
+   blike__it--historia (le gustó tu historia). Repite los avisos que necesites. Mantén cada texto en una sola línea.
+
+CÓMO SUBIR UN VÍDEO
+   1. Sube el archivo a catbox.moe (admite hasta 200 MB) o a imgur y copia el ENLACE DIRECTO: debe terminar en .mp4, .mov o .webm
+      (p. ej. https://files.catbox.moe/abc123.mp4 o https://i.imgur.com/abc123.mp4). Un enlace de imgur terminado en .gifv también vale.
+   2. Pégalo como enlace dentro de .bpost__media, .bstory__media, .btw__media o una celda de .big__grid, tal y como en los ejemplos.
+      Basta con <a href="…">; también funciona si pegas la dirección sola, porque Foroactivo la convierte en enlace.
+   3. El vídeo toma el ancho y el alto del propio archivo. Si el navegador no puede reproducirlo, queda un enlace "Abrir vídeo".
+   Aviso: .mov solo se reproduce en Chrome, Edge y Safari, y solo si va en H.264 (el formato por defecto de los iPhone). Para que lo vea
+   cualquiera, mejor .mp4 en H.264.
+-->
+
+
+<!-- ============================ 1) PUBLICACIÓN CON IMAGEN ============================ -->
+<div class="bpost">
+  <div class="bpost__head">
+    <div class="bpost__ava"><img src="https://placehold.co/100" alt=""></div>
+    <div class="bpost__who"><b class="bpost__user">usuario_aqui <i class="fa-solid fa-circle-check"></i></b><span class="bpost__loc">Auckland, Nueva Zelanda</span></div>
+    <i class="fa-solid fa-ellipsis"></i>
+  </div>
+  <div class="bpost__media"><img src="https://placehold.co/940x700" alt=""></div>
+  <div class="bpost__act"><i class="fa-regular fa-heart bpost__like"></i><i class="fa-regular fa-comment"></i><i class="fa-regular fa-paper-plane"></i><i class="bpost__sp"></i><i class="fa-regular fa-bookmark"></i></div>
+  <div class="bpost__likes">Le gusta a <a>@alguien</a> y 1.204 personas más</div>
+  <p class="bpost__txt"><b>usuario_aqui</b>Pie de la publicación. Puedes escribir con Enter y mencionar a <a>@alguien</a> o usar una <a>#etiqueta</a>.</p>
+  <p class="bpost__txt bpost__txt--mute"><b>otro_personaje</b>Un comentario.</p>
+  <p class="bpost__txt bpost__txt--mute"><b>alguien_mas</b>Otro comentario más largo, para ver cómo se ajusta el texto.</p>
+  <div class="bpost__time">hace 2 horas</div>
+</div>
+
+
+<!-- ============================ 1b) PUBLICACIÓN CON VÍDEO ============================ -->
+<div class="bpost">
+  <div class="bpost__head">
+    <div class="bpost__ava"><img src="https://placehold.co/100" alt=""></div>
+    <div class="bpost__who"><b class="bpost__user">usuario_aqui</b><span class="bpost__loc">Wellington</span></div>
+    <i class="fa-solid fa-ellipsis"></i>
+  </div>
+  <div class="bpost__media"><a href="https://files.catbox.moe/ejemplo.mp4">https://files.catbox.moe/ejemplo.mp4</a></div>
+  <div class="bpost__act"><i class="fa-regular fa-heart bpost__like"></i><i class="fa-regular fa-comment"></i><i class="fa-regular fa-paper-plane"></i><i class="bpost__sp"></i><i class="fa-regular fa-bookmark"></i></div>
+  <div class="bpost__likes">348 Me gusta</div>
+  <p class="bpost__txt"><b>usuario_aqui</b>Un vídeo con su propio ancho y alto.</p>
+  <div class="bpost__time">hace 1 día</div>
+</div>
+
+
+<!-- ============================ 2) HISTORIA CON IMAGEN ============================ -->
+<div class="bstory">
+  <div class="bstory__media"><img src="https://placehold.co/540x960" alt=""></div>
+  <div class="bstory__bar"><span></span></div>
+  <div class="bstory__top"><div class="bstory__ava"><img src="https://placehold.co/100" alt=""></div><b class="bstory__user">usuario_aqui</b><span class="bstory__time">3 h</span><i class="fa-solid fa-ellipsis"></i><i class="fa-solid fa-xmark"></i></div>
+  <p class="bstory__txt">Texto sobre la historia (opcional).</p>
+  <div class="bstory__reply"><span>Enviar mensaje</span><i class="fa-regular fa-heart bstory__like"></i><i class="fa-regular fa-paper-plane"></i></div>
+</div>
+
+
+<!-- ============================ 2b) HISTORIA CON VÍDEO ============================ -->
+<div class="bstory">
+  <div class="bstory__media"><a href="https://files.catbox.moe/ejemplo-vertical.mp4">https://files.catbox.moe/ejemplo-vertical.mp4</a></div>
+  <div class="bstory__bar"><span></span></div>
+  <div class="bstory__top"><div class="bstory__ava"><img src="https://placehold.co/100" alt=""></div><b class="bstory__user">usuario_aqui</b><span class="bstory__time">1 h</span><i class="fa-solid fa-ellipsis"></i><i class="fa-solid fa-xmark"></i></div>
+  <div class="bstory__reply"><span>Enviar mensaje</span><i class="fa-regular fa-heart bstory__like"></i><i class="fa-regular fa-paper-plane"></i></div>
+</div>
+
+
+<!-- ============================ 3) "ME GUSTA" Y ACTIVIDAD ============================ -->
+<div class="blike">
+  <div class="blike__cab">Hoy</div>
+  <div class="blike__it">
+    <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
+    <p class="blike__txt"><b>@usuario</b> le gustó tu publicación.<span class="blike__hr">2 h</span></p>
+    <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
+  </div>
+  <div class="blike__it blike__it--historia">
+    <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
+    <p class="blike__txt"><b>@otro_personaje</b> le gustó tu historia.<span class="blike__hr">3 h</span></p>
+    <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
+  </div>
+  <div class="blike__it">
+    <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
+    <p class="blike__txt"><b>@alguien</b> y <b>12 personas más</b> les gustó tu publicación.<span class="blike__hr">1 d</span></p>
+    <div class="blike__thumb"><img src="https://placehold.co/100" alt=""></div>
+  </div>
+  <div class="blike__it blike__it--seguir">
+    <div class="blike__ava"><img src="https://placehold.co/100" alt=""></div>
+    <p class="blike__txt"><b>@nuevo_seguidor</b> ha empezado a seguirte.<span class="blike__hr">2 d</span></p>
+    <div class="blike__btn">Seguir</div>
+  </div>
+</div>
