@@ -8401,9 +8401,9 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 @keyframes bpost-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
 .bpost__likes { padding: 0 14px; font-size: 12px; font-weight: 500; }
 .bpost__likes a, .bpost__txt a { color: #8ab4ff; }
-.bpost__txt { padding: 4px 14px 0; font-size: 9px !important; line-height: 1.5;} !important
-.bpost__txt b { font-weight: 600; margin-right: 4px; } 
-.bpost__txt--mute { color: var(--bpost-mute); }
+.bpost__txt { padding: 4px 14px 0 !important; font-size: 9px !important; line-height: 1.5 !important;}
+.bpost__txt b { font-weight: 600 !important; margin-right: 4px !important; } 
+.bpost__txt--mute { color: var(--bpost-mute) !important; }
 .bpost__time { padding: 8px 14px 14px; font-size: 9px; letter-spacing: .8px; text-transform: uppercase; color: var(--bpost-mute); }
 
 /* ---------- 94 · Historia (.bstory) ----------
