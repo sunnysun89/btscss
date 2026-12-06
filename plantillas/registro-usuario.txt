@@ -1,7 +1,7 @@
 INSTRUCCIONES PARA EL STAFF
 Publica este formulario (todo lo que hay debajo de la línea «=== FORMULARIO ===») en el tema de instrucciones del registro, tal cual: cada bloque ya va dentro de su [code] para que el usuario lo copie con el botón «Copiar código». El usuario lo rellena cuando su expediente es aceptado y lo publica en el tema «Registro general». Después el staff pega cada fila en la tabla de su pestaña de la tablilla del registro general (plantillas/tablillas-admin.html):
  · Identidad → fila <tr> en la pestaña Identidad (ordenada por clase y apellido).
- · Anomalía → ficha <div> dentro de la pestaña Anomalías (ordenadas por apellido).
+ · Anomalía → ficha <div> dentro de la pestaña Anomalías (ordenadas por el nombre del poder, bajo su letra).
  · Ubicación → <li> dentro de la columna de la ciudad que el usuario indique.
  · Empleo o negocio → fila <tr> en la pestaña Empleos y negocios (el staff pone la categoría social vigente).
  · Alianza y Organización → <li> en las listas de la pestaña Extras.
@@ -21,7 +21,7 @@ REGISTRO GENERAL — cambia solo el texto («Apellido, Nombre», «Alias»…) y
 [code]<tr><td><b class="btab__cl">CLASE</b></td><td><a class="masc" href="PERFIL">Apellido, Nombre</a></td><td>Alias</td><td>Nombre del faceclaim</td><td>Usuario</td></tr>[/code]
 
 [b]Anomalía[/b]
-[code]<div class="btab__anom"><div class="btab__anomh"><a class="masc" href="PERFIL">Apellido, Nombre</a><span class="btab__usr">Usuario</span></div><b class="btab__poder">Nombre del poder</b><p class="btab__desc btab__anomd">Descripción: qué hace, de dónde viene y hasta dónde llega.</p><p class="btab__desc btab__anomw"><b>Debilidad</b>Qué la limita o la vuelve vulnerable.</p></div>[/code]
+[code]<div class="btab__anom"><b class="btab__poder">Nombre del poder</b><a class="masc btab__pj" href="PERFIL">@Apellido, Nombre</a><p class="btab__desc btab__anomd">Descripción: qué hace, de dónde viene y hasta dónde llega.</p><p class="btab__desc btab__anomw"><b>debilidad</b>Qué la limita o la vuelve vulnerable.</p></div>[/code]
 
 [b]Ubicación[/b] (ciudad: ESCRIBE AQUÍ LA CIUDAD)
 [code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a></li>[/code]

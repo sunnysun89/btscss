@@ -8545,16 +8545,16 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 }
 
 /* 96.1 Anomalías en fichas (.btab__anoms > .btab__anom) y tipo de empleo (.btab__tipo) */
-.btab__anoms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
-.btab__anom { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); background: linear-gradient(160deg, color-mix(in srgb, var(--btab-acc) 7%, var(--burnthesky-void-3)), var(--burnthesky-void) 55%); overflow: hidden; }
-.btab__anom::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--btab-acc); box-shadow: 0 0 12px var(--btab-acc); }
-.btab__anomh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--burnthesky-line); }
-.btab .btab__anomh a { font: 600 12px / 1.3 var(--burnthesky-ff-sans); letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; }
-.btab .btab__anomh a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.btab .btab__usr { font-size: 11px; color: var(--burnthesky-gray); white-space: nowrap; }
-.btab .btab__anom b.btab__poder { display: block; margin: 4px 0 0; font: 600 17px / 1.25 var(--burnthesky-ff-display); letter-spacing: .3px; color: var(--burnthesky-white); }
-.btab .btab__anom p.btab__desc { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--burnthesky-gray-lt); text-align: left; }
-.btab .btab__anom p.btab__anomw { margin-top: 4px; padding: 10px 12px; border-radius: var(--burnthesky-r-sm); background: color-mix(in srgb, var(--btab-acc) 9%, transparent); border: 1px solid color-mix(in srgb, var(--btab-acc) 30%, transparent); color: var(--burnthesky-white); }
-.btab .btab__anomw b { display: block; margin-bottom: 3px; font: 600 9.5px / 1 var(--burnthesky-ff-sans); letter-spacing: 1.8px; text-transform: uppercase; color: var(--btab-acc); }
+.btab__anoms { display: flex; flex-direction: column; gap: 14px; }
+.btab__anoms > .btab__letra { margin: 10px auto 0; }
+.btab__anom { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 22px 20px; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); background: var(--burnthesky-void); }
+.btab .btab__anom b.btab__poder { display: block; margin: 0; width: fit-content; max-width: 100%; font: 600 20px / 1.2 var(--burnthesky-ff-display); letter-spacing: .5px; text-transform: uppercase; color: var(--btab-acc); background: linear-gradient(90deg, var(--btab-acc), #b6a0d8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.btab .btab__anom a.btab__pj { display: block; width: fit-content; margin: -6px 0 0; padding-bottom: 2px; font: 600 11.5px / 1.3 var(--burnthesky-ff-sans); letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
+.btab .btab__anom a.masc { color: #7fa6d6; } .btab .btab__anom a.fem { color: #d98aa8; } .btab .btab__anom a.nb { color: #b6a0d8; }
+.btab .btab__anom a.btab__pj:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btab .btab__anom p.btab__desc { margin: 0; font-size: 13px; line-height: 1.75; color: var(--burnthesky-white); text-align: justify; }
+.btab .btab__anom p.btab__anomd { padding-top: 14px; border-top: 1px solid var(--burnthesky-gray-lt); }
+.btab .btab__anomw b { display: inline-block; margin-right: 8px; padding: 2px 9px; border-radius: 5px; font: 600 11px / 1.4 var(--burnthesky-ff-sans); letter-spacing: .6px; color: var(--burnthesky-gray-lt); background: color-mix(in srgb, var(--burnthesky-white) 12%, transparent); }
+.btab .btab__anomw b::before { content: "\2014\00a0"; }
 .btab span.btab__tipo { display: inline-block; padding: 4px 10px; border-radius: 6px; font: 600 9.5px / 1 var(--burnthesky-ff-sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--burnthesky-gray-lt); border: 1px solid var(--burnthesky-line); }
-@media (max-width: 600px) { .btab__anoms { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .btab__anom { padding: 16px 16px 18px; } .btab .btab__anom p.btab__desc { text-align: left; } }
