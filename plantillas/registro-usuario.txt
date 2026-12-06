@@ -1,7 +1,7 @@
 INSTRUCCIONES PARA EL STAFF
 Publica este formulario (todo lo que hay debajo de la línea «=== FORMULARIO ===») en el tema de instrucciones del registro, tal cual: cada bloque ya va dentro de su [code] para que el usuario lo copie con el botón «Copiar código». El usuario lo rellena cuando su expediente es aceptado y lo publica en el tema «Registro general». Después el staff pega cada fila en la tabla de su pestaña de la tablilla del registro general (plantillas/tablillas-admin.html):
  · Identidad → fila <tr> en la pestaña Identidad (ordenada por clase y apellido).
- · Anomalía → fila <tr> en la pestaña Anomalías.
+ · Anomalía → ficha <div> dentro de la pestaña Anomalías (ordenadas por apellido).
  · Ubicación → <li> dentro de la columna de la ciudad que el usuario indique.
  · Empleo o negocio → fila <tr> en la pestaña Empleos y negocios (el staff pone la categoría social vigente).
  · Alianza y Organización → <li> en las listas de la pestaña Extras.
@@ -12,6 +12,7 @@ REGISTRO GENERAL — cambia solo el texto («Apellido, Nombre», «Alias»…) y
 · PERFIL = el enlace a tu perfil (por ejemplo https://burnthesky.foroactivo.com/u12).
 · En los enlaces con class="masc", cambia masc por fem o nb según tu personaje (solo cambia el color del nombre).
 · CLASE = S, A, B, C, D, E o V.
+· Tipo: escribe Empleo o Negocio.
 · Ciudad: Auckland, Wellington, Christchurch, Queenstown, Meridian, Rotorua o Tauranga.
 · Peligro: elige UN nivel y cambia el número de btab__pel--N y el texto. 1 Mínimo (rasguños, golpes) · 2 Bajo (heridas leves) · 3 Medio (heridas serias) · 4 Alto (riesgo de secuelas permanentes) · 5 Máximo (riesgo de muerte).
 · Si algo no aplica (por ejemplo no tienes alianza), borra ese bloque. Conserva las etiquetas [b] y [code] tal cual.
@@ -20,13 +21,13 @@ REGISTRO GENERAL — cambia solo el texto («Apellido, Nombre», «Alias»…) y
 [code]<tr><td><b class="btab__cl">CLASE</b></td><td><a class="masc" href="PERFIL">Apellido, Nombre</a></td><td>Alias</td><td>Nombre del faceclaim</td><td>Usuario</td></tr>[/code]
 
 [b]Anomalía[/b]
-[code]<tr><td><a class="masc" href="PERFIL">Apellido, Nombre</a></td><td><b class="btab__poder">Nombre del poder</b><span class="btab__desc">Descripción breve: qué hace y hasta dónde llega.</span></td><td><span class="btab__desc">Debilidad del poder.</span></td></tr>[/code]
+[code]<div class="btab__anom"><div class="btab__anomh"><a class="masc" href="PERFIL">Apellido, Nombre</a><span class="btab__usr">Usuario</span></div><b class="btab__poder">Nombre del poder</b><p class="btab__desc btab__anomd">Descripción: qué hace, de dónde viene y hasta dónde llega.</p><p class="btab__desc btab__anomw"><b>Debilidad</b>Qué la limita o la vuelve vulnerable.</p></div>[/code]
 
 [b]Ubicación[/b] (ciudad: ESCRIBE AQUÍ LA CIUDAD)
 [code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a></li>[/code]
 
 [b]Empleo o negocio[/b]
-[code]<tr><td><a class="masc" href="PERFIL">Apellido, Nombre</a></td><td>Nombre del empleo o negocio<span class="btab__desc">Qué hace o qué ofrece (opcional)</span></td><td><span class="btab__cs">CATEGORÍA SOCIAL</span></td></tr>[/code]
+[code]<tr><td><a class="masc" href="PERFIL">Apellido, Nombre</a></td><td><span class="btab__tipo">Empleo</span></td><td>Nombre del empleo o negocio<span class="btab__desc">Qué hace o qué ofrece (opcional)</span></td><td><span class="btab__cs">CATEGORÍA SOCIAL</span></td></tr>[/code]
 
 [b]Alianza[/b] (dúo o equipo)
 [code]<li><a class="masc" href="PERFIL">Personaje A</a> y <a class="fem" href="PERFIL">Personaje B</a> <span class="btab__desc">Nombre del dúo o equipo</span></li>[/code]
