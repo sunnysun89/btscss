@@ -93,7 +93,7 @@
      descuadra la tablilla (celdas vacías, separaciones enormes). El texto de los .__txt no se toca. */
   function limpiaTablillas(raiz) {
     if (!raiz || !raiz.querySelectorAll) return;
-    var tabs = raiz.querySelectorAll('.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike');
+    var tabs = raiz.querySelectorAll('.big, .btw, .bphone, .bgos, .bbaul, .bmood, .bpost, .bstory, .blike, .btab--pestanas');
     function enLinea(x) { return x && x.nodeType === 1 && x.nodeName !== 'BR' && /^inline/.test(window.getComputedStyle(x).display); }
     for (var i = 0; i < tabs.length; i++) {
       var tw = document.createTreeWalker(tabs[i], NodeFilter.SHOW_TEXT, null, false), lista = [], n;
@@ -101,12 +101,12 @@
       lista.forEach(function (t) {
         var par = t.parentNode;
         if (!par || /[^\s\u00a0]/.test(t.nodeValue)) return;
-        if (par.closest && par.closest('[class*="__txt"], pre, code')) return;
+        if (par.closest && par.closest('[class*="__txt"], .btab__desc, pre, code')) return;
         var d = window.getComputedStyle(par).display;
         if (/flex|grid/.test(d) || !(enLinea(t.previousSibling) && enLinea(t.nextSibling))) par.removeChild(t);
       });
       var brs = tabs[i].querySelectorAll('br');
-      for (var k = 0; k < brs.length; k++) if (!brs[k].closest('[class*="__txt"]')) brs[k].parentNode.removeChild(brs[k]);
+      for (var k = 0; k < brs.length; k++) if (!brs[k].closest('[class*="__txt"], .btab__desc')) brs[k].parentNode.removeChild(brs[k]);
     }
   }
 
@@ -1252,6 +1252,24 @@
       });
     });
   }
+
+  /* Tablillas con pestañas (.btab--pestanas): cada botón (.btab__tab) muestra su panel (.btab__panel) y oculta los demás; el botón n abre el panel n. */
+  function pestanasBtab() {
+    Array.prototype.forEach.call(document.querySelectorAll('.btab--pestanas'), function (tab) {
+      if (tab.getAttribute('data-bts-tabs')) return; tab.setAttribute('data-bts-tabs', '1');
+      var botones = tab.querySelectorAll('.btab__tab'), paneles = tab.querySelectorAll('.btab__panel');
+      if (!botones.length || !paneles.length) return;
+      function ir(n) {
+        Array.prototype.forEach.call(botones, function (b, i) { b.classList.toggle('is-on', i === n); b.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+        Array.prototype.forEach.call(paneles, function (p, i) { p.classList.toggle('is-on', i === n); });
+      }
+      Array.prototype.forEach.call(botones, function (b, i) {
+        b.setAttribute('role', 'tab');
+        b.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); ir(i); return false; };
+      });
+      tab.classList.add('btab--js'); ir(0);
+    });
+  }
   function limpiaPaginacion() {
     Array.prototype.forEach.call(document.querySelectorAll('.topic-actions .pagination'), function (p) {
       Array.prototype.slice.call(p.childNodes).forEach(function (n) {
@@ -1554,7 +1572,7 @@
   var avisado = false;
 
   function arrancar() {
-    try { limpiaFichas(); cajasCodigo(); navCategorias(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {}
+    try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {}
     var posts = document.querySelectorAll('.post');
     for (var n = 0; n < posts.length; n++) {
       var post = posts[n];
@@ -1734,7 +1752,7 @@
     }
   }
 
-  function tarde() { setTimeout(arrancar, 0); setTimeout(function () { try { limpiaFichas(); cajasCodigo(); navCategorias(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {} }, 800); }
+  function tarde() { setTimeout(arrancar, 0); setTimeout(function () { try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {} }, 800); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tarde);
   else tarde();
 }();

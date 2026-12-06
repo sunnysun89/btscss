@@ -8469,3 +8469,77 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .bvid-error { display: inline-block; margin: 12px; padding: 9px 14px; border: 1px solid #3a3a44; border-radius: 10px; font-size: 11.5px; line-height: 1.4; color: #cfd3da !important; text-decoration: none; }
 .bvid-error::before { content: '\f144  '; font: 900 12px 'Font Awesome 6 Free', 'Font Awesome 5 Free'; }
 .bvid-video { background: #000; }
+
+/* ==========================================================================
+   96. Tablilla con pestañas (.btab--pestanas) · registro general
+   - .btab__tabs: fila de botones (.btab__tab); .btab__paneles: contenedor de los paneles (.btab__panel).
+   - El JS (pestanasBtab) añade .btab--js a la tablilla y .is-on al botón y al panel activos: solo se ve un panel.
+     Sin JS se ven todos los paneles seguidos, cada uno con su título.
+   - Tablas con .btab__tabla (.btab__tabla--anom para anomalías); ubicación en columnas por ciudad (.btab__ciudades).
+   - Etiquetas: .btab__cl (clase), .btab__cs (categoría social; --inf = camino de la Infamia), .btab__pel--1…5 (peligro).
+   ========================================================================== */
+.btab--pestanas .btab__body { gap: 18px; }
+.btab__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0; padding: 0; border-bottom: 1px solid var(--burnthesky-line); }
+.btab .btab__tabs a.btab__tab { position: relative; display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px 13px; border: 0; background: transparent; color: var(--burnthesky-gray-lt); font: 600 10.5px / 1 var(--burnthesky-ff-sans); letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none; white-space: nowrap; word-break: normal; overflow-wrap: normal; flex: 0 0 auto; transition: color .25s ease; }
+.btab .btab__tabs a.btab__tab i { color: inherit; font-size: 13px; line-height: 1; }
+.btab .btab__tabs a.btab__tab span { color: inherit; font: inherit; letter-spacing: inherit; white-space: nowrap; word-break: normal; overflow-wrap: normal; writing-mode: horizontal-tb; }
+.btab .btab__tabs a.btab__tab::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: -1px; height: 2px; background: var(--btab-acc); box-shadow: 0 0 10px var(--btab-acc); transition: left .3s ease, right .3s ease; }
+.btab .btab__tabs a.btab__tab:hover, .btab .btab__tabs a.btab__tab.is-on { color: var(--burnthesky-white); }
+.btab .btab__tabs a.btab__tab:hover i, .btab .btab__tabs a.btab__tab.is-on i { color: var(--btab-acc); }
+.btab .btab__tabs a.btab__tab.is-on::after { left: 0; right: 0; }
+.btab .btab__tabs a.btab__tab:hover::after { left: 20%; right: 20%; }
+.btab .btab__tabs a.btab__tab.is-on:hover::after { left: 0; right: 0; }
+
+.btab__paneles { display: block; min-width: 0; }
+.btab__panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.btab__panel + .btab__panel { margin-top: 26px; }
+.btab--js .btab__panel { display: none; margin-top: 0; }
+.btab--js .btab__panel.is-on { display: flex; animation: btab-pan .3s ease both; }
+.btab--js .btab__panel > .btab__h { display: none; }
+@keyframes btab-pan { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.btab .btab__panel > .btab__h { margin: 0; justify-content: center; text-align: center; }
+.btab .btab__nota { margin: 0; text-align: center; font: italic 400 15px / 1.4 var(--burnthesky-ff-serif); color: var(--burnthesky-gray-lt); }
+
+/* tablas */
+.btab__tx { max-width: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--btab-acc) 55%, transparent) transparent; }
+.btab__tx .btab__tabla { min-width: 460px; }
+.btab--pestanas .btab__tabla a { color: var(--burnthesky-white); text-decoration: none; }
+.btab--pestanas .btab__tabla a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btab--pestanas .btab__tabla a.masc, .btab--pestanas .btab__lista a.masc, .btab--pestanas .btab__nombres a.masc { color: #7fa6d6; }
+.btab--pestanas .btab__tabla a.fem, .btab--pestanas .btab__lista a.fem, .btab--pestanas .btab__nombres a.fem { color: #d98aa8; }
+.btab--pestanas .btab__tabla a.nb, .btab--pestanas .btab__lista a.nb, .btab--pestanas .btab__nombres a.nb { color: #b6a0d8; }
+.btab .btab__tabla--anom { table-layout: fixed; min-width: 560px; }
+.btab .btab__tabla--anom th:nth-child(1) { width: 22%; }
+.btab .btab__tabla--anom th:nth-child(2) { width: 46%; }
+.btab .btab__tabla--anom th:nth-child(3) { width: 32%; }
+.btab .btab__poder { display: block; margin: 0 0 3px; font-weight: 600; color: var(--burnthesky-white); }
+.btab .btab__desc { display: block; font-size: 12px; line-height: 1.6; color: var(--burnthesky-gray-lt); text-align: left; }
+.btab .btab__lista b { margin-right: 10px; }
+.btab .btab__lista .btab__desc { display: inline; margin-left: 6px; }
+.btab .btab__lista .btab__desc::before { content: "· "; }
+.btab .btab__bc .btab__tx .btab__tabla { border: 0; border-radius: 0; }
+
+/* etiquetas */
+.btab b.btab__cl { display: inline-block; min-width: 30px; padding: 4px 8px; text-align: center; border-radius: 6px; font: 600 12px / 1 var(--burnthesky-ff-display); color: var(--btab-acc); background: color-mix(in srgb, var(--btab-acc) 14%, transparent); border: 1px solid color-mix(in srgb, var(--btab-acc) 40%, transparent); }
+.btab span.btab__cs { display: inline-block; padding: 4px 11px; border-radius: 999px; font: 600 10px / 1 var(--burnthesky-ff-sans); letter-spacing: 1.3px; text-transform: uppercase; color: var(--burnthesky-white); background: color-mix(in srgb, var(--burnthesky-white) 8%, transparent); border: 1px solid var(--burnthesky-line); }
+.btab span.btab__cs--inf { color: var(--btab-acc); background: color-mix(in srgb, var(--btab-acc) 12%, transparent); border-color: color-mix(in srgb, var(--btab-acc) 40%, transparent); }
+.btab span.btab__pel { --n: 1; display: inline-block; vertical-align: middle; width: 72px; height: 6px; margin-right: 12px; background: linear-gradient(90deg, var(--btab-acc) calc(var(--n) * 20%), color-mix(in srgb, var(--burnthesky-white) 12%, transparent) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 12px, transparent 12px 15px); mask: repeating-linear-gradient(90deg, #000 0 12px, transparent 12px 15px); }
+.btab span.btab__pel--2 { --n: 2; } .btab span.btab__pel--3 { --n: 3; } .btab span.btab__pel--4 { --n: 4; } .btab span.btab__pel--5 { --n: 5; }
+.btab span.btab__pelt { font-size: 12px; color: var(--burnthesky-gray-lt); vertical-align: middle; }
+
+/* ubicación: una columna por ciudad */
+.btab__ciudades { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 10px; align-items: start; }
+.btab__ciudad { min-width: 0; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); background: var(--burnthesky-void); overflow: hidden; }
+.btab .btab__ch { margin: 0; padding: 11px 12px; text-align: center; font: 600 10px / 1.3 var(--burnthesky-ff-sans); letter-spacing: 1.1px; text-transform: uppercase; overflow-wrap: normal; word-break: normal; color: var(--btab-acc); background: color-mix(in srgb, var(--btab-acc) 8%, var(--burnthesky-void-3)); border: 0; border-bottom: 1px solid var(--burnthesky-line); }
+.btab ul.btab__nombres { list-style: none; margin: 0; padding: 8px 12px 10px; max-height: 360px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--btab-acc) 55%, transparent) transparent; }
+.btab ul.btab__nombres li { margin: 0; padding: 5px 0; list-style: none; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--burnthesky-white); }
+.btab ul.btab__nombres li + li { border-top: 1px solid color-mix(in srgb, var(--burnthesky-line) 60%, transparent); }
+.btab ul.btab__nombres a { color: var(--burnthesky-white); text-decoration: none; }
+.btab ul.btab__nombres a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .btab__tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .btab__tabs::-webkit-scrollbar { display: none; }
+  .btab .btab__tabs a.btab__tab { padding: 11px 13px 12px; gap: 7px; }
+  .btab__ciudades { grid-template-columns: repeat(2, 1fr); }
+}
