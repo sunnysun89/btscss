@@ -7323,7 +7323,7 @@ body:has(.rpostcontainer) h1.page-title {
      Solo se cambia el texto; el subtítulo se quita borrando su línea. Icono fijo de Capucciicons.
      Variables: --aviso-w (ancho máximo), --aviso-title-fs (tamaño del título), --aviso-ico-fs (tamaño del icono)
    - .codebox.rcode: cajas [code] con barra "CÓDIGO: / COPIAR CÓDIGO" (las monta js-post.js)
-   - .registro: línea de los registros generales (a.masc / a.fem / a.nonb colorean el nombre; a.nb sigue valiendo como alias de nonb)
+   - .registro: línea de los registros generales (a.masc / a.fem / a.nb colorean el nombre)
    ========================================================================== */
 .btab-aviso {
   --aviso-acc: var(--burnthesky-red-vivid); --aviso-w: 560px; --aviso-title-fs: 36px; --aviso-ico-fs: 88px;
@@ -7381,7 +7381,7 @@ body:has(.rpostcontainer) h1.page-title {
 .registro a { font-weight: 500; color: var(--burnthesky-white); }
 .registro a.masc { color: #7fa6d6; }
 .registro a.fem  { color: #d98aa8; }
-.registro a.nb, .registro a.nonb { color: #7fc8a0; }
+.registro a.nb   { color: #b6a0d8; }
 .registro a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 
@@ -7450,7 +7450,7 @@ body:has(.rpostcontainer) h1.page-title {
 .btab a.btab__cat--txt:hover span { color: var(--burnthesky-white); }
 .btab__seccion .btab__tabla a { color: var(--burnthesky-white); text-decoration: none; }
 .btab__seccion .btab__tabla a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.btab__tabla a.masc { color: #7fa6d6; } .btab__tabla a.fem { color: #d98aa8; } .btab__tabla a.nb, .btab__tabla a.nonb { color: #7fc8a0; }
+.btab__tabla a.masc { color: #7fa6d6; } .btab__tabla a.fem { color: #d98aa8; } .btab__tabla a.nb { color: #b6a0d8; }
 @media (max-width: 600px) { .btab__body--menu { gap: 12px; } .btab .btab__cats--txt { width: 130px; } .btab a.btab__cat--txt { padding: 6px 8px; } .btab a.btab__cat--txt span { font-size: 9px; letter-spacing: .8px; } .btab a.btab__cat--txt i { display: none; } }
 
 
@@ -8507,7 +8507,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .btab--pestanas .btab__tabla a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .btab--pestanas .btab__tabla a.masc, .btab--pestanas .btab__lista a.masc, .btab--pestanas .btab__nombres a.masc { color: #7fa6d6; }
 .btab--pestanas .btab__tabla a.fem, .btab--pestanas .btab__lista a.fem, .btab--pestanas .btab__nombres a.fem { color: #d98aa8; }
-.btab--pestanas .btab__tabla a.nb, .btab--pestanas .btab__lista a.nb, .btab--pestanas .btab__nombres a.nb, .btab--pestanas .btab__tabla a.nonb, .btab--pestanas .btab__lista a.nonb, .btab--pestanas .btab__nombres a.nonb { color: #7fc8a0; }
+.btab--pestanas .btab__tabla a.nb, .btab--pestanas .btab__lista a.nb, .btab--pestanas .btab__nombres a.nb { color: #b6a0d8; }
 .btab .btab__tabla--anom { table-layout: fixed; min-width: 560px; }
 .btab .btab__tabla--anom th:nth-child(1) { width: 22%; }
 .btab .btab__tabla--anom th:nth-child(2) { width: 46%; }
@@ -8560,7 +8560,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .btab ul.btab__staff li::before { content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--btab-acc); }
 .btab ul.btab__staff li a { color: var(--burnthesky-white); text-decoration: none; font-weight: 500; white-space: nowrap; }
 .btab ul.btab__staff li a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.btab ul.btab__staff li a.masc { color: #7fa6d6; } .btab ul.btab__staff li a.fem { color: #d98aa8; } .btab ul.btab__staff li a.nb, .btab ul.btab__staff li a.nonb { color: #7fc8a0; }
+.btab ul.btab__staff li a.masc { color: #7fa6d6; } .btab ul.btab__staff li a.fem { color: #d98aa8; } .btab ul.btab__staff li a.nb { color: #b6a0d8; }
 .btab .btab__cargo { flex: 1 1 auto; min-width: 0; white-space: nowrap; word-break: normal; overflow-wrap: normal; font-size: 10.5px; letter-spacing: .8px; text-transform: uppercase; color: var(--burnthesky-gray-lt); }
 .btab .btab__cargo::before { content: "/\00a0"; }
 .btab ul.btab__staff li span.btab__cs { flex: none; margin-left: auto; padding: 3px 8px; font-size: 9px; }
@@ -8577,7 +8577,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .btab .btab__dt { flex: none; margin-left: auto; font-size: 11px; color: var(--burnthesky-gray-lt); white-space: nowrap; word-break: normal; overflow-wrap: normal; }
 .btab ul.btab__staff li span.btab__dt .btab__pel { margin-right: 8px; }
 .btab .btab__sb a.btab__pj { display: block; width: fit-content; margin: 12px 0 0; padding-bottom: 8px; font: 600 11px / 1.3 var(--burnthesky-ff-sans); letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
-.btab .btab__sb a.btab__pj.masc { color: #7fa6d6; } .btab .btab__sb a.btab__pj.fem { color: #d98aa8; } .btab .btab__sb a.btab__pj.nb, .btab .btab__sb a.btab__pj.nonb { color: #7fc8a0; }
+.btab .btab__sb a.btab__pj.masc { color: #7fa6d6; } .btab .btab__sb a.btab__pj.fem { color: #d98aa8; } .btab .btab__sb a.btab__pj.nb { color: #b6a0d8; }
 .btab .btab__sb a.btab__pj:hover { text-decoration: underline; text-underline-offset: 3px; }
 .btab .btab__sb p.btab__desc { display: block; margin: 0 0 10px; padding: 0; font-size: 12.5px; line-height: 1.7; color: var(--burnthesky-white); text-align: left; }
 .btab .btab__sb p.btab__anomw { padding: 10px 12px; border-radius: var(--burnthesky-r-sm); background: color-mix(in srgb, var(--btab-acc) 9%, transparent); border: 1px solid color-mix(in srgb, var(--btab-acc) 30%, transparent); }
