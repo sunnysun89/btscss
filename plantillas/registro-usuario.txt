@@ -10,7 +10,7 @@ Publica este formulario (todo lo que hay debajo de la línea «=== FORMULARIO ==
 === FORMULARIO ===
 REGISTRO GENERAL — cambia solo el texto («Apellido, Nombre», «Alias»…) y borra estas líneas de ayuda. No toques las etiquetas < > ni las clases.
 · PERFIL = el enlace a tu perfil (por ejemplo https://burnthesky.foroactivo.com/u12).
-· En los enlaces con class="masc", cambia masc por fem o nb según tu personaje (solo cambia el color del nombre).
+· En los enlaces con class="masc", cambia masc por fem o nonb (no binario) según tu personaje (solo cambia el color del nombre: azul, rosa o verde).
 · Clase: S, A, B, C, D, E o V. Ciudad: Auckland, Wellington, Christchurch, Queenstown, Meridian, Rotorua o Tauranga.
 · Peligro: elige UN nivel. 1 Mínimo (rasguños, golpes) · 2 Bajo (heridas leves) · 3 Medio (heridas serias) · 4 Alto (riesgo de secuelas permanentes) · 5 Máximo (riesgo de muerte).
 · Si algo no aplica (por ejemplo no tienes alianza), borra ese bloque. Conserva las etiquetas [b] y [code] tal cual.
