@@ -8528,12 +8528,12 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .btab span.btab__pelt { font-size: 12px; color: var(--burnthesky-gray-lt); vertical-align: middle; }
 
 /* ubicación: una columna por ciudad */
-.btab__ciudades { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 10px; align-items: start; }
-.btab__ciudad { min-width: 0; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); background: var(--burnthesky-void); overflow: hidden; }
-.btab .btab__ch { margin: 0; padding: 11px 12px; text-align: center; font: 600 10px / 1.3 var(--burnthesky-ff-sans); letter-spacing: 1.1px; text-transform: uppercase; overflow-wrap: normal; word-break: normal; color: var(--btab-acc); background: color-mix(in srgb, var(--btab-acc) 8%, var(--burnthesky-void-3)); border: 0; border-bottom: 1px solid var(--burnthesky-line); }
-.btab ul.btab__nombres { list-style: none; margin: 0; padding: 8px 12px 10px; max-height: 360px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--btab-acc) 55%, transparent) transparent; }
-.btab ul.btab__nombres li { margin: 0; padding: 5px 0; list-style: none; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--burnthesky-white); }
-.btab ul.btab__nombres li + li { border-top: 1px solid color-mix(in srgb, var(--burnthesky-line) 60%, transparent); }
+.btab__ciudades { display: flex; flex-direction: column; gap: 10px; }
+.btab__ciudad { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-width: 0; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); background: var(--burnthesky-void); overflow: hidden; }
+.btab .btab__ch { margin: 0; padding: 12px; display: flex; align-items: center; justify-content: center; text-align: center; font: 600 10.5px / 1.3 var(--burnthesky-ff-sans); letter-spacing: 1.2px; text-transform: uppercase; overflow-wrap: normal; word-break: normal; color: var(--btab-acc); background: color-mix(in srgb, var(--btab-acc) 8%, var(--burnthesky-void-3)); border: 0; border-right: 1px solid var(--burnthesky-line); }
+.btab ul.btab__nombres { list-style: none; margin: 0; padding: 12px 16px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px 22px; max-height: 190px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--btab-acc) 55%, transparent) transparent; }
+.btab ul.btab__nombres li { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.4; color: var(--burnthesky-white); }
+.btab ul.btab__nombres li::before { content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--btab-acc); }
 .btab ul.btab__nombres a { color: var(--burnthesky-white); text-decoration: none; }
 .btab ul.btab__nombres a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -8541,7 +8541,8 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   .btab__tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
   .btab__tabs::-webkit-scrollbar { display: none; }
   .btab .btab__tabs a.btab__tab { padding: 11px 13px 12px; gap: 7px; }
-  .btab__ciudades { grid-template-columns: repeat(2, 1fr); }
+  .btab__ciudad { grid-template-columns: 1fr; }
+  .btab .btab__ch { border-right: 0; border-bottom: 1px solid var(--burnthesky-line); padding: 9px 12px; }
 }
 
 /* 96.1 Anomalías en fichas (.btab__anoms > .btab__anom) y tipo de empleo (.btab__tipo) */
@@ -8558,3 +8559,21 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .btab .btab__anomw b::before { content: "\2014\00a0"; }
 .btab span.btab__tipo { display: inline-block; padding: 4px 10px; border-radius: 6px; font: 600 9.5px / 1 var(--burnthesky-ff-sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--burnthesky-gray-lt); border: 1px solid var(--burnthesky-line); }
 @media (max-width: 600px) { .btab__anom { padding: 14px 14px 16px; } .btab .btab__anom p.btab__desc { text-align: left; } }
+
+/* 96.2 Empleos y negocios en ventanas por sector (.btab__sectores > .btab__sector > .btab__org) */
+.btab__sectores { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+.btab__sector { min-width: 0; border: 1px solid color-mix(in srgb, #b6a0d8 55%, var(--burnthesky-line)); border-radius: var(--burnthesky-r-md); background: var(--burnthesky-void); overflow: hidden; }
+.btab .btab__sh { margin: 0; padding: 11px 16px; display: flex; align-items: center; gap: 10px; font: 600 13px / 1.3 var(--burnthesky-ff-display); letter-spacing: .4px; text-transform: uppercase; color: var(--burnthesky-white); background: linear-gradient(90deg, color-mix(in srgb, var(--btab-acc) 48%, var(--burnthesky-void-3)), color-mix(in srgb, #b6a0d8 40%, var(--burnthesky-void-3))); border: 0; border-bottom: 1px solid var(--burnthesky-line); }
+.btab .btab__sh i { width: 18px; text-align: center; font-size: 14px; color: var(--burnthesky-white); }
+.btab__sb { max-height: 280px; overflow-y: auto; padding: 4px 16px 12px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--btab-acc) 55%, transparent) transparent; }
+.btab .btab__on { margin: 12px 0 6px; padding: 0 0 6px; text-align: center; font: 600 12px / 1.3 var(--burnthesky-ff-sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--burnthesky-white); border: 0; border-bottom: 1px solid var(--burnthesky-gray-lt); }
+.btab ul.btab__staff { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.btab ul.btab__staff li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.4; }
+.btab ul.btab__staff li::before { content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--btab-acc); }
+.btab ul.btab__staff li a { color: var(--burnthesky-white); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.btab ul.btab__staff li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btab ul.btab__staff li a.masc { color: #7fa6d6; } .btab ul.btab__staff li a.fem { color: #d98aa8; } .btab ul.btab__staff li a.nb { color: #b6a0d8; }
+.btab .btab__cargo { flex: 1 1 auto; min-width: 0; white-space: nowrap; word-break: normal; overflow-wrap: normal; font-size: 10.5px; letter-spacing: .8px; text-transform: uppercase; color: var(--burnthesky-gray-lt); }
+.btab .btab__cargo::before { content: "/\00a0"; }
+.btab ul.btab__staff li span.btab__cs { flex: none; margin-left: auto; padding: 3px 8px; font-size: 9px; }
+@media (max-width: 600px) { .btab__sectores { grid-template-columns: 1fr; } }
