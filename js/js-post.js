@@ -434,9 +434,11 @@
 
   /* Datos del panel del avatar (solo los que el usuario rellena, en este orden) */
   var DATOS = [
-    [/^edad$/, 'Edad'], [/orientacion/, 'Orientación sexual'], [/sentimental|estado-civil/, 'Estado sentimental'],
-    [/^alias/, 'Alias'], [/apodo/, 'Apodos'], [/ocupacion|profesion/, 'Ocupación'],
-    [/faccion/, 'Facción'], [/alianza/, 'Alianza'], [/ubicacion|residencia/, 'Ubicación']
+    [/^edad$/, 'Edad'], [/^alias/, 'Alias'], [/apodo/, 'Apodos'],
+    [/nacionalidad|lugar.*nacimiento/, 'Lugar de nacimiento / Nacionalidad'], [/ocupacion|profesion/, 'Ocupación'],
+    [/sentimental|estado-civil/, 'Estado sentimental'], [/economic/, 'Nivel económico'], [/orientacion/, 'Orientación sexual'],
+    [/afiliacion|faccion/, 'Afiliación'], [/alianza/, 'Alianza'], [/ubicacion|residencia/, 'Ubicación'],
+    [/faceclaim|played-by|face-claim/, 'Faceclaim']
   ];
   function panelDatos(campos) {
     var filas = [];

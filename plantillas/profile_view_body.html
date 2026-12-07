@@ -11,8 +11,9 @@
     campo, no hay que tocar la plantilla.
   · Campos que reconoce (el nombre exacto del panel; entre paréntesis, otros
     nombres que también valen):
-      Icono90 (imagen; círculo del avatar y panel del avatar de los mensajes) · Icono120 (imagen; icono de 120x120 de los mensajes) · Apodos · User (sale bajo el avatar) · Alias (alter ego, superhéroe) · Edad · Orientación ·
-      Estado sentimental · Ocupación · Facción (equipo, grupo) ·
+      Icono90 (imagen; círculo del avatar y panel del avatar de los mensajes) · Icono120 (imagen; icono de 120x120 de los mensajes) · Apodos · User (sale bajo el avatar) · Alias (alter ego, superhéroe) · Edad ·
+      Lugar de nacimiento / Nacionalidad · Ocupación · Estado sentimental (opcional: se oculta si está vacío) · Nivel económico (opcional) · Orientación sexual (opcional) ·
+      Afiliación (o Facción, equipo, grupo) · Faceclaim / Played by ·
       Alianza (dúo, dupla, pareja) · Ubicación · Frase ·
       Poderes · Créditos ·
       Fecha de nacimiento · Fecha de inscripción (estas dos solo se ven al
@@ -80,10 +81,13 @@
 
 			<div class="rperfil__tiles">
 				<div class="rtile" data-slot="edad"        data-label="Edad"></div>
-				<div class="rtile" data-slot="orientacion" data-label="Orientación"></div>
-				<div class="rtile" data-slot="sentimental" data-label="Estado sentimental"></div>
+				<div class="rtile" data-slot="lugar"       data-label="Lugar de nacimiento / Nacionalidad"></div>
 				<div class="rtile" data-slot="ocupacion"   data-label="Ocupación"></div>
-				<div class="rtile" data-slot="faccion"     data-label="Facción"></div>
+				<div class="rtile" data-slot="sentimental" data-label="Estado sentimental" data-opcional="1"></div>
+				<div class="rtile" data-slot="economico"   data-label="Nivel económico" data-opcional="1"></div>
+				<div class="rtile" data-slot="orientacion" data-label="Orientación sexual" data-opcional="1"></div>
+				<div class="rtile" data-slot="faccion"     data-label="Afiliación"></div>
+				<div class="rtile" data-slot="faceclaim"   data-label="Faceclaim / Played by"></div>
 				<div class="rtile" data-slot="alianza"     data-label="Alianza"></div>
 				<div class="rtile rtile--wide" data-slot="ubicacion" data-label="Ubicación"></div>
 			</div>
