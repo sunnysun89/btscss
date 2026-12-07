@@ -1748,21 +1748,32 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     });
   }
 
-  /* Tablillas con pestañas (.btab--pestanas): cada botón (.btab__tab) muestra su panel (.btab__panel) y oculta los demás; el botón n abre el panel n. */
+  /* Tablillas con pestañas (.btab--pestanas): cada botón (.btab__tab) muestra su panel (.btab__panel) y oculta los demás; el botón n abre el panel n.
+     El clic se atiende con UN solo oyente en el documento (no con onclick en cada botón): así sigue funcionando aunque otro script (p. ej. [limpio]) vuelva a escribir el HTML del mensaje. */
+  function pestanasIr(tab, n) {
+    var botones = tab.querySelectorAll('.btab__tab'), paneles = tab.querySelectorAll('.btab__panel');
+    if (!botones.length || !paneles.length) return;
+    Array.prototype.forEach.call(botones, function (b, i) { b.classList.toggle('is-on', i === n); b.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+    Array.prototype.forEach.call(paneles, function (p, i) { p.classList.toggle('is-on', i === n); });
+    tab.classList.add('btab--js');
+  }
   function pestanasBtab() {
+    if (!window.__btsPestanasClic) {
+      window.__btsPestanasClic = true;
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== document && !(t.classList && t.classList.contains('btab__tab'))) t = t.parentNode;
+        if (!t || t === document) return;
+        var tab = t.parentNode;
+        while (tab && tab !== document && !(tab.classList && tab.classList.contains('btab--pestanas'))) tab = tab.parentNode;
+        if (!tab || tab === document) return;
+        e.preventDefault();
+        pestanasIr(tab, Array.prototype.indexOf.call(tab.querySelectorAll('.btab__tab'), t));
+      }, false);
+    }
     Array.prototype.forEach.call(document.querySelectorAll('.btab--pestanas'), function (tab) {
-      if (tab.getAttribute('data-bts-tabs')) return; tab.setAttribute('data-bts-tabs', '1');
-      var botones = tab.querySelectorAll('.btab__tab'), paneles = tab.querySelectorAll('.btab__panel');
-      if (!botones.length || !paneles.length) return;
-      function ir(n) {
-        Array.prototype.forEach.call(botones, function (b, i) { b.classList.toggle('is-on', i === n); b.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
-        Array.prototype.forEach.call(paneles, function (p, i) { p.classList.toggle('is-on', i === n); });
-      }
-      Array.prototype.forEach.call(botones, function (b, i) {
-        b.setAttribute('role', 'tab');
-        b.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); ir(i); return false; };
-      });
-      tab.classList.add('btab--js'); ir(0);
+      if (!tab.querySelector('.btab__tab.is-on')) pestanasIr(tab, 0);
+      else tab.classList.add('btab--js');
     });
   }
   function limpiaPaginacion() {
