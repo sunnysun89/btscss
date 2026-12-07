@@ -1,22 +1,22 @@
 INSTRUCCIONES PARA EL STAFF
-Publica este formulario (todo lo que hay debajo de la línea «=== FORMULARIO ===») en el tema de instrucciones del registro, tal cual: cada bloque ya va dentro de su [code] para que el usuario lo copie con el botón «Copiar código». El usuario lo rellena cuando su expediente es aceptado y lo publica en el tema «Registro general». Después el staff pega cada bloque en la ventana que corresponda de la tablilla del registro general (plantillas/tablillas-admin.html). Todas las pestañas usan el mismo formato de ventanas, así que casi todo son <li>:
- · Identidad → <li> en la ventana de su clase.
+Publica este formulario (todo lo que hay debajo de la línea «=== FORMULARIO ===») en el tema de instrucciones del registro, tal cual: cada bloque ya va dentro de su [code] para que el usuario lo copie con el botón «Copiar código». El usuario lo rellena cuando su expediente es aceptado y lo publica en el tema «Registro general». Después el staff pega cada bloque en la ventana que corresponda de la tablilla del registro general (plantillas/tablillas-admin.html). Identidad es una tabla; el resto de pestañas usan ventanas, así que casi todo son <li>:
+ · Identidad → fila <tr> en la tabla de la pestaña Identidad (ordenada por clase y apellido).
  · Anomalía → ventana completa en la pestaña Anomalías, bajo la letra del poder (copia un <h5 class="btab__letra"> si falta la letra).
  · Ubicación → <li> en la ventana de su ciudad, bajo su zona o barrio (opcional).
  · Empleo o negocio → <li> en la ventana de su sector, bajo el nombre de su lugar de trabajo (si falta, copia un <div class="btab__org"> o una ventana <div class="btab__sector">). El staff pone la categoría social vigente.
  · Alianza y Organización → <li> en las ventanas de la pestaña Extras.
- · Peligro → <li> en la ventana «Nivel de peligro» de Extras.
+ · Peligro → <li> en la ventana «Nivel de peligro» de Extras, bajo el título de su nivel (1 · Mínimo … 5 · Máximo).
 
 === FORMULARIO ===
 REGISTRO GENERAL — cambia solo el texto («Apellido, Nombre», «Alias»…) y borra estas líneas de ayuda. No toques las etiquetas < > ni las clases.
 · PERFIL = el enlace a tu perfil (por ejemplo https://burnthesky.foroactivo.com/u12).
 · En los enlaces con class="masc", cambia masc por fem o nb según tu personaje (solo cambia el color del nombre).
 · Clase: S, A, B, C, D, E o V. Ciudad: Auckland, Wellington, Christchurch, Queenstown, Meridian, Rotorua o Tauranga.
-· Peligro: elige UN nivel y cambia el número de btab__pel--N y el texto. 1 Mínimo (rasguños, golpes) · 2 Bajo (heridas leves) · 3 Medio (heridas serias) · 4 Alto (riesgo de secuelas permanentes) · 5 Máximo (riesgo de muerte).
+· Peligro: elige UN nivel. 1 Mínimo (rasguños, golpes) · 2 Bajo (heridas leves) · 3 Medio (heridas serias) · 4 Alto (riesgo de secuelas permanentes) · 5 Máximo (riesgo de muerte).
 · Si algo no aplica (por ejemplo no tienes alianza), borra ese bloque. Conserva las etiquetas [b] y [code] tal cual.
 
-[b]Identidad[/b] (clase: ESCRIBE AQUÍ LA CLASE)
-[code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a><span class="btab__cargo">Alias</span><span class="btab__dt">Faceclaim · Usuario</span></li>[/code]
+[b]Identidad[/b]
+[code]<tr><td><b class="btab__cl">CLASE</b></td><td><a class="masc" href="PERFIL">Apellido, Nombre</a></td><td>Alias</td><td>Nombre del faceclaim</td><td>Usuario</td></tr>[/code]
 
 [b]Anomalía[/b]
 [code]<div class="btab__sector"><h4 class="btab__sh"><i class="fa-solid fa-burst"></i>Nombre del poder</h4><div class="btab__sb"><a class="masc btab__pj" href="PERFIL">@Apellido, Nombre</a><p class="btab__desc">Descripción: qué hace, de dónde viene y hasta dónde llega.</p><p class="btab__desc btab__anomw"><b>debilidad</b>Qué la limita o la vuelve vulnerable.</p></div></div>[/code]
@@ -33,5 +33,5 @@ REGISTRO GENERAL — cambia solo el texto («Apellido, Nombre», «Alias»…) y
 [b]Organización[/b] (corporación o facción: ESCRIBE AQUÍ SU NOMBRE)
 [code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a><span class="btab__cargo">Cargo (opcional)</span></li>[/code]
 
-[b]Peligro[/b]
-[code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a><span class="btab__dt"><span class="btab__pel btab__pel--3"></span><span class="btab__pelt">3 · Medio</span></span></li>[/code]
+[b]Peligro[/b] (nivel: ESCRIBE AQUÍ EL NIVEL, de 1 Mínimo a 5 Máximo)
+[code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a></li>[/code]
