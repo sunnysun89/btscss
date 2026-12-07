@@ -1442,6 +1442,22 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     var nivel = q1('[data-slot="nivel"]'), rango = q1('[data-slot="clase"]') || q1('[data-slot="rango"]'), creditos = q1('[data-slot="creditos"]');
     rellenaClase(raiz);
     var credTxt = creditos ? (creditos.querySelector('.rtile__v') || creditos).textContent.trim() : '';
+    /* Icono90 sin rellenar -> el círculo (.rperfil__avico) desaparece por completo hasta que el usuario ponga una imagen.
+       Se decide aquí (js-post.js se carga solo desde GitHub) y no depende de la versión de js-perfil.js pegada en el foro. */
+    (function () {
+      var campo90 = null;
+      for (var q = 0; q < rpf.length; q++) {
+        var l90 = rpf[q].querySelector('.rpf-l');
+        if (l90 && /icono-?90/.test(slug(l90.textContent))) campo90 = rpf[q].querySelector('.rpf-c');
+      }
+      var im90 = campo90 && campo90.querySelector('img');
+      var src90 = im90 ? (im90.getAttribute('data-src') || im90.currentSrc || im90.src || '') : '';
+      var tiene90 = !!(src90 && !/placehold/.test(src90));
+      var ico90 = raiz.querySelector('.rperfil__avico'), bar90 = raiz.querySelector('.rperfil__avbar');
+      if (ico90) ico90.classList.toggle('is-empty', !tiene90);
+      if (bar90) bar90.classList.toggle('sin-ico', !tiene90);
+    })();
+
     var info = el('div', 'rperfil__info');
     var pTile = el('div', 'rstat rstat--power rstat--poder');
     var pv = el('span', 'rtile__v'), pl = el('span', 'rtile__l', 'Poder');
