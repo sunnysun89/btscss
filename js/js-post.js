@@ -33,6 +33,7 @@
     med:    ['medall', 'insignia'],
     pop:    ['popularidad'],
     auto:   ['autocontrol'],
+    conf:   ['confianza'],                         // campo "Confianza en el gobierno" (0-100)
     oculto: ['cover', 'portada', 'icono56']
   };
 
@@ -317,7 +318,7 @@
 
   /* Barras de porcentaje bajo el avatar (campos "Popularidad" y "Autocontrol":
      el usuario escribe un número del 0 al 100, con o sin %). */
-  var BARRAS = [['pop', 'Popularidad', ['popularidad']], ['auto', 'Autocontrol', ['autocontrol']]];
+  var BARRAS = [['pop', 'Popularidad', ['popularidad']], ['auto', 'Autocontrol', ['autocontrol']], ['conf', 'Confianza en el gobierno', ['confianza']]];
   function porcentaje(c) {
     var t = c ? (c.querySelector('.postprofile-field-content') || c).textContent : '';
     var m = t.replace(',', '.').match(/\d+(\.\d+)?/);
@@ -861,6 +862,7 @@
       else if (/categoria.*(social|popularidad)/.test(sl)) { /* categoría social: solo se muestra en los mensajes */ }
       else if (/popularidad/.test(sl)) f.pop = c;
       else if (/autocontrol/.test(sl)) f.auto = c;
+      else if (/confianza/.test(sl)) f.conf = c;
       else if (/aliad[oa].*descripcion|descripcion.*aliad[oa]/.test(sl)) aliadoDesc = c;
       else if (/(detalle|descripcion|explicacion).*poder|poder.*(detalle|descripcion|explicacion)/.test(sl)) detalle = c;
       else if (/aliad[oa].*(imagen|img)|(imagen|img).*aliad[oa]/.test(sl)) aliado = c;
@@ -1613,6 +1615,7 @@
         else if (!f.poder && (slug(nombre(c)) === 'poder' || es(c, CLAVES.poder))) f.poder = c;
         else if (!f.pop && es(c, CLAVES.pop)) f.pop = c;
         else if (!f.auto && es(c, CLAVES.auto)) f.auto = c;
+        else if (!f.conf && es(c, CLAVES.conf)) f.conf = c;
         else if (!f.imp1 && esImplante(c, 1)) f.imp1 = c;
         else if (!f.imp2 && esImplante(c, 2)) f.imp2 = c;
         else if (!f.inv && es(c, CLAVES.inv)) f.inv = c;
@@ -1671,12 +1674,12 @@
       contactos(post, f.playlist, f.extras);
       if (f.playlist && f.playlist.parentNode) f.playlist.parentNode.removeChild(f.playlist);
 
-      /* barras Popularidad / Autocontrol, debajo del poder */
+      /* barras Popularidad / Autocontrol / Confianza en el gobierno, debajo del poder */
       var yaBarras = post.querySelector('.rbars');
       if (yaBarras) yaBarras.parentNode.removeChild(yaBarras);
       var ancla = poBox || frBox || post.querySelector('.ravatar');
       if (ancla && ancla.parentNode) ancla.parentNode.insertBefore(barras(f), ancla.nextSibling);
-      ['pop', 'auto'].forEach(function (k) { if (f[k] && f[k].parentNode) f[k].parentNode.removeChild(f[k]); });
+      ['pop', 'auto', 'conf'].forEach(function (k) { if (f[k] && f[k].parentNode) f[k].parentNode.removeChild(f[k]); });
 
       /* paleta del mensaje según el color del grupo del autor */
       try {

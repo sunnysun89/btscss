@@ -214,11 +214,19 @@
     var ci = buscar("icono56");
     if (ci) {
       var ii = ci.el.querySelector("img"), ico = root.querySelector(".rperfil__avico");
-      if (ii && ico) {
+      var src90 = ii ? (ii.getAttribute("data-src") || ii.currentSrc || ii.src || "") : "";
+      if (ii && ico && src90 && !/placehold/.test(src90)) {
         var im2 = new Image(); im2.alt = "";
-        im2.src = ii.getAttribute("data-src") || ii.currentSrc || ii.src;
+        im2.src = src90;
         ico.innerHTML = ""; ico.appendChild(im2);
+      } else if (ico) {
+        /* Icono90 sin rellenar: no se muestra el círculo (la barra del grupo se ajusta con .sin-ico) */
+        ico.classList.add("is-empty");
+        var barra90 = ico.closest(".rperfil__avbar"); if (barra90) barra90.classList.add("sin-ico");
       }
+    } else {
+      var ico0 = root.querySelector(".rperfil__avico");
+      if (ico0) { ico0.classList.add("is-empty"); var barra0 = ico0.closest(".rperfil__avbar"); if (barra0) barra0.classList.add("sin-ico"); }
     }
 
     /* 2. Huecos de texto: apodos, alias, tiles y frase */

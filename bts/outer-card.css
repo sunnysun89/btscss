@@ -8584,3 +8584,8 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .btab .btab__anomw b { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 5px; font: 600 10.5px / 1.4 var(--burnthesky-ff-sans); letter-spacing: .6px; color: var(--burnthesky-gray-lt); background: color-mix(in srgb, var(--burnthesky-white) 12%, transparent); }
 .btab .btab__anomw b::before { content: "\2014\00a0"; }
 @media (max-width: 700px) { .btab__sector--ancho .btab__sb { grid-template-columns: 1fr; } }
+
+/* 97. Perfil: Icono90 sin rellenar -> no hay círculo (.rperfil__avico.is-empty) y la barra del grupo se queda más baja (.sin-ico)
+   Tercera barra del perfil y de los mensajes: "Confianza en el gobierno" (campo de perfil del mismo nombre, 0-100). */
+.rperfil__avico.is-empty { display: none !important; }
+.rperfil__avbar.sin-ico { height: 64px; min-height: 0; margin-top: -32px; padding: 10px; justify-content: center; }

@@ -528,6 +528,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     med:    ['medall', 'insignia'],
     pop:    ['popularidad'],
     auto:   ['autocontrol'],
+    conf:   ['confianza'],                         // campo "Confianza en el gobierno" (0-100)
     oculto: ['cover', 'portada', 'icono56']
   };
 
@@ -812,7 +813,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 
   /* Barras de porcentaje bajo el avatar (campos "Popularidad" y "Autocontrol":
      el usuario escribe un número del 0 al 100, con o sin %). */
-  var BARRAS = [['pop', 'Popularidad', ['popularidad']], ['auto', 'Autocontrol', ['autocontrol']]];
+  var BARRAS = [['pop', 'Popularidad', ['popularidad']], ['auto', 'Autocontrol', ['autocontrol']], ['conf', 'Confianza en el gobierno', ['confianza']]];
   function porcentaje(c) {
     var t = c ? (c.querySelector('.postprofile-field-content') || c).textContent : '';
     var m = t.replace(',', '.').match(/\d+(\.\d+)?/);
@@ -1356,6 +1357,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       else if (/categoria.*(social|popularidad)/.test(sl)) { /* categoría social: solo se muestra en los mensajes */ }
       else if (/popularidad/.test(sl)) f.pop = c;
       else if (/autocontrol/.test(sl)) f.auto = c;
+      else if (/confianza/.test(sl)) f.conf = c;
       else if (/aliad[oa].*descripcion|descripcion.*aliad[oa]/.test(sl)) aliadoDesc = c;
       else if (/(detalle|descripcion|explicacion).*poder|poder.*(detalle|descripcion|explicacion)/.test(sl)) detalle = c;
       else if (/aliad[oa].*(imagen|img)|(imagen|img).*aliad[oa]/.test(sl)) aliado = c;
@@ -2108,6 +2110,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
         else if (!f.poder && (slug(nombre(c)) === 'poder' || es(c, CLAVES.poder))) f.poder = c;
         else if (!f.pop && es(c, CLAVES.pop)) f.pop = c;
         else if (!f.auto && es(c, CLAVES.auto)) f.auto = c;
+        else if (!f.conf && es(c, CLAVES.conf)) f.conf = c;
         else if (!f.imp1 && esImplante(c, 1)) f.imp1 = c;
         else if (!f.imp2 && esImplante(c, 2)) f.imp2 = c;
         else if (!f.inv && es(c, CLAVES.inv)) f.inv = c;
@@ -2166,12 +2169,12 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       contactos(post, f.playlist, f.extras);
       if (f.playlist && f.playlist.parentNode) f.playlist.parentNode.removeChild(f.playlist);
 
-      /* barras Popularidad / Autocontrol, debajo del poder */
+      /* barras Popularidad / Autocontrol / Confianza en el gobierno, debajo del poder */
       var yaBarras = post.querySelector('.rbars');
       if (yaBarras) yaBarras.parentNode.removeChild(yaBarras);
       var ancla = poBox || frBox || post.querySelector('.ravatar');
       if (ancla && ancla.parentNode) ancla.parentNode.insertBefore(barras(f), ancla.nextSibling);
-      ['pop', 'auto'].forEach(function (k) { if (f[k] && f[k].parentNode) f[k].parentNode.removeChild(f[k]); });
+      ['pop', 'auto', 'conf'].forEach(function (k) { if (f[k] && f[k].parentNode) f[k].parentNode.removeChild(f[k]); });
 
       /* paleta del mensaje según el color del grupo del autor */
       try {
@@ -2532,11 +2535,19 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     var ci = buscar("icono56");
     if (ci) {
       var ii = ci.el.querySelector("img"), ico = root.querySelector(".rperfil__avico");
-      if (ii && ico) {
+      var src90 = ii ? (ii.getAttribute("data-src") || ii.currentSrc || ii.src || "") : "";
+      if (ii && ico && src90 && !/placehold/.test(src90)) {
         var im2 = new Image(); im2.alt = "";
-        im2.src = ii.getAttribute("data-src") || ii.currentSrc || ii.src;
+        im2.src = src90;
         ico.innerHTML = ""; ico.appendChild(im2);
+      } else if (ico) {
+        /* Icono90 sin rellenar: no se muestra el círculo (la barra del grupo se ajusta con .sin-ico) */
+        ico.classList.add("is-empty");
+        var barra90 = ico.closest(".rperfil__avbar"); if (barra90) barra90.classList.add("sin-ico");
       }
+    } else {
+      var ico0 = root.querySelector(".rperfil__avico");
+      if (ico0) { ico0.classList.add("is-empty"); var barra0 = ico0.closest(".rperfil__avbar"); if (barra0) barra0.classList.add("sin-ico"); }
     }
 
     /* 2. Huecos de texto: apodos, alias, tiles y frase */
