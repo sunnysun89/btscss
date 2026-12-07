@@ -2,7 +2,7 @@ INSTRUCCIONES PARA EL STAFF
 Publica este formulario (todo lo que hay debajo de la línea «=== FORMULARIO ===») en el tema de instrucciones del registro, tal cual: cada bloque ya va dentro de su [code] para que el usuario lo copie con el botón «Copiar código». El usuario lo rellena cuando su expediente es aceptado y lo publica en el tema «Registro general». Después el staff pega cada fila en la tabla de su pestaña de la tablilla del registro general (plantillas/tablillas-admin.html):
  · Identidad → fila <tr> en la pestaña Identidad (ordenada por clase y apellido).
  · Anomalía → ficha <div> dentro de la pestaña Anomalías (ordenadas por el nombre del poder, bajo su letra).
- · Ubicación → <li> dentro de la fila de la ciudad que el usuario indique.
+ · Ubicación → <li> dentro de la ventana de la ciudad que el usuario indique, bajo su zona o barrio (si no hay zona, en la zona genérica).
  · Empleo o negocio → <li> dentro de la ventana de su sector y bajo el nombre de su lugar de trabajo (si el lugar o el sector no existen, copia un <div class="btab__org"> o un <div class="btab__sector">). El staff pone la categoría social vigente.
  · Alianza y Organización → <li> en las listas de la pestaña Extras.
  · Peligro → fila <tr> en la tabla de peligro de la pestaña Extras.
@@ -22,8 +22,8 @@ REGISTRO GENERAL — cambia solo el texto («Apellido, Nombre», «Alias»…) y
 [b]Anomalía[/b]
 [code]<div class="btab__anom"><b class="btab__poder">Nombre del poder</b><a class="masc btab__pj" href="PERFIL">@Apellido, Nombre</a><p class="btab__desc btab__anomd">Descripción: qué hace, de dónde viene y hasta dónde llega.</p><p class="btab__desc btab__anomw"><b>debilidad</b>Qué la limita o la vuelve vulnerable.</p></div>[/code]
 
-[b]Ubicación[/b] (ciudad: ESCRIBE AQUÍ LA CIUDAD)
-[code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a></li>[/code]
+[b]Ubicación[/b] (ciudad: ESCRIBE AQUÍ LA CIUDAD · zona o barrio, opcional: ESCRIBE AQUÍ LA ZONA)
+[code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a><span class="btab__cargo">Dirección o piso (opcional)</span></li>[/code]
 
 [b]Empleo o negocio[/b] (sector: ESCRIBE AQUÍ EL SECTOR, por ejemplo Sanidad, Fuerzas de seguridad, Gobierno y política, Entretenimiento, Medios de comunicación, Ciencia y tecnología, Comercio y hostelería u Otros · lugar de trabajo: ESCRIBE AQUÍ EL NOMBRE DEL HOSPITAL, AGENCIA, NEGOCIO…)
 [code]<li><a class="masc" href="PERFIL">Apellido, Nombre</a><span class="btab__cargo">Cargo</span><span class="btab__cs">CATEGORÍA SOCIAL</span></li>[/code]
