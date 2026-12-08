@@ -2,10 +2,12 @@
 Estilos: sección 97 de bts/outer-card.css. Una sola línea, sin style="…". Toma el color de la tablilla que lo contiene.
 
 PIEZAS
-  Imagen ............... <div class="bdlg__img"><img src="URL" alt=""></div>  (siempre 180 × 200 px, a la izquierda; la imagen se recorta para llenar el marco)
+  Imagen ............... <div class="bdlg__img"><img src="URL" alt=""></div>  (siempre 180 × 280 px, a la izquierda; la imagen se recorta para llenar el marco)
   Nombre ............... <div class="bdlg__nombre">Nombre</div>  (pestaña sobre el cuadro; se puede omitir)
   Cuadro de texto ...... <div class="bdlg__caja"><p>Texto…</p></div>  (con cursor ▼ parpadeante; varios <p> = varios párrafos; <b> destaca con el color, <em> cursiva)
   Opciones ............. <ul class="bdlg__ops"><li>Opción A</li><li><a href="URL">Opción que lleva a un mensaje</a></li></ul>  (opcional; va dentro de bdlg__main, debajo del cuadro)
+                         Cada opción puede ser solo texto o llevar enlace: para ponerlo, envuelve el texto en <a href="URL">…</a> (toda la fila se vuelve clicable y sale con ↗);
+                         para quitarlo, deja el texto sin el <a>.
 VARIANTES (en la clase del contenedor): bdlg--der (imagen a la derecha) · bdlg--sin-cursor (sin el triángulo parpadeante)
 En pantallas estrechas la imagen pasa arriba, centrada.
 -->
