@@ -8589,3 +8589,90 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
    Tercera barra del perfil y de los mensajes: "Confianza en el gobierno" (campo de perfil del mismo nombre, 0-100). */
 .rperfil__avico.is-empty { display: none !important; }
 .rperfil__avbar.sin-ico { height: 64px; min-height: 0; margin-top: -32px; padding: 10px; justify-content: center; }
+
+/* ==========================================================================
+   97. Tablilla de guía con pestañas (.bguia--pestanas) y bloque de diálogo (.bdlg)
+   ---- Pestañas de la guía ----
+   - .bguia__tabs: fila de botones <a class="bguia__tab">; .bguia__panel: un panel por botón (el botón n abre el panel n).
+   - Un botón con un enlace real (href="https://…") NO abre panel: lleva a esa dirección (p. ej. un mensaje del foro). No cuenta para el orden de los paneles.
+   - El JS (pestanasBguia) añade .bguia--js a la tablilla y .is-on al botón y al panel activos. Sin JS se ven todos los paneles seguidos.
+   ---- Diálogo de videojuego (.bdlg) ----
+   - Se puede poner dentro de cualquier tablilla (.bguia, .btab, .bgos, .bpost…). Toma el color de la tablilla que lo contiene.
+   - Imagen fija de 180 × 200 px a la izquierda (.bdlg__img); a la derecha, pestaña con el nombre (.bdlg__nombre), cuadro de texto (.bdlg__caja)
+     con cursor parpadeante y, opcionalmente, opciones de respuesta (.bdlg__ops).
+   ========================================================================== */
+.bguia .bguia__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 24px; padding: 0 0 14px; border-bottom: 1px solid var(--burnthesky-line); }
+.bguia .bguia__tabs a.bguia__tab {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; flex: 0 0 auto;
+  border: 1px solid var(--burnthesky-line); background: color-mix(in srgb, var(--burnthesky-void) 70%, transparent); color: var(--burnthesky-gray-lt);
+  font: 600 10.5px / 1 var(--burnthesky-ff-sans); letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none; white-space: nowrap; word-break: normal; overflow-wrap: normal;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.bguia .bguia__tabs a.bguia__tab i { color: inherit; font-size: 12px; line-height: 1; }
+.bguia .bguia__tabs a.bguia__tab:hover { color: var(--burnthesky-white); border-color: color-mix(in srgb, var(--bguia-acc) 55%, var(--burnthesky-line)); }
+.bguia .bguia__tabs a.bguia__tab.is-on { color: var(--burnthesky-void); background: var(--bguia-acc); border-color: var(--bguia-acc); box-shadow: 0 0 18px color-mix(in srgb, var(--bguia-acc) 35%, transparent); }
+.bguia .bguia__tabs a.bguia__tab.is-on i { color: inherit; }
+.bguia .bguia__tabs a.bguia__tab[href]:not([href^="#"]):not([href=""])::after { content: "\2197"; margin-left: 2px; font-size: 11px; opacity: .8; }
+.bguia__panel { display: block; min-width: 0; }
+.bguia__panel + .bguia__panel { margin-top: 30px; }
+.bguia--js .bguia__panel { display: none; margin-top: 0; }
+.bguia--js .bguia__panel.is-on { display: block; animation: bguia-pan .3s ease both; }
+@keyframes bguia-pan { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* diálogo de videojuego */
+.bdlg {
+  --bdlg-acc: var(--bguia-acc, var(--btab-acc, var(--burnthesky-red-vivid)));
+  position: relative; display: flex; align-items: flex-end; gap: 18px; margin: 18px 0; padding: 0; box-sizing: border-box; text-align: left;
+  font-family: var(--burnthesky-ff-post, var(--burnthesky-ff-sans)); color: var(--burnthesky-white);
+}
+.bdlg, .bdlg * { box-sizing: border-box; }
+.bdlg > br, .bdlg__main > br, .bdlg__ops > br { display: none !important; }
+.bdlg .bdlg__img {
+  flex: 0 0 180px; width: 180px; height: 200px; margin: 0; padding: 0; overflow: hidden; position: relative;
+  border: 1px solid color-mix(in srgb, var(--bdlg-acc) 55%, var(--burnthesky-line)); border-radius: var(--burnthesky-r-sm);
+  background: color-mix(in srgb, var(--bdlg-acc) 10%, var(--burnthesky-void));
+  box-shadow: 0 0 0 3px var(--burnthesky-void-2), 0 0 0 4px color-mix(in srgb, var(--bdlg-acc) 30%, transparent), 0 10px 26px rgba(0, 0, 0, .4);
+}
+.bdlg .bdlg__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 3px); }
+.bdlg .bdlg__img img { display: block; width: 180px; height: 200px; max-width: none; object-fit: cover; object-position: center top; border: 0; margin: 0; }
+.bdlg .bdlg__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.bdlg .bdlg__nombre {
+  align-self: flex-start; display: inline-block; margin: 0 0 -1px 14px; padding: 6px 16px 5px; position: relative; z-index: 1;
+  font: 600 12px / 1.2 var(--burnthesky-ff-display); letter-spacing: 2px; text-transform: uppercase; color: var(--burnthesky-void);
+  background: var(--bdlg-acc); border: 1px solid var(--bdlg-acc); border-bottom: 0; border-radius: var(--burnthesky-r-sm) var(--burnthesky-r-sm) 0 0;
+}
+.bdlg .bdlg__caja {
+  position: relative; margin: 0; padding: 18px 40px 22px 22px; min-height: 110px;
+  background: color-mix(in srgb, var(--burnthesky-void) 88%, transparent);
+  border: 1px solid var(--bdlg-acc); border-radius: var(--burnthesky-r-sm);
+  box-shadow: inset 0 0 0 3px var(--burnthesky-void-2), inset 0 0 0 4px color-mix(in srgb, var(--bdlg-acc) 30%, transparent), 0 0 24px color-mix(in srgb, var(--bdlg-acc) 12%, transparent);
+}
+.bdlg .bdlg__caja p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; text-align: left; color: var(--burnthesky-white); }
+.bdlg .bdlg__caja p:last-of-type { margin-bottom: 0; }
+.bdlg .bdlg__caja b, .bdlg .bdlg__caja strong { font-weight: 600; color: var(--bdlg-acc); }
+.bdlg .bdlg__caja em { font-style: italic; color: var(--burnthesky-gray-lt); }
+.bdlg .bdlg__caja a { color: var(--bdlg-acc); text-decoration: underline; text-underline-offset: 3px; }
+.bdlg .bdlg__caja::after {
+  content: ""; position: absolute; right: 16px; bottom: 12px; width: 0; height: 0;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--bdlg-acc); animation: bdlg-cur 1s steps(2, start) infinite;
+}
+.bdlg--sin-cursor .bdlg__caja::after { display: none; }
+@keyframes bdlg-cur { to { visibility: hidden; } }
+.bdlg .bdlg__ops { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.bdlg .bdlg__ops li {
+  position: relative; margin: 0; padding: 9px 14px 9px 34px; font-size: 13px; line-height: 1.5; color: var(--burnthesky-white); text-align: left;
+  background: color-mix(in srgb, var(--burnthesky-void) 75%, transparent); border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-sm);
+  transition: border-color .2s ease, background .2s ease;
+}
+.bdlg .bdlg__ops li::before { content: "\25B6"; position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 9px; color: var(--bdlg-acc); opacity: .55; }
+.bdlg .bdlg__ops li:hover { border-color: var(--bdlg-acc); background: color-mix(in srgb, var(--bdlg-acc) 10%, var(--burnthesky-void)); }
+.bdlg .bdlg__ops li:hover::before { opacity: 1; }
+.bdlg .bdlg__ops li a { color: inherit; text-decoration: none; }
+/* imagen a la derecha */
+.bdlg--der { flex-direction: row-reverse; }
+.bdlg--der .bdlg__nombre { align-self: flex-end; margin: 0 14px -1px 0; }
+@media (max-width: 600px) {
+  .bdlg { flex-direction: column; align-items: stretch; gap: 14px; }
+  .bdlg .bdlg__img { align-self: center; }
+  .bdlg .bdlg__caja { padding: 16px 34px 20px 16px; }
+}

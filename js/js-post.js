@@ -102,12 +102,12 @@
       lista.forEach(function (t) {
         var par = t.parentNode;
         if (!par || /[^\s\u00a0]/.test(t.nodeValue)) return;
-        if (par.closest && par.closest('[class*="__txt"], .btab__desc, pre, code')) return;
+        if (par.closest && par.closest('[class*="__txt"], .btab__desc, .bdlg__caja, pre, code')) return;
         var d = window.getComputedStyle(par).display;
         if (/flex|grid/.test(d) || !(enLinea(t.previousSibling) && enLinea(t.nextSibling))) par.removeChild(t);
       });
       var brs = tabs[i].querySelectorAll('br');
-      for (var k = 0; k < brs.length; k++) if (!brs[k].closest('[class*="__txt"], .btab__desc')) brs[k].parentNode.removeChild(brs[k]);
+      for (var k = 0; k < brs.length; k++) if (!brs[k].closest('[class*="__txt"], .btab__desc, .bdlg__caja')) brs[k].parentNode.removeChild(brs[k]);
     }
   }
 
@@ -1301,6 +1301,36 @@
       else tab.classList.add('btab--js');
     });
   }
+  /* Tablilla de guía con pestañas (.bguia--pestanas): el botón n (.bguia__tab sin enlace real) abre el panel n (.bguia__panel).
+     Un botón con href real (no "#") se deja actuar como enlace normal y no cuenta para el orden de los paneles. Mismo oyente único en el documento que arriba. */
+  function bguiaEsEnlace(b) { var h = (b.getAttribute('href') || '').replace(/\s/g, ''); return !!h && h.charAt(0) !== '#' && !/^javascript:/i.test(h); }
+  function bguiaBotones(t) { return Array.prototype.filter.call(t.querySelectorAll('.bguia__tab'), function (b) { return !bguiaEsEnlace(b); }); }
+  function pestanasBguiaIr(tab, n) {
+    var botones = bguiaBotones(tab), paneles = tab.querySelectorAll('.bguia__panel');
+    if (!botones.length || !paneles.length) return;
+    botones.forEach(function (b, i) { b.classList.toggle('is-on', i === n); b.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+    Array.prototype.forEach.call(paneles, function (p, i) { p.classList.toggle('is-on', i === n); });
+    tab.classList.add('bguia--js');
+  }
+  function pestanasBguia() {
+    if (!window.__btsBguiaClic) {
+      window.__btsBguiaClic = true;
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== document && !(t.classList && t.classList.contains('bguia__tab'))) t = t.parentNode;
+        if (!t || t === document || bguiaEsEnlace(t)) return;
+        var tab = t.parentNode;
+        while (tab && tab !== document && !(tab.classList && tab.classList.contains('bguia--pestanas'))) tab = tab.parentNode;
+        if (!tab || tab === document) return;
+        e.preventDefault();
+        pestanasBguiaIr(tab, bguiaBotones(tab).indexOf(t));
+      }, false);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.bguia--pestanas'), function (tab) {
+      if (!tab.querySelector('.bguia__tab.is-on')) pestanasBguiaIr(tab, 0);
+      else tab.classList.add('bguia--js');
+    });
+  }
   function limpiaPaginacion() {
     Array.prototype.forEach.call(document.querySelectorAll('.topic-actions .pagination'), function (p) {
       Array.prototype.slice.call(p.childNodes).forEach(function (n) {
@@ -1603,7 +1633,7 @@
   var avisado = false;
 
   function arrancar() {
-    try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {}
+    try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); pestanasBguia(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {}
     var posts = document.querySelectorAll('.post');
     for (var n = 0; n < posts.length; n++) {
       var post = posts[n];
@@ -1784,7 +1814,7 @@
     }
   }
 
-  function tarde() { setTimeout(arrancar, 0); setTimeout(function () { try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {} }, 800); }
+  function tarde() { setTimeout(arrancar, 0); setTimeout(function () { try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); pestanasBguia(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {} }, 800); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tarde);
   else tarde();
 }();

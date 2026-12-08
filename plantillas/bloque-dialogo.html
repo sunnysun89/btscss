@@ -1,0 +1,12 @@
+<!-- BLOQUE DE DIÁLOGO DE VIDEOJUEGO · se puede pegar DENTRO de cualquier tablilla (guía, registro, Instagram, X, etc.) o suelto en un mensaje
+Estilos: sección 97 de bts/outer-card.css. Una sola línea, sin style="…". Toma el color de la tablilla que lo contiene.
+
+PIEZAS
+  Imagen ............... <div class="bdlg__img"><img src="URL" alt=""></div>  (siempre 180 × 200 px, a la izquierda; la imagen se recorta para llenar el marco)
+  Nombre ............... <div class="bdlg__nombre">Nombre</div>  (pestaña sobre el cuadro; se puede omitir)
+  Cuadro de texto ...... <div class="bdlg__caja"><p>Texto…</p></div>  (con cursor ▼ parpadeante; varios <p> = varios párrafos; <b> destaca con el color, <em> cursiva)
+  Opciones ............. <ul class="bdlg__ops"><li>Opción A</li><li><a href="URL">Opción que lleva a un mensaje</a></li></ul>  (opcional; va dentro de bdlg__main, debajo del cuadro)
+VARIANTES (en la clase del contenedor): bdlg--der (imagen a la derecha) · bdlg--sin-cursor (sin el triángulo parpadeante)
+En pantallas estrechas la imagen pasa arriba, centrada.
+-->
+<div class="bdlg"><div class="bdlg__img"><img src="https://i.imgur.com/EJEMPLO.png" alt=""></div><div class="bdlg__main"><div class="bdlg__nombre">Director</div><div class="bdlg__caja"><p>Llegas tarde. La ciudad no espera a nadie, y menos a quien <b>no sabe lo que busca</b>.</p><p><em>Sus ojos no se apartan del expediente.</em></p></div><ul class="bdlg__ops"><li>Pedir disculpas.</li><li>Preguntar por el expediente.</li><li><a href="https://burnthesky.foroactivo.com/">Marcharse sin decir nada.</a></li></ul></div></div>
