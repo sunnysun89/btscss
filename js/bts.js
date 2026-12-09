@@ -1826,6 +1826,28 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       else tab.classList.add('bguia--js');
     });
   }
+  /* Barra "Estás aquí": convierte el elemento nativo .pathname-box (enlaces a.nav) en una barra fija abajo a la derecha.
+     En el índice no se muestra; de las repeticiones (arriba y abajo de la página) solo queda una. Los separadores » nativos se sustituyen por ›. */
+  function migasFlotantes() {
+    var cajas = document.querySelectorAll('.pathname-box'), ruta = location.pathname.replace(/\/+$/, '');
+    if (!cajas.length) return;
+    var enIndice = ruta === '' || /^\/(forum|index|index\.forum)$/i.test(ruta);
+    var primera = null;
+    Array.prototype.forEach.call(cajas, function (c) {
+      if (enIndice || !c.querySelector('a.nav') || primera) { c.classList.remove('bts-migas'); if (primera || enIndice) c.classList.add('bts-oculto'); return; }
+      primera = c; c.classList.add('bts-migas'); c.classList.remove('bts-oculto');
+      Array.prototype.forEach.call(c.querySelectorAll('p'), function (p) {
+        Array.prototype.slice.call(p.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var t = n.nodeValue.replace(/\s+/g, ' ');
+            if (/^[\s»›>\-–—·|/]+$/.test(t) && /[»›>\-–—·|/]/.test(t)) { var s = document.createElement('span'); s.className = 'bts-migas__sep'; s.textContent = '›'; p.replaceChild(s, n); }
+            else if (!/\S/.test(t)) p.removeChild(n);
+            else n.nodeValue = t.replace(/\s*[»›>]\s*/g, ' ');
+          }
+        });
+      });
+    });
+  }
   function limpiaPaginacion() {
     Array.prototype.forEach.call(document.querySelectorAll('.topic-actions .pagination'), function (p) {
       Array.prototype.slice.call(p.childNodes).forEach(function (n) {
@@ -2128,7 +2150,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   var avisado = false;
 
   function arrancar() {
-    try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); pestanasBguia(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {}
+    try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); pestanasBguia(); migasFlotantes(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {}
     var posts = document.querySelectorAll('.post');
     for (var n = 0; n < posts.length; n++) {
       var post = posts[n];
@@ -2309,7 +2331,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     }
   }
 
-  function tarde() { setTimeout(arrancar, 0); setTimeout(function () { try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); pestanasBguia(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {} }, 800); }
+  function tarde() { setTimeout(arrancar, 0); setTimeout(function () { try { limpiaFichas(); cajasCodigo(); navCategorias(); pestanasBtab(); pestanasBguia(); migasFlotantes(); limpiaPaginacion(); iconosPost(); botonesTema(); perfil(); premiosPerfil(); indiceV3(); bannerArriba(); foroVista(); } catch (e) {} }, 800); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tarde);
   else tarde();
 }();

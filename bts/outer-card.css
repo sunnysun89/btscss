@@ -8678,3 +8678,30 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   .bdlg .bdlg__img { align-self: center; }
   .bdlg .bdlg__caja { padding: 16px 34px 20px 16px; }
 }
+
+/* ==========================================================================
+   98. Barra "Estás aquí" (esquina inferior derecha)
+   Usa el elemento nativo de Foroactivo .pathname-box (los enlaces a.nav: Categoría » Foro » Subforo » Tema).
+   El JS (migasFlotantes) marca la primera con .bts-migas y oculta las repetidas; en el índice no se muestra.
+   ========================================================================== */
+.pathname-box.bts-migas {
+  position: fixed !important; right: 16px; bottom: 16px; left: auto; top: auto; z-index: 90; float: none !important; order: 0;
+  width: auto !important; max-width: min(820px, calc(100vw - 100px)); margin: 0 !important; padding: 9px 16px 9px 14px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 10px; overflow: hidden;
+  background: rgba(21, 18, 26, .94); backdrop-filter: blur(6px);
+  border: 1px solid var(--burnthesky-line); border-left: 3px solid var(--burnthesky-red-vivid, var(--burnthesky-red)); border-radius: var(--burnthesky-r-sm, 6px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+  font: 500 10.5px / 1.4 var(--burnthesky-ff-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--burnthesky-gray-lt);
+  white-space: nowrap;
+}
+.pathname-box.bts-migas::before { content: "\f3c5"; font: 900 12px / 1 "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome"; color: var(--burnthesky-red-vivid, var(--burnthesky-red)); flex: 0 0 auto; }
+.pathname-box.bts-migas > p { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; overflow: hidden; white-space: nowrap; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.pathname-box.bts-migas a.nav, .pathname-box.bts-migas a.nav span { color: var(--burnthesky-gray-lt); text-decoration: none; font: inherit; letter-spacing: inherit; }
+.pathname-box.bts-migas a.nav { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: color .2s ease; }
+.pathname-box.bts-migas a.nav:first-of-type { flex-shrink: 0; }
+.pathname-box.bts-migas a.nav:hover { color: var(--burnthesky-white); }
+.pathname-box.bts-migas a.nav:last-of-type { color: var(--burnthesky-white); }
+.pathname-box.bts-migas .bts-migas__sep { flex: 0 0 auto; color: var(--burnthesky-red-vivid, var(--burnthesky-red)); opacity: .8; font-size: 10px; }
+@media (max-width: 700px) {
+  .pathname-box.bts-migas { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); padding: 8px 12px; font-size: 9.5px; letter-spacing: 1.2px; }
+}
