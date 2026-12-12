@@ -104,7 +104,7 @@
   --burnthesky-lh-body:       1.75;
 
   /* ---- Layout ---- */
-  --burnthesky-w-main:        1230px;
+  --burnthesky-w-main:        1440px;     /* ancho de cabecera e índice (antes 1230px) */
   --burnthesky-navbar-h:      46px;
   --burnthesky-gap:           14px;
   --burnthesky-pad:           20px;
@@ -151,7 +151,7 @@
   /* ---- Banner ---- */
   --burnthesky-banner-x:          calc(-1 * var(--burnthesky-content-left));   /* con 100vw: borde izquierdo de la pantalla; con un ancho fijo pon 0 */
   --burnthesky-banner-w:          100vw;                 /* ancho de la imagen: 100vw = pantalla completa; o ej. 1120px */
-  --burnthesky-banner-h:          calc(min(var(--burnthesky-w-main), 100vw - 32px) * 9 / 16);
+  --burnthesky-banner-h:          calc(min(1230px, 100vw - 32px) * 9 / 16);   /* alto fijo: no crece con --burnthesky-w-main */
   --burnthesky-banner-title:      clamp(48px, 8vw, 110px);
   --burnthesky-banner-title-ls:   -1px;
   --burnthesky-banner-desc:       var(--burnthesky-fs-sm);
@@ -8755,3 +8755,82 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .bguia .bguia__tx { margin: 0 0 16px; }
 .bguia .bguia__tx:last-child { margin-bottom: 0; }
 @media (max-width: 600px) { .bguia .bguia__retratos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .bguia .bguia__rnom { margin: 10px 10px 0; font-size: 13px; } .bguia .bguia__rrol { margin: 4px 10px 0; font-size: 9px; letter-spacing: 1.2px; } .bguia .bguia__rtxt { margin: 8px 10px 12px; font-size: 12px; } }
+
+
+/* ============================================================================
+   100 · CRISTAL (transparencia + blur) · FONDO CON PAISAJE · ANCHO
+   ----------------------------------------------------------------------------
+   · CRISTAL: los paneles SIN imagen de fondo pasan a ser translúcidos y
+     desenfocan lo que hay detrás (backdrop-filter). Los que llevan imagen
+     (banner de la cabecera, banner del perfil, cabeceras con foto) no se tocan.
+   · Dentro de un panel de cristal, las superficies interiores (filas, tablillas,
+     perfil del mensaje) son translúcidas SIN blur propio, para no apilar blur.
+   · FONDO: el paisaje de siempre (--burnthesky-img-bg) con un velo que se hace
+     más oscuro al bajar, y una trama de puntos hecha con CSS (sin imagen).
+   · ANCHO: --burnthesky-w-main (arriba, en :root) controla cabecera e índice.
+   Ajustes rápidos: las variables de abajo.
+   ========================================================================== */
+:root {
+  --burnthesky-glass-a:        60%;      /* opacidad del panel (menos = más transparente) */
+  --burnthesky-glass-in-a:     42%;      /* opacidad de las superficies interiores */
+  --burnthesky-glass-blur:     10px;     /* desenfoque; 0px = sin blur */
+  --burnthesky-glass:          color-mix(in srgb, var(--burnthesky-void-2) var(--burnthesky-glass-a), transparent);
+  --burnthesky-glass-in:       color-mix(in srgb, var(--burnthesky-void) var(--burnthesky-glass-in-a), transparent);
+  --burnthesky-veil-top:       .40;      /* velo sobre el paisaje: arriba (menos = más paisaje) */
+  --burnthesky-veil-mid:       .62;
+  --burnthesky-veil-end:       .92;      /* velo al final del degradado y por debajo */
+  --burnthesky-veil-h:         950px;    /* altura del degradado */
+  --burnthesky-dots:           rgba(255, 255, 255, .055);   /* color de la trama de puntos; transparent = sin puntos */
+  --burnthesky-dots-size:      5px;
+}
+
+/* -- Fondo: puntos + tintes + velo degradado + paisaje (tema oscuro) -- */
+html:not([data-bts-tema="claro"]) body {
+  background-image:
+    radial-gradient(var(--burnthesky-dots) 1px, transparent 1.4px),
+    radial-gradient(ellipse 60% 45% at 12% 8%, rgba(var(--burnthesky-accent-rgb), .16), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 92% 92%, rgba(185, 168, 230, .14), transparent 70%),
+    linear-gradient(to bottom,
+      rgba(21, 18, 26, var(--burnthesky-veil-top)) 0,
+      rgba(21, 18, 26, var(--burnthesky-veil-mid)) calc(var(--burnthesky-veil-h) * .5),
+      rgba(21, 18, 26, var(--burnthesky-veil-end)) var(--burnthesky-veil-h),
+      rgba(21, 18, 26, var(--burnthesky-veil-end))),
+    var(--burnthesky-img-bg) !important;
+  background-position: 0 0, center, center, top center, center !important;
+  background-size: var(--burnthesky-dots-size) var(--burnthesky-dots-size), auto, auto, 100% 100%, cover !important;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-attachment: fixed, fixed, fixed, scroll, fixed !important;
+}
+
+/* -- Paneles de cristal (sin imagen de fondo) -- */
+.forabg, .forumbg, .rules, .post, .post.bg1, .post.bg2, .panel, fieldset.fld_connexion,
+.bts-box, .bts-tablilla, .btab, .bguia, .burnts-sheet, .rmes3-card, .rmensual__grupo, .bbaul, .bmood,
+.rforumstats, #rstatscontainer, #rneonfooter, .rdb, #mural .rmuralinfo, .rinv, .rperfil__win,
+.rperfil__top, .rperfil__cols, .rperfil__foot, .rperfil__extra:not(:empty), .rperfil__panel--vacio {
+  background-color: var(--burnthesky-glass) !important;
+  -webkit-backdrop-filter: blur(var(--burnthesky-glass-blur));
+  backdrop-filter: blur(var(--burnthesky-glass-blur));
+}
+.panel .inner { background-color: transparent !important; }
+
+/* -- Superficies interiores: translúcidas, sin blur propio -- */
+.forabg ul.topiclist.forums > li.row, .forabg ul.topiclist.forums > li.row:hover, .forabg ul.topiclist.forums > li.row.rc3-row,
+ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
+#rstatscontainer .rlogged, #rstatscontainer .rgroupmembers, #rstatscontainer .rnewestuser, #rstatscontainer > .ronlineuserslist, #rstatscontainer > .rcredits,
+.rdb__g, .rdb__apart, .btab__dato, .btab__tabla, .btab__item, .btab__sector, .btab__bloque, .btab__ciudad, .btab__campo, .btab__foot,
+.bguia table.bguia__tabla, .rperfil__id, .rtile, .rstat, .rslot, .rimp {
+  background-color: var(--burnthesky-glass-in) !important;
+}
+/* la fila del foro no pierde el realce al pasar el ratón */
+.forabg ul.topiclist.forums > li.row:hover { background-color: color-mix(in srgb, var(--burnthesky-void) 62%, transparent) !important; }
+
+/* tablillas dentro de un mensaje: ya están sobre cristal, no se apila otro blur */
+.post .btab, .post .bguia, .post .bts-box, .post .bts-tablilla, .post .burnts-sheet {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background-color: var(--burnthesky-glass-in) !important;
+}
+
+/* navegadores sin backdrop-filter: casi opaco, para que el texto se lea */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --burnthesky-glass-a: 92%; --burnthesky-glass-in-a: 80%; }
+}
