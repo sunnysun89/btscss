@@ -8765,8 +8765,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
      (banner de la cabecera, banner del perfil, cabeceras con foto) no se tocan.
    · Dentro de un panel de cristal, las superficies interiores (filas, tablillas,
      perfil del mensaje) son translúcidas SIN blur propio, para no apilar blur.
-   · FONDO: el paisaje de siempre (--burnthesky-img-bg) con un velo que se hace
-     más oscuro al bajar, y una trama de puntos hecha con CSS (sin imagen).
+   · FONDO: sin cambios (paisaje + velo oscuro de la sección 17).
    · ANCHO: --burnthesky-w-main (arriba, en :root) controla cabecera e índice.
    Ajustes rápidos: las variables de abajo.
    ========================================================================== */
@@ -8776,30 +8775,6 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   --burnthesky-glass-blur:     10px;     /* desenfoque; 0px = sin blur */
   --burnthesky-glass:          color-mix(in srgb, var(--burnthesky-void-2) var(--burnthesky-glass-a), transparent);
   --burnthesky-glass-in:       color-mix(in srgb, var(--burnthesky-void) var(--burnthesky-glass-in-a), transparent);
-  --burnthesky-veil-top:       .40;      /* velo sobre el paisaje: arriba (menos = más paisaje) */
-  --burnthesky-veil-mid:       .62;
-  --burnthesky-veil-end:       .92;      /* velo al final del degradado y por debajo */
-  --burnthesky-veil-h:         950px;    /* altura del degradado */
-  --burnthesky-dots:           rgba(255, 255, 255, .055);   /* color de la trama de puntos; transparent = sin puntos */
-  --burnthesky-dots-size:      5px;
-}
-
-/* -- Fondo: puntos + tintes + velo degradado + paisaje (tema oscuro) -- */
-html:not([data-bts-tema="claro"]) body {
-  background-image:
-    radial-gradient(var(--burnthesky-dots) 1px, transparent 1.4px),
-    radial-gradient(ellipse 60% 45% at 12% 8%, rgba(var(--burnthesky-accent-rgb), .16), transparent 70%),
-    radial-gradient(ellipse 55% 50% at 92% 92%, rgba(185, 168, 230, .14), transparent 70%),
-    linear-gradient(to bottom,
-      rgba(21, 18, 26, var(--burnthesky-veil-top)) 0,
-      rgba(21, 18, 26, var(--burnthesky-veil-mid)) calc(var(--burnthesky-veil-h) * .5),
-      rgba(21, 18, 26, var(--burnthesky-veil-end)) var(--burnthesky-veil-h),
-      rgba(21, 18, 26, var(--burnthesky-veil-end))),
-    var(--burnthesky-img-bg) !important;
-  background-position: 0 0, center, center, top center, center !important;
-  background-size: var(--burnthesky-dots-size) var(--burnthesky-dots-size), auto, auto, 100% 100%, cover !important;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
-  background-attachment: fixed, fixed, fixed, scroll, fixed !important;
 }
 
 /* -- Paneles de cristal (sin imagen de fondo) -- */
