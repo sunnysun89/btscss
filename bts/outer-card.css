@@ -2011,12 +2011,14 @@ table tr:hover td {
   background: transparent !important;
 }
 
-/* Velo sobre la foto de fondo: sin él la nebulosa compite con el texto. */
+/* Velo sobre la foto de fondo: sin él la nebulosa compite con el texto.
+   --burnthesky-veil-a / -b = opacidad del velo arriba / abajo (menos = se ve más la imagen y su textura; antes .82 / .92). */
+:root { --burnthesky-veil-a: .72; --burnthesky-veil-b: .86; }
 body {
   background-image:
     radial-gradient(ellipse 60% 45% at 12% 8%, rgba(var(--burnthesky-accent-rgb), .16), transparent 70%),
     radial-gradient(ellipse 55% 50% at 92% 92%, rgba(185, 168, 230, .14), transparent 70%),
-    linear-gradient(rgba(21, 18, 26, .82), rgba(21, 18, 26, .92)),
+    linear-gradient(rgba(21, 18, 26, var(--burnthesky-veil-a)), rgba(21, 18, 26, var(--burnthesky-veil-b))),
     var(--burnthesky-img-bg) !important;
   background-position: center, center, center, center !important;
   background-size: auto, auto, auto, cover !important;
