@@ -2016,9 +2016,9 @@ table tr:hover td {
 :root {
   --burnthesky-veil-a: .72; --burnthesky-veil-b: .86;
   /* Trama de puntos sobre todo el fondo (CSS, sin imagen). Más visible: sube --burnthesky-dots-a; sin puntos: 0. */
-  --burnthesky-dots-a: .22;
+  --burnthesky-dots-a: .1;
   --burnthesky-dots-gap: 26px;      /* separación entre puntos */
-  --burnthesky-dots-r: 1.1px;       /* radio del punto */
+  --burnthesky-dots-r: 0.8px;       /* radio del punto */
 }
 body {
   background-image:
@@ -8780,9 +8780,9 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
    Ajustes rápidos: las variables de abajo.
    ========================================================================== */
 :root {
-  --burnthesky-glass-a:        60%;      /* opacidad del panel (menos = más transparente) */
+  --burnthesky-glass-a:        45%;      /* opacidad del panel (menos = más transparente) */
   --burnthesky-glass-in-a:     42%;      /* opacidad de las superficies interiores */
-  --burnthesky-glass-blur:     10px;     /* desenfoque; 0px = sin blur */
+  --burnthesky-glass-blur:     20px;     /* desenfoque; 0px = sin blur */
   --burnthesky-glass:          color-mix(in srgb, var(--burnthesky-void-2) var(--burnthesky-glass-a), transparent);
   --burnthesky-glass-in:       color-mix(in srgb, var(--burnthesky-void) var(--burnthesky-glass-in-a), transparent);
 }
