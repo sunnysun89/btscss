@@ -3233,8 +3233,10 @@ form[name="form_login"] .user_login_form label {
 
 #mural .rbusq img {
   display: block;
-  width: 100%;
+  width: 250px;            /* tamaño fijo: ya no se estira con el ancho de la columna */
+  max-width: 100%;         /* solo se encoge si la columna es más estrecha (móvil) */
   height: 140px;
+  margin-inline: auto;
   object-fit: cover;
   object-position: top center;
   background: #100d14;
