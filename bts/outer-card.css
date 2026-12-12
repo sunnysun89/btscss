@@ -2013,24 +2013,17 @@ table tr:hover td {
 
 /* Velo sobre la foto de fondo: sin él la nebulosa compite con el texto.
    --burnthesky-veil-a / -b = opacidad del velo arriba / abajo (menos = se ve más la imagen y su textura; antes .82 / .92). */
-:root {
-  --burnthesky-veil-a: .72; --burnthesky-veil-b: .86;
-  /* Trama de puntos sobre todo el fondo (CSS, sin imagen). Más visible: sube --burnthesky-dots-a; sin puntos: 0. */
-  --burnthesky-dots-a: .1;
-  --burnthesky-dots-gap: 26px;      /* separación entre puntos */
-  --burnthesky-dots-r: 0.8px;       /* radio del punto */
-}
+:root { --burnthesky-veil-a: .82; --burnthesky-veil-b: .92; }
 body {
   background-image:
-    radial-gradient(circle at center, rgba(255, 255, 255, var(--burnthesky-dots-a)) var(--burnthesky-dots-r), transparent calc(var(--burnthesky-dots-r) + .6px)),
     radial-gradient(ellipse 60% 45% at 12% 8%, rgba(var(--burnthesky-accent-rgb), .16), transparent 70%),
     radial-gradient(ellipse 55% 50% at 92% 92%, rgba(185, 168, 230, .14), transparent 70%),
     linear-gradient(rgba(21, 18, 26, var(--burnthesky-veil-a)), rgba(21, 18, 26, var(--burnthesky-veil-b))),
     var(--burnthesky-img-bg) !important;
-  background-position: 0 0, center, center, center, center !important;
-  background-size: var(--burnthesky-dots-gap) var(--burnthesky-dots-gap), auto, auto, auto, cover !important;
-  background-attachment: fixed, fixed, fixed, fixed, fixed !important;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-position: center, center, center, center !important;
+  background-size: auto, auto, auto, cover !important;
+  background-attachment: fixed, fixed, fixed, fixed !important;
+  background-repeat: no-repeat !important;
 }
 
 /* Hueco del icono 70px: si sigue el placeholder, se esconde (el JS lo
