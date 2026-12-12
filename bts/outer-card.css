@@ -2020,7 +2020,8 @@ body {
     var(--burnthesky-img-bg) !important;
   background-position: center, center, center, center !important;
   background-size: auto, auto, auto, cover !important;
-  background-attachment: fixed, fixed, scroll, fixed !important;
+  background-attachment: fixed, fixed, fixed, fixed !important;   /* el velo también fijo: en 'scroll' se repetía en bloques al bajar y dejaba una costura cada N px */
+  background-repeat: no-repeat !important;
 }
 
 /* Hueco del icono 70px: si sigue el placeholder, se esconde (el JS lo
