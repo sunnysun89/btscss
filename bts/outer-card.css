@@ -8124,13 +8124,12 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 }
 .rc3__chips a:hover::after, .rc3__chips a:focus-visible::after { transform: scaleX(1); }
 
-/* 86.4 Color del grupo del último autor: un degradado de derecha a izquierda sobre la imagen de fondo de la zona de rol.
-   El JS (indiceV3) guarda en el <li> la variable --user-color. Sin mensajes no hay degradado.
+/* 86.4 Color del grupo del último autor: el degradado (de derecha a izquierda) va SOLO en el botón del autor (.rc3__btn--user),
+   ya no en toda la fila. El JS (indiceV3) guarda --user-color en el botón. Sin mensajes no hay botón de autor, así que no hay degradado.
    Intensidad: --burnthesky-idx-glow (opacidad en el borde derecho) y --burnthesky-idx-glow-alcance (hasta dónde llega). */
 :root { --burnthesky-idx-glow: 36%; --burnthesky-idx-glow-alcance: 70%; }
-.forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum))[style*="--user-color"]::after {
-  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--user-color) var(--burnthesky-idx-glow), transparent), transparent var(--burnthesky-idx-glow-alcance));
+.rc3__btn--user[style*="--user-color"] {
+  background-image: linear-gradient(270deg, color-mix(in srgb, var(--user-color) var(--burnthesky-idx-glow), transparent), transparent var(--burnthesky-idx-glow-alcance));
 }
 
 /* 86.5 Las zonas de rol y los foros no reaccionan al pasar el ratón (sí lo hacen sus títulos, enlaces y subforos). */
