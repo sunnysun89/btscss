@@ -8814,3 +8814,16 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --burnthesky-glass-a: 92%; --burnthesky-glass-in-a: 80%; }
 }
+
+
+/* ============================================================================
+   101 · TÍTULO DE GRUPO DENTRO DE UN PANEL DE VENTANA (.btab__panel > .btab__sub2)
+   Igual que el .btab__sub2 de dentro de un sector, pero suelto entre grupos de sectores
+   (por ejemplo «Escala de poder» y «Clases administrativas» en el concepto de Clases).
+   ========================================================================== */
+.btab .btab__panel > .btab__sub2 {
+  display: block; margin: 22px 0 10px; padding-bottom: 6px;
+  font: 600 10px / 1.3 var(--burnthesky-ff-sans); letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--btab-acc); border-bottom: 1px solid var(--burnthesky-line);
+}
+.btab .btab__panel > .btab__nota + .btab__sub2 { margin-top: 18px; }
