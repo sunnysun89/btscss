@@ -2314,6 +2314,15 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
         if (!filas.length && !hay56) pc.style.display = 'none';
       }
 
+      /* Si el HTML del mensaje deja un <div> sin cerrar, Foroactivo mete la ficha (.postprofile) DENTRO del texto y se ve debajo, a todo el ancho.
+         Se devuelve a su sitio (junto a .postbody, dentro de .rpostcontainer). Si pasa, avisa en la consola para localizar la tablilla. */
+      (function () {
+        var rc = post.querySelector('.rpostcontainer'), pp = post.querySelector('.postprofile');
+        if (rc && pp && pp.parentNode !== rc) {
+          try { console.warn('[BTS] La ficha del autor estaba dentro del mensaje (HTML sin cerrar). Se ha recolocado.', post.id); } catch (e) {}
+          rc.appendChild(pp);
+        }
+      })();
       limpiaSaltos(post.querySelector('.postbody .content'));
       limpiaTablillas(post.querySelector('.postbody .content'));
       activaVideos(post.querySelector('.postbody .content'));
