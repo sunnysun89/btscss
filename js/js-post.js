@@ -850,7 +850,7 @@
     }
 
     /* campos del perfil */
-    var f = {}, extras = [], playlist = null, poderes = null, detalle = null, aliado = null, aliadoDesc = null, apodos = null, curiosidades = null, cronologia = null, relaciones = [], multis = [], ooc = [];
+    var f = {}, extras = [], catsoc = null, playlist = null, poderes = null, detalle = null, aliado = null, aliadoDesc = null, apodos = null, curiosidades = null, cronologia = null, relaciones = [], multis = [], ooc = [];
     var rpf = raiz.querySelectorAll('#rperfil-campos .rpf');
     try { console.log('[BTS] perfil: campos →', Array.prototype.map.call(rpf, function (r) { var l0 = r.querySelector('.rpf-l'); return l0 ? slug(l0.textContent) : '?'; }).join(', ')); } catch (e0) {}
     for (var j = 0; j < rpf.length; j++) {
@@ -861,7 +861,7 @@
       for (var e = 0; e < EXTRAS.length; e++) if (EXTRAS[e][1].test(sl)) ex = EXTRAS[e][0];
       if (ex) extras.push({ t: ex, f: c });
       else if (/(^|-)(playlist|ost)(-|$)/.test(sl)) playlist = c;
-      else if (/categoria.*(social|popularidad)/.test(sl)) { /* categoría social: solo se muestra en los mensajes */ }
+      else if (/categoria.*(social|popularidad)/.test(sl)) { catsoc = c; /* categoría social: va a la izquierda del alias */ }
       else if (/popularidad/.test(sl)) f.pop = c;
       else if (/autocontrol/.test(sl)) f.auto = c;
       else if (/confianza/.test(sl)) f.conf = c;
@@ -932,6 +932,8 @@
     /* ===== PESTAÑA 1 · columna central ===== */
     if (main) {
       var idb = q1('.rperfil__id'), qq = q1('.rperfil__quote');
+      var ctTxt = catsoc ? (catsoc.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      if (idb && ctTxt && !idb.querySelector('.rperfil__cat')) { var ctEl = el('span', 'rperfil__cat', ctTxt); ctEl.setAttribute('data-catpop', slug(ctTxt)); idb.insertBefore(ctEl, idb.firstChild); }
       if (qq && idb && idb.nextSibling !== qq) idb.parentNode.insertBefore(qq, idb.nextSibling);
       var nk = q1('.rperfil__nicks');
       if (nk && !nk.getAttribute('data-bts-one')) {
@@ -1701,7 +1703,12 @@
       if (f.catpop) {
         var cpTxt = vacio(f.catpop) ? '' : ((f.catpop.querySelector('.postprofile-field-content') || f.catpop).textContent || '').replace(/\s+/g, ' ').trim(),
             bRango = post.querySelector('.rtopicuser b');
-        if (cpTxt && bRango) { bRango.textContent = cpTxt; bRango.setAttribute('data-catpop', slug(cpTxt)); }
+        if (cpTxt && bRango) {
+          bRango.textContent = cpTxt; bRango.setAttribute('data-catpop', slug(cpTxt));
+          /* la categoría social va a la derecha, a la izquierda del icono */
+          var banPost = post.querySelector('.rtopicbanner');
+          if (banPost) banPost.insertBefore(bRango, iconBox && iconBox.parentNode === banPost ? iconBox : null);
+        }
         if (f.catpop.parentNode) f.catpop.parentNode.removeChild(f.catpop);
       }
 

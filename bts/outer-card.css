@@ -4501,23 +4501,15 @@ li.row:hover .rforimg { filter: none; }
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 52px;
-  grid-template-areas: "chip play" "song play" "artist play";
+  grid-template-areas: "song play" "artist play";
   align-items: center; row-gap: 4px; column-gap: 12px;
   padding: 14px;
   background: var(--burnthesky-void);
   border: 1px solid var(--burnthesky-line);
 }
 .rperfil__now.is-empty { display: none; }
-.rperfil__chip {
-  grid-area: chip; justify-self: start;
-  padding: 4px 8px;
-  background: var(--burnthesky-red);
-  box-shadow: var(--burnthesky-ghost-sm);
-  font: var(--burnthesky-fs-2xs) / 1 var(--burnthesky-ff-mono);
-  letter-spacing: 2px; text-transform: uppercase; color: #fff;
-}
 .rperfil__song {
-  grid-area: song; margin-top: 6px;
+  grid-area: song; margin-top: 0;
   font: 18px / 1.15 var(--burnthesky-ff-display);
   text-transform: uppercase; color: var(--burnthesky-white);
   overflow-wrap: anywhere;
@@ -4550,9 +4542,7 @@ li.row:hover .rforimg { filter: none; }
   border: 0; background: var(--burnthesky-red-vivid);
   box-shadow: 11px 0 0 var(--burnthesky-red-vivid);
 }
-.rperfil__now.is-playing .rperfil__chip { animation: burnthesky-pf-pulse 1.4s ease-in-out infinite; }
 @keyframes burnthesky-pf-pulse { 50% { opacity: .45; } }
-@media (prefers-reduced-motion: reduce) { .rperfil__now.is-playing .rperfil__chip { animation: none; } }
 .rperfil__yt {
   position: fixed; left: -9999px; top: 0;
   width: 200px; height: 200px;
@@ -7760,7 +7750,7 @@ html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { borde
 .rperfil__avname,
 .rmiembro__nombre { font-family: var(--burnthesky-ff-name) !important; }
 .post .rtopicuser, .post .rtopicuser a, .post .rtopicuser strong, .post .rtopicuser span { font-weight: 600; letter-spacing: -.3px; }
-.post .rtopicuser b[data-catpop] {
+.post .rtopicbanner > b[data-catpop] {
   font-family: var(--burnthesky-ff-catsocial) !important;
   font-style: italic;
   font-weight: 400;
@@ -7770,11 +7760,15 @@ html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { borde
   text-transform: none !important;
   color: var(--burnthesky-red-vivid);
 }
+/* la categoría social va a la derecha del cuadro del nombre, a la izquierda del icono */
+.post .rtopicbanner { justify-content: flex-start; }
+.post .rtopicuser { margin-right: auto; }
+.post .rtopicbanner > b[data-catpop] { flex: 0 1 auto; min-width: 0; margin: 0; text-align: right; text-shadow: none; }
 /* tamaño del nombre en la cabecera de los mensajes */
 .post .rtopicuser { font-size: var(--burnthesky-fs-name); }
 @media (max-width: 900px) {
   .post .rtopicuser { font-size: var(--burnthesky-fs-name-m); }
-  .post .rtopicuser b[data-catpop] { font-size: 18px; }
+  .post .rtopicbanner > b[data-catpop] { font-size: 18px; }
 }
 
 
@@ -8827,3 +8821,16 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
   color: var(--btab-acc); border-bottom: 1px solid var(--burnthesky-line);
 }
 .btab .btab__panel > .btab__nota + .btab__sub2 { margin-top: 18px; }
+
+
+/* ==========================================================================
+   102. Perfil: la categoría social (.rperfil__cat) va a la izquierda del alias, en su misma ventana
+   ========================================================================== */
+.rperfil__id { flex-wrap: wrap; align-items: center; }
+.rperfil__id:has(.rperfil__cat) { gap: 18px; }
+.rperfil__cat {
+  flex: 0 0 auto; padding-right: 18px; border-right: 1px solid var(--burnthesky-line-2);
+  font-family: var(--burnthesky-ff-catsocial); font-style: italic; font-weight: 400; font-size: var(--burnthesky-fs-catsocial);
+  line-height: 1.1; letter-spacing: .2px; text-transform: none; color: var(--burnthesky-red-vivid);
+}
+@media (max-width: 700px) { .rperfil__cat { padding-right: 0; border-right: 0; flex-basis: 100%; } }
