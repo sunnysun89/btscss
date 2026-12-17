@@ -8856,3 +8856,21 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
 /* sin la barra del nombre, la imagen del avatar queda con borde y esquinas completas */
 .rperfil__avatarimg > :first-child { border-bottom: 1px solid var(--burnthesky-line-2) !important; border-radius: var(--burnthesky-r-md) !important; }
 @media (max-width: 700px) { .rperfil__cat { margin-left: 0; padding-left: 0; flex-basis: 100%; text-align: left; } }
+
+/* ============================================================================
+   77b. Mensajes: cuadro del nombre y título de tema a ras de los bordes, sin esquinas redondeadas
+   (la tarjeta .post ya recorta con overflow:clip; estas piezas internas no se redondean)
+   ========================================================================== */
+.post .rtopicbanner,
+.post .rtopicborder,
+.post [class*="rtopicborder"],
+.post .rpostcontainer,
+.post .postbody,
+.post .rpost-head,
+.post .rpost-title,
+.post .postprofile {
+  border-radius: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.post .rtopicbanner { width: 100%; box-sizing: border-box; margin-top: 0 !important; }
