@@ -62,7 +62,6 @@
 		<!-- Columna 1: avatar -->
 		<div class="rperfil__avatar">
 			<div class="rperfil__avatarimg">{AVATAR_IMG}
-				<div class="rperfil__avbar sin-ico"><span class="rperfil__avname">{USERNAME}</span><span class="rperfil__avstatus"><i></i><span data-bind="estatus2"></span></span></div>
 			</div>
 			<div class="rperfil__seud" data-slot="seudonimo" data-label="User"></div>
 		</div>
@@ -70,7 +69,7 @@
 		<!-- Columna 2: identidad y datos -->
 		<div class="rperfil__main">
 
-			<div class="rperfil__id">
+			<div class="rperfil__id" data-nombre="{USERNAME}">
 				<div class="rperfil__idicon" aria-hidden="true"></div>
 				<div class="rperfil__idtxt">
 					<h1 class="rperfil__alias" data-slot="alias">{USERNAME}</h1>

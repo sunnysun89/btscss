@@ -88,6 +88,7 @@
   --burnthesky-fs-name-m:     30px;                          /* ídem en pantallas pequeñas (móvil) */
   --burnthesky-ff-catsocial:  'Quicksand';   /* categoría social, junto al nombre */
   --burnthesky-fs-catsocial:  18px;                          /* tamaño de la categoría social (algo mayor que el alias) */
+  --burnthesky-fs-catsocial-perfil: 26px;                   /* categoría social (y clase) en la ventana del alias del perfil */
   --burnthesky-fs-alias:      16px;                          /* alias bajo el nombre en los mensajes (14px en móvil) */
   --burnthesky-ff-topics:     'Poppins', 'Quicksand', 'Segoe UI', Arial, sans-serif;   /* lista de temas: títulos, respuestas y vistos */
   --burnthesky-fs-topictitle: 17px;                          /* título del tema en la lista */
@@ -7756,14 +7757,13 @@ html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { borde
   letter-spacing: .2px; text-transform: none; color: var(--burnthesky-gray-lt);
 }
 .post .rtopicuser .rtopicalias .rtopicalias__t { font-weight: 400; letter-spacing: .2px; }
-/* categoría social: Quicksand, algo mayor que el alias y con un brillo leve; el punto la separa del alias */
+/* categoría social: Quicksand, algo mayor que el alias; el punto la separa del alias */
 .post .rtopicalias b[data-catpop] {
   font-family: 'Quicksand', var(--burnthesky-ff-catsocial), sans-serif !important;
   font-style: italic; font-weight: 700;
   font-size: var(--burnthesky-fs-catsocial);
   line-height: 1.1; letter-spacing: .4px !important; text-transform: none !important;
   color: var(--burnthesky-red-vivid);
-  text-shadow: 0 0 10px var(--burnthesky-red-glow), 0 0 2px color-mix(in srgb, var(--burnthesky-red-vivid) 60%, transparent);
 }
 .post .rtopicalias__t + b[data-catpop]::before {
   content: "•"; margin: 0 .6em; font-style: normal; font-weight: 400; text-shadow: none; color: var(--burnthesky-gray-lt);
@@ -8838,7 +8838,19 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
 }
 .rperfil__cat {
   flex: 0 0 auto; margin-left: auto; padding-left: 18px; text-align: right;
-  font-family: var(--burnthesky-ff-catsocial); font-style: italic; font-weight: 400; font-size: var(--burnthesky-fs-catsocial);
-  line-height: 1.1; letter-spacing: .2px; text-transform: none; color: var(--burnthesky-red-vivid);
+  display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline;
+  font-family: var(--burnthesky-ff-catsocial); font-size: var(--burnthesky-fs-catsocial-perfil);
+  line-height: 1.1; letter-spacing: .2px; text-transform: none;
 }
+.rperfil__cat-c { font-style: normal; font-weight: 600; color: var(--burnthesky-gray-lt); }
+.rperfil__cat b[data-catpop] { font-style: italic; font-weight: 600; color: var(--burnthesky-red-vivid); }
+.rperfil__cat-c:not(:empty) + b[data-catpop]::before { content: "•"; margin: 0 .55em; font-style: normal; font-weight: 400; color: var(--burnthesky-gray-lt); }
+.rperfil__cat:has(.rperfil__cat-c:empty):not(:has(b)) { display: none; }
+/* el alias enseña el nombre del personaje al pasar el ratón */
+.rperfil__alias.tiene-nombre { cursor: default; }
+.rperfil__alias.tiene-nombre .rperfil__alias-n { display: none; }
+.rperfil__alias.tiene-nombre:hover .rperfil__alias-a, .rperfil__alias.tiene-nombre:focus .rperfil__alias-a { display: none; }
+.rperfil__alias.tiene-nombre:hover .rperfil__alias-n, .rperfil__alias.tiene-nombre:focus .rperfil__alias-n { display: inline; }
+/* sin la barra del nombre, la imagen del avatar queda con borde y esquinas completas */
+.rperfil__avatarimg > :first-child { border-bottom: 1px solid var(--burnthesky-line-2) !important; border-radius: var(--burnthesky-r-md) !important; }
 @media (max-width: 700px) { .rperfil__cat { margin-left: 0; padding-left: 0; flex-basis: 100%; text-align: left; } }

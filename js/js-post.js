@@ -771,6 +771,8 @@
   function rellenaClase(raiz) {
     var cl = (raiz.getAttribute('data-bts-clase') || '').split('|');
     if (!cl[0]) return;
+    var ccEl = raiz.querySelector('.rperfil__cat-c');
+    if (ccEl) ccEl.textContent = cl[0].length === 1 ? 'Clase ' + cl[0] : cl[0];
     var t = raiz.querySelector('[data-slot="clase"], [data-slot="rango"]');
     if (!t) return;
     var v = t.querySelector('.rtile__v'), l = t.querySelector('.rtile__l');
@@ -933,7 +935,21 @@
     if (main) {
       var idb = q1('.rperfil__id'), qq = q1('.rperfil__quote');
       var ctTxt = catsoc ? (catsoc.textContent || '').replace(/\s+/g, ' ').trim() : '';
-      if (idb && ctTxt && !idb.querySelector('.rperfil__cat')) { var ctEl = el('span', 'rperfil__cat', ctTxt); ctEl.setAttribute('data-catpop', slug(ctTxt)); idb.appendChild(ctEl); }
+      if (idb && !idb.querySelector('.rperfil__cat')) {
+        /* «Clase S • Categoría social» a la derecha del alias; la clase la rellena rellenaClase() cuando se conoce el color del grupo */
+        var ctEl = el('span', 'rperfil__cat'), ctC = el('span', 'rperfil__cat-c');
+        ctEl.appendChild(ctC);
+        if (ctTxt) { var ctB = el('b', '', ctTxt); ctB.setAttribute('data-catpop', slug(ctTxt)); ctEl.appendChild(ctB); }
+        idb.appendChild(ctEl);
+      }
+      /* el alias muestra el nombre del personaje al pasar el ratón */
+      var alH = idb && idb.querySelector('.rperfil__alias'), nomPj = idb ? (idb.getAttribute('data-nombre') || '').trim() : '';
+      if (alH && nomPj && !alH.querySelector('.rperfil__alias-a') && alH.textContent.trim() !== nomPj) {
+        var alT = alH.textContent.trim();
+        alH.innerHTML = '';
+        alH.appendChild(el('span', 'rperfil__alias-a', alT)); alH.appendChild(el('span', 'rperfil__alias-n', nomPj));
+        alH.classList.add('tiene-nombre'); alH.setAttribute('tabindex', '0');
+      }
       if (qq && idb && idb.nextSibling !== qq) idb.parentNode.insertBefore(qq, idb.nextSibling);
       var nk = q1('.rperfil__nicks');
       if (nk && !nk.getAttribute('data-bts-one')) {
@@ -961,7 +977,7 @@
     var desc = el('div', 'rperfil__powerdesc');
     if (detalle && detalle.textContent.replace(/\s+/g, '').length) { desc.innerHTML = htmlUsuario(detalle); desc.classList.add('tiene'); }
     else { desc.textContent = 'Sin detalles del poder.'; desc.classList.add('vacio'); }
-    if (rango) info.appendChild(rango);
+    quita(rango);   /* la clase va junto a la categoría social, a la derecha del alias */
     var seud = quita(q1('.rperfil__seud'));   /* el seudónimo va justo debajo de Rango */
     if (seud && !seud.classList.contains('is-empty')) info.appendChild(seud);
     if (rk) info.appendChild(rk);
