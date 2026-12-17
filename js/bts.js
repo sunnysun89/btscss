@@ -529,7 +529,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     pop:    ['popularidad'],
     auto:   ['autocontrol'],
     conf:   ['confianza'],                         // campo "Confianza en el gobierno" (0-100)
-    oculto: ['cover', 'portada', 'icono56']
+    oculto: ['cover', 'portada', 'icono90', 'icono56']
   };
 
   function slug(t) {
@@ -1356,7 +1356,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       for (var e = 0; e < EXTRAS.length; e++) if (EXTRAS[e][1].test(sl)) ex = EXTRAS[e][0];
       if (ex) extras.push({ t: ex, f: c });
       else if (/(^|-)(playlist|ost)(-|$)/.test(sl)) playlist = c;
-      else if (/categoria.*(social|popularidad)/.test(sl)) { catsoc = c; /* categoría social: va a la izquierda del alias */ }
+      else if (/categoria.*(social|popularidad)/.test(sl)) { catsoc = c; /* categoría social: va a la derecha, frente al alias */ }
       else if (/popularidad/.test(sl)) f.pop = c;
       else if (/autocontrol/.test(sl)) f.auto = c;
       else if (/confianza/.test(sl)) f.conf = c;
@@ -1428,7 +1428,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     if (main) {
       var idb = q1('.rperfil__id'), qq = q1('.rperfil__quote');
       var ctTxt = catsoc ? (catsoc.textContent || '').replace(/\s+/g, ' ').trim() : '';
-      if (idb && ctTxt && !idb.querySelector('.rperfil__cat')) { var ctEl = el('span', 'rperfil__cat', ctTxt); ctEl.setAttribute('data-catpop', slug(ctTxt)); idb.insertBefore(ctEl, idb.firstChild); }
+      if (idb && ctTxt && !idb.querySelector('.rperfil__cat')) { var ctEl = el('span', 'rperfil__cat', ctTxt); ctEl.setAttribute('data-catpop', slug(ctTxt)); idb.appendChild(ctEl); }
       if (qq && idb && idb.nextSibling !== qq) idb.parentNode.insertBefore(qq, idb.nextSibling);
       var nk = q1('.rperfil__nicks');
       if (nk && !nk.getAttribute('data-bts-one')) {
@@ -1446,21 +1446,6 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     var nivel = q1('[data-slot="nivel"]'), rango = q1('[data-slot="clase"]') || q1('[data-slot="rango"]'), creditos = q1('[data-slot="creditos"]');
     rellenaClase(raiz);
     var credTxt = creditos ? (creditos.querySelector('.rtile__v') || creditos).textContent.trim() : '';
-    /* Icono90 sin rellenar -> el círculo (.rperfil__avico) desaparece por completo hasta que el usuario ponga una imagen.
-       Se decide aquí (js-post.js se carga solo desde GitHub) y no depende de la versión de js-perfil.js pegada en el foro. */
-    (function () {
-      var campo90 = null;
-      for (var q = 0; q < rpf.length; q++) {
-        var l90 = rpf[q].querySelector('.rpf-l');
-        if (l90 && /icono-?90/.test(slug(l90.textContent))) campo90 = rpf[q].querySelector('.rpf-c');
-      }
-      var im90 = campo90 && campo90.querySelector('img');
-      var src90 = im90 ? (im90.getAttribute('data-src') || im90.currentSrc || im90.src || '') : '';
-      var tiene90 = !!(src90 && !/placehold/.test(src90));
-      var ico90 = raiz.querySelector('.rperfil__avico'), bar90 = raiz.querySelector('.rperfil__avbar');
-      if (ico90) ico90.classList.toggle('is-empty', !tiene90);
-      if (bar90) bar90.classList.toggle('sin-ico', !tiene90);
-    })();
 
     var info = el('div', 'rperfil__info');
     var pTile = el('div', 'rstat rstat--power rstat--poder');
@@ -1477,14 +1462,14 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     if (rk) info.appendChild(rk);
     info.appendChild(barras(f));
     quita(creditos); quita(q1('.rperfil__stats'));
-    /* Créditos y mensajes: pie del perfil con el aspecto de .rpost-stats */
+    /* Dólares y mensajes: pie del perfil con el aspecto de .rpost-stats */
     var pie = q1('.rperfil__foot');
     if (pie) {
       var mB = pie.querySelector('.rperfil__stat b'), nMs = mB ? mB.textContent.trim() : '';
       pie.classList.add('rpost-stats');
       pie.innerHTML = '';
       var oc = el('span', 'rperfil__stat'); oc.appendChild(el('b', '', nMs)); pie.appendChild(oc);   /* oculto por CSS; el logbook lo lee */
-      [[credTxt, 'Créditos'], [nMs, 'Mensajes']].forEach(function (v) {
+      [[credTxt, 'Dólares'], [nMs, 'Mensajes']].forEach(function (v) {
         if (!v[0] || v[0] === '—') return;
         var it = el('div', 'rpost-stat');
         it.appendChild(el('b', 'rpost-stat__v', v[0])); it.appendChild(el('span', 'rpost-stat__l', v[1]));
@@ -1597,7 +1582,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
         ['Estado', onl ? onl.innerHTML.trim() : '', true],
         ['Registro', reg],
         ['Cumpleaños', /sin fecha/i.test(nac) ? '' : nac]
-      ];   /* Mensajes y Créditos ahora están en el pie del perfil */
+      ];   /* Mensajes y Dólares ahora están en el pie del perfil */
       ooc.forEach(function (o) { filas.push([o.l, o.c.innerHTML.trim(), true]); });
       filas.forEach(function (r) {
         var row = el('div', 'rlog__row'), lb = el('span', 'rlog__l', r[0]), vv = el('span', 'rlog__v');
@@ -2167,12 +2152,9 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       for (var i = 0; i < campos.length; i++) {
         var c = campos[i], nm = nombre(c);
         nombres.push(nm || '(sin nombre)');
-        if (slug(nombre(c)).replace(/-/g, '') === 'icono90') {   /* Icono90: va bajo los datos del panel del avatar */
-          var im56 = c.querySelector('img'); if (im56) f.ico56 = im56;
-          c.parentNode.removeChild(c); continue;
-        }
         if (es(c, CLAVES.oculto)) { c.parentNode.removeChild(c); continue; }
         if (!f.catpop && /categoria.*(social|popularidad)/.test(slug(nombre(c)))) { f.catpop = c; continue; }
+        if (!f.alias && /^alias/.test(slug(nombre(c))) && !vacio(c)) f.alias = ((c.querySelector('.postprofile-field-content') || c).textContent || '').replace(/\s+/g, ' ').trim();   /* el campo sigue en el panel del avatar */
         if (!f.imgpost && slug(nombre(c)).replace(/-/g, '') === 'imagenpost') { f.imgpost = c; continue; }   /* campo "Imagen post" */
         var ex = tipoExtra(c);
         if (ex) { (f.extras = f.extras || []).push({ t: ex, f: c }); continue; }
@@ -2205,6 +2187,11 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
           if (banPost) banPost.insertBefore(bRango, iconBox && iconBox.parentNode === banPost ? iconBox : null);
         }
         if (f.catpop.parentNode) f.catpop.parentNode.removeChild(f.catpop);
+      }
+      /* alias del personaje, bajo el nombre en la cabecera del mensaje */
+      if (f.alias && !/^(-+|—|–|n\/?a|ninguno|ninguna|sin alias)$/i.test(f.alias)) {
+        var uBan = post.querySelector('.rtopicuser');
+        if (uBan && !uBan.querySelector('.rtopicalias')) uBan.appendChild(el('span', 'rtopicalias', f.alias));
       }
 
       /* icono -> cuadro del nombre */
@@ -2266,7 +2253,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
         if (cc) aplicaPaleta(post, cc, 'mensaje', true);
       } catch (e) {}
 
-      /* franja Mensajes · Créditos, entre el texto y el inventario */
+      /* franja Mensajes · Dólares, entre el texto y el inventario */
       (function () {
         var vals = [], num = post.querySelector('.rpost-n');
         var nMsg = num ? num.textContent.replace(/[^\d.,]/g, '') : '';
@@ -2274,13 +2261,13 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
         for (var i2 = 0; i2 < campos.length; i2++) {
           var sl = slug(nombre(campos[i2]));
           if (!msgF && /^(mensajes?|posts?|n-de-mensajes)$/.test(sl)) msgF = campos[i2];
-          else if (!cred && /credit|moneda|dinero/.test(sl)) cred = campos[i2];
+          else if (!cred && /credit|dolar|moneda|dinero/.test(sl)) cred = campos[i2];
           else if (!niv && /nivel-de-poder|nivel-poder|^nivel$/.test(sl)) niv = campos[i2];
         }
         function tx(c) { return c && !vacio(c) ? c.querySelector('.postprofile-field-content').textContent.replace(/\s+/g, ' ').trim() : ''; }
         if (!nMsg && msgF) nMsg = ((msgF.querySelector('.postprofile-field-content') || msgF).textContent.match(/[\d.,]+/) || [''])[0];
         if (nMsg) vals.push([nMsg, 'Mensajes']);
-        if (tx(cred)) vals.push([tx(cred), (nombre(cred) || 'Créditos').replace(/:$/, '')]);
+        if (tx(cred)) vals.push([tx(cred), (nombre(cred) || 'Dólares').replace(/:$/, '')]);
         var box = post.querySelector('.rpost-stats');
         if (!box && invBox) { box = el('div', 'rpost-stats'); invBox.parentNode.insertBefore(box, invBox); }
         if (box) {
@@ -2314,11 +2301,8 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       if (pc) {
         var filas = panelDatos(campos);
         pc.innerHTML = '';
-        /* Icono90 -> debajo de los datos del panel que aparece al pasar el ratón por el avatar */
-        var hay56 = f.ico56 && !/placehold/.test(f.ico56.getAttribute('src') || '');
         filas.forEach(function (x) { pc.appendChild(x); });
-        if (hay56) { var caja56 = el('div', 'rav-ico'); caja56.appendChild(f.ico56); pc.appendChild(caja56); }
-        if (!filas.length && !hay56) pc.style.display = 'none';
+        if (!filas.length) pc.style.display = 'none';
       }
 
       /* Si el HTML del mensaje deja un <div> sin cerrar, Foroactivo mete la ficha (.postprofile) DENTRO del texto y se ve debajo, a todo el ancho.
@@ -2418,7 +2402,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
      Si la plantilla profile_view_body NO está instalada (o no se aplica), se
      lee el perfil que pinta Foroactivo (pares "Etiqueta : valor") y se monta
      la ficha encima; lo nativo queda oculto, no borrado. */
-  var MARCADO = "<div class=\"rperfil\" id=\"rperfil\"> <div class=\"rperfil__top\"> <span class=\"rperfil__clock\" aria-hidden=\"true\"></span> <span class=\"rperfil__last\">Última conexión: <b><span data-bind=\"ultima\"></span></b></span> <span class=\"rperfil__online\"><span data-bind=\"estatus\"></span></span> </div> <div class=\"rperfil__cols\"> <div class=\"rperfil__avatar\"> <div class=\"rperfil__avatarimg\"><span data-bind=\"avatar\"></span> <div class=\"rperfil__avbar\"><span class=\"rperfil__avico\"><span data-bind=\"avatar\"></span></span><span class=\"rperfil__avname\"><span data-bind=\"usuario\"></span></span><span class=\"rperfil__avstatus\"><i></i><span data-bind=\"estatus2\"></span></span></div></div> <div class=\"rperfil__seud\" data-slot=\"seudonimo\" data-label=\"User\"></div> </div> <div class=\"rperfil__main\"> <div class=\"rperfil__id\"> <div class=\"rperfil__idicon\" aria-hidden=\"true\"></div> <div class=\"rperfil__idtxt\"> <h1 class=\"rperfil__alias\" data-slot=\"alias\"><span data-bind=\"usuario\"></span></h1> </div> </div> <div class=\"rperfil__nicks\" data-slot=\"apodos\" data-label=\"Apodos\"></div> <div class=\"rperfil__tiles\"> <div class=\"rtile\" data-slot=\"edad\" data-label=\"Edad\"></div> <div class=\"rtile\" data-slot=\"lugar\" data-label=\"Lugar de nacimiento / Nacionalidad\"></div> <div class=\"rtile\" data-slot=\"ocupacion\" data-label=\"Ocupación\"></div> <div class=\"rtile\" data-slot=\"sentimental\" data-label=\"Estado sentimental\" data-opcional=\"1\"></div> <div class=\"rtile\" data-slot=\"economico\" data-label=\"Nivel económico\" data-opcional=\"1\"></div> <div class=\"rtile\" data-slot=\"orientacion\" data-label=\"Orientación sexual\" data-opcional=\"1\"></div> <div class=\"rtile\" data-slot=\"faccion\" data-label=\"Afiliación\"></div> <div class=\"rtile\" data-slot=\"faceclaim\" data-label=\"Faceclaim / Played by\"></div> <div class=\"rtile\" data-slot=\"alianza\" data-label=\"Alianza\"></div> <div class=\"rtile rtile--wide\" data-slot=\"ubicacion\" data-label=\"Ubicación\"></div> </div> <div class=\"rperfil__stats\"> <div class=\"rstat\" data-slot=\"clase\" data-label=\"Clase\"></div> <div class=\"rstat\" data-slot=\"creditos\" data-label=\"Créditos\"></div> </div> <div class=\"rperfil__powers-wrap\"> <h3>Poderes</h3> <div class=\"rperfil__powers\" data-slot=\"poderes\"></div> </div> <blockquote class=\"rperfil__quote\" data-slot=\"frase\"></blockquote> </div> <div class=\"rperfil__side\"> <div class=\"rperfil__now\" data-slot=\"musica\"> <span class=\"rperfil__song\"></span> <span class=\"rperfil__artist\"></span> <button type=\"button\" class=\"rperfil__play\" aria-label=\"Reproducir\" aria-pressed=\"false\"></button> </div> <div class=\"rperfil__banner\" data-slot=\"banner\"></div> <div class=\"rperfil__actions\"> <a href=\"#BUSCAR#\" title=\"Buscar sus mensajes\">Mensajes</a> <a href=\"#EDITAR#\" title=\"Editar perfil\">Editar</a> <button type=\"button\" class=\"rdate rdate--cake\" data-slot=\"nacimiento\" data-label=\"Fecha de nacimiento\" data-short=\"Nacimiento · \"><span class=\"rdate__ico\"></span><span class=\"rdate__tip\"></span></button> <button type=\"button\" class=\"rdate rdate--cal\" data-slot=\"inscripcion\" data-label=\"Fecha de inscripción\" data-short=\"Inscripción · \" data-fallback=\"#INSCRIPCION#\"><span class=\"rdate__ico\"></span><span class=\"rdate__tip\"></span></button> <span class=\"rperfil__contact\"><a href=\"#MP#\" title=\"Mensaje privado\">MP</a></span> </div> </div> </div> <div class=\"rperfil__foot\"> <span class=\"rperfil__stat\"><b><span data-bind=\"mensajes\"></span></b> mensajes escritos</span> </div> <div class=\"rinv\"> <div class=\"rinv__head\">Inventario y medallero</div> <div class=\"rinv__cols\"> <section class=\"rinv__box rinv__box--imp\"> <h3>Implantes</h3> <div class=\"rinv__implants\"> <div class=\"rimp\" data-slot=\"implante1\" data-label=\"Implante 01\"></div> <div class=\"rimp\" data-slot=\"implante2\" data-label=\"Implante 02\"></div> </div> </section> <section class=\"rinv__box\"> <h3>Inventario</h3> <div class=\"rinv__grid\" data-slot=\"inventario\" data-min=\"12\"></div> </section> <section class=\"rinv__box\"> <h3>Medallero</h3> <div class=\"rinv__grid\" data-slot=\"medallero\" data-min=\"12\"></div> </section> </div> </div> <div class=\"rperfil__extra\" id=\"rperfil-extra\"></div> <div id=\"rperfil-campos\" hidden></div> </div>";
+  var MARCADO = "<div class=\"rperfil\" id=\"rperfil\"> <div class=\"rperfil__top\"> <span class=\"rperfil__clock\" aria-hidden=\"true\"></span> <span class=\"rperfil__last\">Última conexión: <b><span data-bind=\"ultima\"></span></b></span> <span class=\"rperfil__online\"><span data-bind=\"estatus\"></span></span> </div> <div class=\"rperfil__cols\"> <div class=\"rperfil__avatar\"> <div class=\"rperfil__avatarimg\"><span data-bind=\"avatar\"></span> <div class=\"rperfil__avbar sin-ico\"><span class=\"rperfil__avname\"><span data-bind=\"usuario\"></span></span><span class=\"rperfil__avstatus\"><i></i><span data-bind=\"estatus2\"></span></span></div></div> <div class=\"rperfil__seud\" data-slot=\"seudonimo\" data-label=\"User\"></div> </div> <div class=\"rperfil__main\"> <div class=\"rperfil__id\"> <div class=\"rperfil__idicon\" aria-hidden=\"true\"></div> <div class=\"rperfil__idtxt\"> <h1 class=\"rperfil__alias\" data-slot=\"alias\"><span data-bind=\"usuario\"></span></h1> </div> </div> <div class=\"rperfil__nicks\" data-slot=\"apodos\" data-label=\"Apodos\"></div> <div class=\"rperfil__tiles\"> <div class=\"rtile\" data-slot=\"edad\" data-label=\"Edad\"></div> <div class=\"rtile\" data-slot=\"lugar\" data-label=\"Lugar de nacimiento / Nacionalidad\"></div> <div class=\"rtile\" data-slot=\"ocupacion\" data-label=\"Ocupación\"></div> <div class=\"rtile\" data-slot=\"sentimental\" data-label=\"Estado sentimental\" data-opcional=\"1\"></div> <div class=\"rtile\" data-slot=\"economico\" data-label=\"Nivel económico\" data-opcional=\"1\"></div> <div class=\"rtile\" data-slot=\"orientacion\" data-label=\"Orientación sexual\" data-opcional=\"1\"></div> <div class=\"rtile\" data-slot=\"faccion\" data-label=\"Afiliación\"></div> <div class=\"rtile\" data-slot=\"faceclaim\" data-label=\"Faceclaim / Played by\"></div> <div class=\"rtile\" data-slot=\"alianza\" data-label=\"Alianza\"></div> <div class=\"rtile rtile--wide\" data-slot=\"ubicacion\" data-label=\"Ubicación\"></div> </div> <div class=\"rperfil__stats\"> <div class=\"rstat\" data-slot=\"clase\" data-label=\"Clase\"></div> <div class=\"rstat\" data-slot=\"creditos\" data-label=\"Dólares\"></div> </div> <div class=\"rperfil__powers-wrap\"> <h3>Poderes</h3> <div class=\"rperfil__powers\" data-slot=\"poderes\"></div> </div> <blockquote class=\"rperfil__quote\" data-slot=\"frase\"></blockquote> </div> <div class=\"rperfil__side\"> <div class=\"rperfil__now\" data-slot=\"musica\"> <span class=\"rperfil__song\"></span> <span class=\"rperfil__artist\"></span> <button type=\"button\" class=\"rperfil__play\" aria-label=\"Reproducir\" aria-pressed=\"false\"></button> </div> <div class=\"rperfil__banner\" data-slot=\"banner\"></div> <div class=\"rperfil__actions\"> <a href=\"#BUSCAR#\" title=\"Buscar sus mensajes\">Mensajes</a> <a href=\"#EDITAR#\" title=\"Editar perfil\">Editar</a> <button type=\"button\" class=\"rdate rdate--cake\" data-slot=\"nacimiento\" data-label=\"Fecha de nacimiento\" data-short=\"Nacimiento · \"><span class=\"rdate__ico\"></span><span class=\"rdate__tip\"></span></button> <button type=\"button\" class=\"rdate rdate--cal\" data-slot=\"inscripcion\" data-label=\"Fecha de inscripción\" data-short=\"Inscripción · \" data-fallback=\"#INSCRIPCION#\"><span class=\"rdate__ico\"></span><span class=\"rdate__tip\"></span></button> <span class=\"rperfil__contact\"><a href=\"#MP#\" title=\"Mensaje privado\">MP</a></span> </div> </div> </div> <div class=\"rperfil__foot\"> <span class=\"rperfil__stat\"><b><span data-bind=\"mensajes\"></span></b> mensajes escritos</span> </div> <div class=\"rinv\"> <div class=\"rinv__head\">Inventario y medallero</div> <div class=\"rinv__cols\"> <section class=\"rinv__box rinv__box--imp\"> <h3>Implantes</h3> <div class=\"rinv__implants\"> <div class=\"rimp\" data-slot=\"implante1\" data-label=\"Implante 01\"></div> <div class=\"rimp\" data-slot=\"implante2\" data-label=\"Implante 02\"></div> </div> </section> <section class=\"rinv__box\"> <h3>Inventario</h3> <div class=\"rinv__grid\" data-slot=\"inventario\" data-min=\"12\"></div> </section> <section class=\"rinv__box\"> <h3>Medallero</h3> <div class=\"rinv__grid\" data-slot=\"medallero\" data-min=\"12\"></div> </section> </div> </div> <div class=\"rperfil__extra\" id=\"rperfil-extra\"></div> <div id=\"rperfil-campos\" hidden></div> </div>";
 
   function nativo() {
     var main = document.getElementById("main-content") || document.getElementById("content") || document.body;
@@ -2579,12 +2563,11 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       musica: ["musica", "cancion", "tema musical"],
       poderes: ["poder perfil", "poderes", "poder", "habilidades"],
       clase: ["clase"],
-      icono56: ["icono90", "icono 90"],
       lugar: ["lugar de nacimiento nacionalidad", "lugar de nacimiento", "nacionalidad", "lugar nacionalidad", "origen"],
       economico: ["nivel economico", "nivel socioeconomico", "estatus economico", "economia"],
       faceclaim: ["faceclaim played by", "faceclaim", "played by", "face claim", "fc"],
       seudonimo: ["user", "seudonimo", "seudonimos", "pseudonimo"],
-      creditos: ["creditos", "credito"],
+      creditos: ["dolares", "dolar", "creditos", "credito"],
       nacimiento: ["fecha de nacimiento", "fecha nacimiento", "nacimiento", "cumpleanos"],
       inscripcion: ["fecha de inscripcion", "fecha inscripcion", "inscripcion", "fecha de registro"],
       implante1: ["implante 1", "implante 01", "implante i", "implante uno"],
@@ -2602,7 +2585,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     });
 
     /* Respaldo por parte del nombre (tolera erratas: "inscriptión", "nacimento"...) */
-    var PARCIAL = { banner: /^banner/, lugar: /nacionalidad|lugar.*nacim/, economico: /economic/, faccion: /afiliac/, nacimiento: /nacim|cumple/, inscripcion: /inscri|registro/, creditos: /credit/ };
+    var PARCIAL = { banner: /^banner/, lugar: /nacionalidad|lugar.*nacim/, economico: /economic/, faccion: /afiliac/, nacimiento: /nacim|cumple/, inscripcion: /inscri|registro/, creditos: /dolar|credit/ };
     function buscar(slot) {
       var syn = SINONIMOS[slot] || [slot], i;
       for (i = 0; i < campos.length; i++) {
@@ -2619,25 +2602,6 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     var vacio = function (el) {
       return !el || (!el.querySelector("img") && !el.textContent.replace(/[\s -]+/g, "").length);
     };
-
-    /* Icono90: este campo de perfil llena el círculo del avatar (el de 120x120 de los mensajes es "Icono120") */
-    var ci = buscar("icono56");
-    if (ci) {
-      var ii = ci.el.querySelector("img"), ico = root.querySelector(".rperfil__avico");
-      var src90 = ii ? (ii.getAttribute("data-src") || ii.currentSrc || ii.src || "") : "";
-      if (ii && ico && src90 && !/placehold/.test(src90)) {
-        var im2 = new Image(); im2.alt = "";
-        im2.src = src90;
-        ico.innerHTML = ""; ico.appendChild(im2);
-      } else if (ico) {
-        /* Icono90 sin rellenar: no se muestra el círculo (la barra del grupo se ajusta con .sin-ico) */
-        ico.classList.add("is-empty");
-        var barra90 = ico.closest(".rperfil__avbar"); if (barra90) barra90.classList.add("sin-ico");
-      }
-    } else {
-      var ico0 = root.querySelector(".rperfil__avico");
-      if (ico0) { ico0.classList.add("is-empty"); var barra0 = ico0.closest(".rperfil__avbar"); if (barra0) barra0.classList.add("sin-ico"); }
-    }
 
     /* 2. Huecos de texto: apodos, alias, tiles y frase */
     root.querySelectorAll("[data-slot]").forEach(function (hueco) {

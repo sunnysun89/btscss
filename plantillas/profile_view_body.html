@@ -11,11 +11,11 @@
     campo, no hay que tocar la plantilla.
   · Campos que reconoce (el nombre exacto del panel; entre paréntesis, otros
     nombres que también valen):
-      Icono90 (imagen; círculo del avatar y panel del avatar de los mensajes) · Icono120 (imagen; icono de 120x120 de los mensajes) · Apodos · User (sale bajo el avatar) · Alias (alter ego, superhéroe) · Edad ·
+      Icono120 (imagen; icono de 120x120 de los mensajes) · Apodos · User (sale bajo el avatar) · Alias (alter ego, superhéroe) · Edad ·
       Lugar de nacimiento / Nacionalidad · Ocupación · Estado sentimental (opcional: se oculta si está vacío) · Nivel económico (opcional) · Orientación sexual (opcional) ·
       Afiliación (o Facción, equipo, grupo) · Faceclaim / Played by ·
       Alianza (dúo, dupla, pareja) · Ubicación · Frase ·
-      Poderes · Créditos ·
+      Poderes · Dólares ·
       Fecha de nacimiento · Fecha de inscripción (estas dos solo se ven al
         pasar el ratón por su botón) ·
       Banner (imagen pequeña, URL o [img]) ·
@@ -62,7 +62,7 @@
 		<!-- Columna 1: avatar -->
 		<div class="rperfil__avatar">
 			<div class="rperfil__avatarimg">{AVATAR_IMG}
-				<div class="rperfil__avbar"><span class="rperfil__avico">{AVATAR_IMG}</span><span class="rperfil__avname">{USERNAME}</span><span class="rperfil__avstatus"><i></i><span data-bind="estatus2"></span></span></div>
+				<div class="rperfil__avbar sin-ico"><span class="rperfil__avname">{USERNAME}</span><span class="rperfil__avstatus"><i></i><span data-bind="estatus2"></span></span></div>
 			</div>
 			<div class="rperfil__seud" data-slot="seudonimo" data-label="User"></div>
 		</div>
@@ -94,7 +94,7 @@
 
 			<div class="rperfil__stats">
 				<div class="rstat"              data-slot="clase"    data-label="Clase"></div>
-				<div class="rstat"              data-slot="creditos" data-label="Créditos"></div>
+				<div class="rstat"              data-slot="creditos" data-label="Dólares"></div>
 			</div>
 
 			<div class="rperfil__powers-wrap">

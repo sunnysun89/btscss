@@ -87,7 +87,8 @@
   --burnthesky-fs-name:       40px;                          /* tamaño del nombre de usuario en la cabecera de los mensajes */
   --burnthesky-fs-name-m:     30px;                          /* ídem en pantallas pequeñas (móvil) */
   --burnthesky-ff-catsocial:  'Quicksand';   /* categoría social, junto al nombre */
-  --burnthesky-fs-catsocial:  18px;                          /* tamaño de la categoría social (18px en móvil) */
+  --burnthesky-fs-catsocial:  21px;                          /* tamaño de la categoría social */
+  --burnthesky-fs-alias:      16px;                          /* alias bajo el nombre en los mensajes (14px en móvil) */
   --burnthesky-ff-topics:     'Poppins', 'Quicksand', 'Segoe UI', Arial, sans-serif;   /* lista de temas: títulos, respuestas y vistos */
   --burnthesky-fs-topictitle: 17px;                          /* título del tema en la lista */
   --burnthesky-fs-topicnum:   20px;                          /* número de respuestas y vistos */
@@ -7460,8 +7461,6 @@ body:has(.rpostcontainer) h1.page-title {
   background: linear-gradient(to top, var(--burnthesky-void) 0%, color-mix(in srgb, var(--burnthesky-void) 88%, transparent) 62%, transparent 100%);
 }
 .rperfil__avbar::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--burnthesky-red-vivid), transparent); }
-.rperfil__avico { display: block; width: 52px; height: 52px; flex: none; border-radius: 50%; overflow: hidden; border: 2px solid var(--burnthesky-red-vivid); box-shadow: 0 0 0 4px color-mix(in srgb, var(--burnthesky-red-vivid) 18%, transparent), 0 6px 18px rgba(0, 0, 0, .5); background: var(--burnthesky-void-3); }
-.rperfil__avico img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
 .rperfil__avname { max-width: 100%; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px / 1.2 var(--burnthesky-ff-display); letter-spacing: .5px; color: var(--burnthesky-white); }
 .rperfil__avstatus { display: inline-flex; align-items: center; gap: 6px; font: 500 9.5px / 1 var(--burnthesky-ff-sans); letter-spacing: 1.8px; text-transform: uppercase; color: var(--burnthesky-gray); }
 .rperfil__avstatus i { width: 7px; height: 7px; border-radius: 50%; background: var(--burnthesky-gray); }
@@ -7477,7 +7476,6 @@ body:has(.rpostcontainer) h1.page-title {
    El color sale de --burnthesky-red-vivid, que el perfil ya ajusta al grupo. */
 .rperfil__avbar { height: 78px; padding: 34px 10px 0; gap: 3px; justify-content: flex-start; background: linear-gradient(180deg, var(--burnthesky-red-vivid), color-mix(in srgb, var(--burnthesky-red-vivid) 82%, #000)); box-shadow: 0 -6px 22px color-mix(in srgb, var(--burnthesky-red-vivid) 30%, transparent); }
 .rperfil__avbar::after { display: none; }
-.rperfil__avico { position: absolute; left: 50%; top: -28px; transform: translateX(-50%); width: 56px; height: 56px; border: 3px solid var(--burnthesky-void); box-shadow: 0 4px 14px rgba(0, 0, 0, .5); }
 .rperfil__avname { margin-top: 0; color: var(--burnthesky-void); font-size: 15px; font-weight: 700; }
 .rperfil__avstatus, .rperfil__avbar.is-on .rperfil__avstatus { color: color-mix(in srgb, var(--burnthesky-void) 88%, transparent); font-weight: 600; }
 .rperfil__avstatus i, .rperfil__avbar.is-on .rperfil__avstatus i { width: 7px; height: 7px; background: transparent; border: 1.5px solid var(--burnthesky-void); box-shadow: none; }
@@ -7696,17 +7694,14 @@ html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { borde
 
 
 /* ==========================================================================
-   72. Panel del avatar (hover): más compacto y con el Icono56 encima de los datos (.rav-ico)
+   72. Panel del avatar (hover): más compacto
    ========================================================================== */
 .ravatar .rprofilecontent { padding: 14px 0 6px; }
 .ravatar .rdato { padding: 5px 12px; font-size: 10px; letter-spacing: .3px; line-height: 1.35; }
-.rav-ico { width: 90px; height: 90px; margin: 14px auto 10px; border-radius: 50%; overflow: hidden; border: 2px solid var(--burnthesky-post-icon-ring, var(--burnthesky-red-vivid)); background: var(--burnthesky-void); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
-.rav-ico img { display: block; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; border: 0; margin: 0; }
 
 
-/* 73. Icono90: el círculo del perfil también a 90 px (a caballo entre la imagen y la barra del grupo) */
+/* 73. Barra del grupo del perfil */
 .rperfil__avbar { height: 100px; padding-top: 52px; }
-.rperfil__avico { width: 90px; height: 90px; top: -45px; }
 
 /* 73b. Avatar del perfil: la barra del grupo va DEBAJO de la imagen y el icono queda a caballo justo en su borde
    (mitad sobre la imagen, mitad sobre la barra). */
@@ -7715,7 +7710,6 @@ html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { borde
 .rperfil__avatarimg > img:first-child { height: var(--burnthesky-post-avatar-h, 400px) !important; }
 .rperfil__avatarimg > :first-child img { height: 100% !important; }
 .rperfil__avbar { position: relative; left: auto; right: auto; bottom: auto; height: auto; min-height: 96px; padding: 52px 10px 12px; border-radius: 0 0 var(--burnthesky-r-md) var(--burnthesky-r-md); box-shadow: none; }
-.rperfil__avico { top: -45px; }
 
 /* 73c. Barra del grupo: más alta, con su mitad sobre el borde inferior del avatar (mitad sobre la imagen, mitad fuera) */
 .rperfil__avbar { height: 96px; min-height: 0; margin: -48px 12px 0; padding: 52px 10px 10px; border-radius: var(--burnthesky-r-md); z-index: 3; box-shadow: 0 10px 28px rgba(0, 0, 0, .4); }
@@ -7751,24 +7745,32 @@ html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { borde
 .rmiembro__nombre { font-family: var(--burnthesky-ff-name) !important; }
 .post .rtopicuser, .post .rtopicuser a, .post .rtopicuser strong, .post .rtopicuser span { font-weight: 600; letter-spacing: -.3px; }
 .post .rtopicbanner > b[data-catpop] {
-  font-family: var(--burnthesky-ff-catsocial) !important;
+  font-family: 'Quicksand', var(--burnthesky-ff-catsocial), sans-serif !important;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--burnthesky-fs-catsocial);
   line-height: 1.1;
-  letter-spacing: .2px !important;
+  letter-spacing: .4px !important;
   text-transform: none !important;
   color: var(--burnthesky-red-vivid);
+  text-shadow: 0 0 10px var(--burnthesky-red-glow), 0 0 2px color-mix(in srgb, var(--burnthesky-red-vivid) 60%, transparent);
 }
 /* la categoría social va a la derecha del cuadro del nombre, a la izquierda del icono */
 .post .rtopicbanner { justify-content: flex-start; }
 .post .rtopicuser { margin-right: auto; }
-.post .rtopicbanner > b[data-catpop] { flex: 0 1 auto; min-width: 0; margin: 0; text-align: right; text-shadow: none; }
+.post .rtopicbanner > b[data-catpop] { flex: 0 1 auto; min-width: 0; margin: 0; text-align: right; }
+/* alias del personaje, bajo el nombre */
+.post .rtopicuser .rtopicalias {
+  flex: 0 0 100%; margin-top: 2px;
+  font: 400 var(--burnthesky-fs-alias) / 1.2 'Poppins', var(--burnthesky-ff-name); font-weight: 400;
+  letter-spacing: .2px; text-transform: none; color: var(--burnthesky-gray-lt);
+}
 /* tamaño del nombre en la cabecera de los mensajes */
 .post .rtopicuser { font-size: var(--burnthesky-fs-name); }
 @media (max-width: 900px) {
   .post .rtopicuser { font-size: var(--burnthesky-fs-name-m); }
-  .post .rtopicbanner > b[data-catpop] { font-size: 18px; }
+  .post .rtopicbanner > b[data-catpop] { font-size: 19px; }
+  .post .rtopicuser .rtopicalias { font-size: 14px; }
 }
 
 
@@ -8584,9 +8586,8 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .btab .btab__anomw b::before { content: "\2014\00a0"; }
 @media (max-width: 700px) { .btab__sector--ancho .btab__sb { grid-template-columns: 1fr; } }
 
-/* 97. Perfil: Icono90 sin rellenar -> no hay círculo (.rperfil__avico.is-empty) y la barra del grupo se queda más baja (.sin-ico)
+/* 97. Perfil: la barra del grupo, sin círculo, va más baja (.sin-ico)
    Tercera barra del perfil y de los mensajes: "Confianza en el gobierno" (campo de perfil del mismo nombre, 0-100). */
-.rperfil__avico.is-empty { display: none !important; }
 .rperfil__avbar.sin-ico { height: 64px; min-height: 0; margin-top: -32px; padding: 10px; justify-content: center; }
 
 /* ==========================================================================
@@ -8829,8 +8830,8 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
 .rperfil__id { flex-wrap: wrap; align-items: center; }
 .rperfil__id:has(.rperfil__cat) { gap: 18px; }
 .rperfil__cat {
-  flex: 0 0 auto; padding-right: 18px; border-right: 1px solid var(--burnthesky-line-2);
+  flex: 0 0 auto; margin-left: auto; padding-left: 18px; text-align: right;
   font-family: var(--burnthesky-ff-catsocial); font-style: italic; font-weight: 400; font-size: var(--burnthesky-fs-catsocial);
   line-height: 1.1; letter-spacing: .2px; text-transform: none; color: var(--burnthesky-red-vivid);
 }
-@media (max-width: 700px) { .rperfil__cat { padding-right: 0; border-right: 0; flex-basis: 100%; } }
+@media (max-width: 700px) { .rperfil__cat { margin-left: 0; padding-left: 0; flex-basis: 100%; text-align: left; } }

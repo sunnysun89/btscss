@@ -34,7 +34,7 @@
     pop:    ['popularidad'],
     auto:   ['autocontrol'],
     conf:   ['confianza'],                         // campo "Confianza en el gobierno" (0-100)
-    oculto: ['cover', 'portada', 'icono56']
+    oculto: ['cover', 'portada', 'icono90', 'icono56']
   };
 
   function slug(t) {
@@ -861,7 +861,7 @@
       for (var e = 0; e < EXTRAS.length; e++) if (EXTRAS[e][1].test(sl)) ex = EXTRAS[e][0];
       if (ex) extras.push({ t: ex, f: c });
       else if (/(^|-)(playlist|ost)(-|$)/.test(sl)) playlist = c;
-      else if (/categoria.*(social|popularidad)/.test(sl)) { catsoc = c; /* categoría social: va a la izquierda del alias */ }
+      else if (/categoria.*(social|popularidad)/.test(sl)) { catsoc = c; /* categoría social: va a la derecha, frente al alias */ }
       else if (/popularidad/.test(sl)) f.pop = c;
       else if (/autocontrol/.test(sl)) f.auto = c;
       else if (/confianza/.test(sl)) f.conf = c;
@@ -933,7 +933,7 @@
     if (main) {
       var idb = q1('.rperfil__id'), qq = q1('.rperfil__quote');
       var ctTxt = catsoc ? (catsoc.textContent || '').replace(/\s+/g, ' ').trim() : '';
-      if (idb && ctTxt && !idb.querySelector('.rperfil__cat')) { var ctEl = el('span', 'rperfil__cat', ctTxt); ctEl.setAttribute('data-catpop', slug(ctTxt)); idb.insertBefore(ctEl, idb.firstChild); }
+      if (idb && ctTxt && !idb.querySelector('.rperfil__cat')) { var ctEl = el('span', 'rperfil__cat', ctTxt); ctEl.setAttribute('data-catpop', slug(ctTxt)); idb.appendChild(ctEl); }
       if (qq && idb && idb.nextSibling !== qq) idb.parentNode.insertBefore(qq, idb.nextSibling);
       var nk = q1('.rperfil__nicks');
       if (nk && !nk.getAttribute('data-bts-one')) {
@@ -951,21 +951,6 @@
     var nivel = q1('[data-slot="nivel"]'), rango = q1('[data-slot="clase"]') || q1('[data-slot="rango"]'), creditos = q1('[data-slot="creditos"]');
     rellenaClase(raiz);
     var credTxt = creditos ? (creditos.querySelector('.rtile__v') || creditos).textContent.trim() : '';
-    /* Icono90 sin rellenar -> el círculo (.rperfil__avico) desaparece por completo hasta que el usuario ponga una imagen.
-       Se decide aquí (js-post.js se carga solo desde GitHub) y no depende de la versión de js-perfil.js pegada en el foro. */
-    (function () {
-      var campo90 = null;
-      for (var q = 0; q < rpf.length; q++) {
-        var l90 = rpf[q].querySelector('.rpf-l');
-        if (l90 && /icono-?90/.test(slug(l90.textContent))) campo90 = rpf[q].querySelector('.rpf-c');
-      }
-      var im90 = campo90 && campo90.querySelector('img');
-      var src90 = im90 ? (im90.getAttribute('data-src') || im90.currentSrc || im90.src || '') : '';
-      var tiene90 = !!(src90 && !/placehold/.test(src90));
-      var ico90 = raiz.querySelector('.rperfil__avico'), bar90 = raiz.querySelector('.rperfil__avbar');
-      if (ico90) ico90.classList.toggle('is-empty', !tiene90);
-      if (bar90) bar90.classList.toggle('sin-ico', !tiene90);
-    })();
 
     var info = el('div', 'rperfil__info');
     var pTile = el('div', 'rstat rstat--power rstat--poder');
@@ -982,14 +967,14 @@
     if (rk) info.appendChild(rk);
     info.appendChild(barras(f));
     quita(creditos); quita(q1('.rperfil__stats'));
-    /* Créditos y mensajes: pie del perfil con el aspecto de .rpost-stats */
+    /* Dólares y mensajes: pie del perfil con el aspecto de .rpost-stats */
     var pie = q1('.rperfil__foot');
     if (pie) {
       var mB = pie.querySelector('.rperfil__stat b'), nMs = mB ? mB.textContent.trim() : '';
       pie.classList.add('rpost-stats');
       pie.innerHTML = '';
       var oc = el('span', 'rperfil__stat'); oc.appendChild(el('b', '', nMs)); pie.appendChild(oc);   /* oculto por CSS; el logbook lo lee */
-      [[credTxt, 'Créditos'], [nMs, 'Mensajes']].forEach(function (v) {
+      [[credTxt, 'Dólares'], [nMs, 'Mensajes']].forEach(function (v) {
         if (!v[0] || v[0] === '—') return;
         var it = el('div', 'rpost-stat');
         it.appendChild(el('b', 'rpost-stat__v', v[0])); it.appendChild(el('span', 'rpost-stat__l', v[1]));
@@ -1102,7 +1087,7 @@
         ['Estado', onl ? onl.innerHTML.trim() : '', true],
         ['Registro', reg],
         ['Cumpleaños', /sin fecha/i.test(nac) ? '' : nac]
-      ];   /* Mensajes y Créditos ahora están en el pie del perfil */
+      ];   /* Mensajes y Dólares ahora están en el pie del perfil */
       ooc.forEach(function (o) { filas.push([o.l, o.c.innerHTML.trim(), true]); });
       filas.forEach(function (r) {
         var row = el('div', 'rlog__row'), lb = el('span', 'rlog__l', r[0]), vv = el('span', 'rlog__v');
@@ -1672,12 +1657,9 @@
       for (var i = 0; i < campos.length; i++) {
         var c = campos[i], nm = nombre(c);
         nombres.push(nm || '(sin nombre)');
-        if (slug(nombre(c)).replace(/-/g, '') === 'icono90') {   /* Icono90: va bajo los datos del panel del avatar */
-          var im56 = c.querySelector('img'); if (im56) f.ico56 = im56;
-          c.parentNode.removeChild(c); continue;
-        }
         if (es(c, CLAVES.oculto)) { c.parentNode.removeChild(c); continue; }
         if (!f.catpop && /categoria.*(social|popularidad)/.test(slug(nombre(c)))) { f.catpop = c; continue; }
+        if (!f.alias && /^alias/.test(slug(nombre(c))) && !vacio(c)) f.alias = ((c.querySelector('.postprofile-field-content') || c).textContent || '').replace(/\s+/g, ' ').trim();   /* el campo sigue en el panel del avatar */
         if (!f.imgpost && slug(nombre(c)).replace(/-/g, '') === 'imagenpost') { f.imgpost = c; continue; }   /* campo "Imagen post" */
         var ex = tipoExtra(c);
         if (ex) { (f.extras = f.extras || []).push({ t: ex, f: c }); continue; }
@@ -1710,6 +1692,11 @@
           if (banPost) banPost.insertBefore(bRango, iconBox && iconBox.parentNode === banPost ? iconBox : null);
         }
         if (f.catpop.parentNode) f.catpop.parentNode.removeChild(f.catpop);
+      }
+      /* alias del personaje, bajo el nombre en la cabecera del mensaje */
+      if (f.alias && !/^(-+|—|–|n\/?a|ninguno|ninguna|sin alias)$/i.test(f.alias)) {
+        var uBan = post.querySelector('.rtopicuser');
+        if (uBan && !uBan.querySelector('.rtopicalias')) uBan.appendChild(el('span', 'rtopicalias', f.alias));
       }
 
       /* icono -> cuadro del nombre */
@@ -1771,7 +1758,7 @@
         if (cc) aplicaPaleta(post, cc, 'mensaje', true);
       } catch (e) {}
 
-      /* franja Mensajes · Créditos, entre el texto y el inventario */
+      /* franja Mensajes · Dólares, entre el texto y el inventario */
       (function () {
         var vals = [], num = post.querySelector('.rpost-n');
         var nMsg = num ? num.textContent.replace(/[^\d.,]/g, '') : '';
@@ -1779,13 +1766,13 @@
         for (var i2 = 0; i2 < campos.length; i2++) {
           var sl = slug(nombre(campos[i2]));
           if (!msgF && /^(mensajes?|posts?|n-de-mensajes)$/.test(sl)) msgF = campos[i2];
-          else if (!cred && /credit|moneda|dinero/.test(sl)) cred = campos[i2];
+          else if (!cred && /credit|dolar|moneda|dinero/.test(sl)) cred = campos[i2];
           else if (!niv && /nivel-de-poder|nivel-poder|^nivel$/.test(sl)) niv = campos[i2];
         }
         function tx(c) { return c && !vacio(c) ? c.querySelector('.postprofile-field-content').textContent.replace(/\s+/g, ' ').trim() : ''; }
         if (!nMsg && msgF) nMsg = ((msgF.querySelector('.postprofile-field-content') || msgF).textContent.match(/[\d.,]+/) || [''])[0];
         if (nMsg) vals.push([nMsg, 'Mensajes']);
-        if (tx(cred)) vals.push([tx(cred), (nombre(cred) || 'Créditos').replace(/:$/, '')]);
+        if (tx(cred)) vals.push([tx(cred), (nombre(cred) || 'Dólares').replace(/:$/, '')]);
         var box = post.querySelector('.rpost-stats');
         if (!box && invBox) { box = el('div', 'rpost-stats'); invBox.parentNode.insertBefore(box, invBox); }
         if (box) {
@@ -1819,11 +1806,8 @@
       if (pc) {
         var filas = panelDatos(campos);
         pc.innerHTML = '';
-        /* Icono90 -> debajo de los datos del panel que aparece al pasar el ratón por el avatar */
-        var hay56 = f.ico56 && !/placehold/.test(f.ico56.getAttribute('src') || '');
         filas.forEach(function (x) { pc.appendChild(x); });
-        if (hay56) { var caja56 = el('div', 'rav-ico'); caja56.appendChild(f.ico56); pc.appendChild(caja56); }
-        if (!filas.length && !hay56) pc.style.display = 'none';
+        if (!filas.length) pc.style.display = 'none';
       }
 
       /* Si el HTML del mensaje deja un <div> sin cerrar, Foroactivo mete la ficha (.postprofile) DENTRO del texto y se ve debajo, a todo el ancho.
