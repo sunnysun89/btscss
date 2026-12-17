@@ -729,8 +729,7 @@ ul.topiclist.topics li.row dl.icon dt {
   background: var(--burnthesky-void-2) !important;
   border: 1px solid var(--burnthesky-line);
 }
-.post.bg2,
-.post.row2 { background: #0f0f0f !important; }
+/* (sin fondo distinto en filas alternas: todos los mensajes usan el cristal de la sección 'Paneles de cristal') */
 
 .post .inner {
   display: flex;
@@ -8781,7 +8780,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 }
 
 /* -- Paneles de cristal (sin imagen de fondo) -- */
-.forabg, .forumbg, .rules, .post, .post.bg1, .post.bg2, .panel, fieldset.fld_connexion,
+.forabg, .forumbg, .rules, .post, .post.bg1, .post.bg2, .post.row1, .post.row2, .panel, fieldset.fld_connexion,
 .bts-box, .bts-tablilla, .btab, .bguia, .burnts-sheet, .rmes3-card, .rmensual__grupo, .bbaul, .bmood,
 .rforumstats, #rstatscontainer, #rneonfooter, .rdb, #mural .rmuralinfo, .rinv, .rperfil__win,
 .rperfil__top, .rperfil__cols, .rperfil__foot, .rperfil__extra:not(:empty), .rperfil__panel--vacio {
