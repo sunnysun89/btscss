@@ -2177,21 +2177,19 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 
       /* categoría social (campo "Categoría social"): va junto al nombre, en lugar del rango.
          Si el usuario no ha elegido ninguna, se queda el rango nativo. */
+      /* Bajo el nombre: «alias • categoría social». El <b> nativo del rango (p. ej. «user») no se muestra nunca. */
+      var uBan = post.querySelector('.rtopicuser'), bRango = uBan ? uBan.querySelector('b') : null, cpTxt = '';
       if (f.catpop) {
-        var cpTxt = vacio(f.catpop) ? '' : ((f.catpop.querySelector('.postprofile-field-content') || f.catpop).textContent || '').replace(/\s+/g, ' ').trim(),
-            bRango = post.querySelector('.rtopicuser b');
-        if (cpTxt && bRango) {
-          bRango.textContent = cpTxt; bRango.setAttribute('data-catpop', slug(cpTxt));
-          /* la categoría social va a la derecha, a la izquierda del icono */
-          var banPost = post.querySelector('.rtopicbanner');
-          if (banPost) banPost.insertBefore(bRango, iconBox && iconBox.parentNode === banPost ? iconBox : null);
-        }
+        cpTxt = vacio(f.catpop) ? '' : ((f.catpop.querySelector('.postprofile-field-content') || f.catpop).textContent || '').replace(/\s+/g, ' ').trim();
         if (f.catpop.parentNode) f.catpop.parentNode.removeChild(f.catpop);
       }
-      /* alias del personaje, bajo el nombre en la cabecera del mensaje */
-      if (f.alias && !/^(-+|—|–|n\/?a|ninguno|ninguna|sin alias)$/i.test(f.alias)) {
-        var uBan = post.querySelector('.rtopicuser');
-        if (uBan && !uBan.querySelector('.rtopicalias')) uBan.appendChild(el('span', 'rtopicalias', f.alias));
+      if (bRango && bRango.parentNode) bRango.parentNode.removeChild(bRango);
+      var alTxt = f.alias && !/^(-+|—|–|n\/?a|ninguno|ninguna|sin alias)$/i.test(f.alias) ? f.alias : '';
+      if (uBan && (alTxt || cpTxt) && !uBan.querySelector('.rtopicalias')) {
+        var lin = el('span', 'rtopicalias');
+        if (alTxt) lin.appendChild(el('span', 'rtopicalias__t', alTxt));
+        if (cpTxt) { var cpB = el('b', '', cpTxt); cpB.setAttribute('data-catpop', slug(cpTxt)); lin.appendChild(cpB); }
+        uBan.appendChild(lin);
       }
 
       /* icono -> cuadro del nombre */

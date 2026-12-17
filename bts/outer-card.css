@@ -87,7 +87,7 @@
   --burnthesky-fs-name:       40px;                          /* tamaño del nombre de usuario en la cabecera de los mensajes */
   --burnthesky-fs-name-m:     30px;                          /* ídem en pantallas pequeñas (móvil) */
   --burnthesky-ff-catsocial:  'Quicksand';   /* categoría social, junto al nombre */
-  --burnthesky-fs-catsocial:  21px;                          /* tamaño de la categoría social */
+  --burnthesky-fs-catsocial:  18px;                          /* tamaño de la categoría social (algo mayor que el alias) */
   --burnthesky-fs-alias:      16px;                          /* alias bajo el nombre en los mensajes (14px en móvil) */
   --burnthesky-ff-topics:     'Poppins', 'Quicksand', 'Segoe UI', Arial, sans-serif;   /* lista de temas: títulos, respuestas y vistos */
   --burnthesky-fs-topictitle: 17px;                          /* título del tema en la lista */
@@ -7744,32 +7744,35 @@ html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { borde
 .rperfil__avname,
 .rmiembro__nombre { font-family: var(--burnthesky-ff-name) !important; }
 .post .rtopicuser, .post .rtopicuser a, .post .rtopicuser strong, .post .rtopicuser span { font-weight: 600; letter-spacing: -.3px; }
-.post .rtopicbanner > b[data-catpop] {
-  font-family: 'Quicksand', var(--burnthesky-ff-catsocial), sans-serif !important;
-  font-style: italic;
-  font-weight: 700;
-  font-size: var(--burnthesky-fs-catsocial);
-  line-height: 1.1;
-  letter-spacing: .4px !important;
-  text-transform: none !important;
-  color: var(--burnthesky-red-vivid);
-  text-shadow: 0 0 10px var(--burnthesky-red-glow), 0 0 2px color-mix(in srgb, var(--burnthesky-red-vivid) 60%, transparent);
-}
-/* la categoría social va a la derecha del cuadro del nombre, a la izquierda del icono */
-.post .rtopicbanner { justify-content: flex-start; }
-.post .rtopicuser { margin-right: auto; }
-.post .rtopicbanner > b[data-catpop] { flex: 0 1 auto; min-width: 0; margin: 0; text-align: right; }
+/* el nombre del autor, en mayúsculas */
+.post .rtopicuser > span:first-child { text-transform: uppercase !important; }
+/* el rango nativo (<b>, p. ej. «user») no se muestra */
+.post .rtopicuser > b { display: none !important; }
 /* alias del personaje, bajo el nombre */
 .post .rtopicuser .rtopicalias {
   flex: 0 0 100%; margin-top: 2px;
+  display: flex; flex-wrap: wrap; align-items: baseline;
   font: 400 var(--burnthesky-fs-alias) / 1.2 'Poppins', var(--burnthesky-ff-name); font-weight: 400;
   letter-spacing: .2px; text-transform: none; color: var(--burnthesky-gray-lt);
+}
+.post .rtopicuser .rtopicalias .rtopicalias__t { font-weight: 400; letter-spacing: .2px; }
+/* categoría social: Quicksand, algo mayor que el alias y con un brillo leve; el punto la separa del alias */
+.post .rtopicalias b[data-catpop] {
+  font-family: 'Quicksand', var(--burnthesky-ff-catsocial), sans-serif !important;
+  font-style: italic; font-weight: 700;
+  font-size: var(--burnthesky-fs-catsocial);
+  line-height: 1.1; letter-spacing: .4px !important; text-transform: none !important;
+  color: var(--burnthesky-red-vivid);
+  text-shadow: 0 0 10px var(--burnthesky-red-glow), 0 0 2px color-mix(in srgb, var(--burnthesky-red-vivid) 60%, transparent);
+}
+.post .rtopicalias__t + b[data-catpop]::before {
+  content: "•"; margin: 0 .6em; font-style: normal; font-weight: 400; text-shadow: none; color: var(--burnthesky-gray-lt);
 }
 /* tamaño del nombre en la cabecera de los mensajes */
 .post .rtopicuser { font-size: var(--burnthesky-fs-name); }
 @media (max-width: 900px) {
   .post .rtopicuser { font-size: var(--burnthesky-fs-name-m); }
-  .post .rtopicbanner > b[data-catpop] { font-size: 19px; }
+  .post .rtopicalias b[data-catpop] { font-size: 16px; }
   .post .rtopicuser .rtopicalias { font-size: 14px; }
 }
 
@@ -8825,10 +8828,14 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
 
 
 /* ==========================================================================
-   102. Perfil: la categoría social (.rperfil__cat) va a la izquierda del alias, en su misma ventana
+   102. Perfil: la categoría social (.rperfil__cat) va a la derecha, frente al alias, en su misma ventana
    ========================================================================== */
-.rperfil__id { flex-wrap: wrap; align-items: center; }
-.rperfil__id:has(.rperfil__cat) { gap: 18px; }
+/* la ventana del alias ocupa todo el ancho de la columna (anula el relleno de 18 px de .rperfil__main) y alinea alias y categoría en la misma línea */
+.rperfil__main > .rperfil__id {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px;
+  margin: -18px -18px 14px; padding: 18px !important; border-radius: 0 !important;
+  border-bottom: 1px solid var(--burnthesky-line) !important;
+}
 .rperfil__cat {
   flex: 0 0 auto; margin-left: auto; padding-left: 18px; text-align: right;
   font-family: var(--burnthesky-ff-catsocial); font-style: italic; font-weight: 400; font-size: var(--burnthesky-fs-catsocial);
