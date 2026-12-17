@@ -106,7 +106,7 @@
   --burnthesky-lh-body:       1.75;
 
   /* ---- Layout ---- */
-  --burnthesky-w-main:        1440px;     /* ancho de cabecera e índice (antes 1230px) */
+  --burnthesky-w-main:        1230px;     /* ancho de cabecera e índice */
   --burnthesky-navbar-h:      46px;
   --burnthesky-gap:           14px;
   --burnthesky-pad:           20px;

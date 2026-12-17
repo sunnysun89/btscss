@@ -993,7 +993,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     [/mode=email|mailto|email/, 'cp-envelope-alt-o', 'Enviar correo'],
     [/privmsg|mode=post/,       'cp-envelope-o',     'Enviar mensaje privado'],
     [/mode=editprofile|editar/, 'cp-edit-o',         'Editar perfil'],
-    [/search/,                  'cp-search',         'Buscar sus mensajes']
+    [/search/,                  'cp-chat-bubble-o',  'Buscar sus mensajes']
   ];
   /* ---- HTML y CSS escritos por el usuario en campos "zona de texto" ----------
      Foroactivo escapa el HTML de los campos de perfil: el usuario escribe
