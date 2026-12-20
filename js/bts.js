@@ -597,12 +597,12 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
       lista.forEach(function (t) {
         var par = t.parentNode;
         if (!par || /[^\s\u00a0]/.test(t.nodeValue)) return;
-        if (par.closest && par.closest('[class*="__txt"], .btab__desc, .bdlg__caja, pre, code')) return;
+        if (par.closest && par.closest('[class*="__txt"], .btab__desc, .btab__t, .bdlg__caja, pre, code')) return;
         var d = window.getComputedStyle(par).display;
         if (/flex|grid/.test(d) || !(enLinea(t.previousSibling) && enLinea(t.nextSibling))) par.removeChild(t);
       });
       var brs = tabs[i].querySelectorAll('br');
-      for (var k = 0; k < brs.length; k++) if (!brs[k].closest('[class*="__txt"], .btab__desc, .bdlg__caja')) brs[k].parentNode.removeChild(brs[k]);
+      for (var k = 0; k < brs.length; k++) if (!brs[k].closest('[class*="__txt"], .btab__desc, .btab__t, .bdlg__caja')) brs[k].parentNode.removeChild(brs[k]);
     }
   }
 
