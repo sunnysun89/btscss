@@ -8749,6 +8749,7 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 @media (max-width: 600px) { .bguia ol.bguia__articulos { grid-template-columns: 1fr; } .bguia ol.bguia__articulos > li { padding-left: 66px; } }
 
 .btab .btab__sb--libre { max-height: none; overflow: visible; }
+.btab .btab__sector--ancho .btab__sb--libre { display: block; }   /* ventana ancha con texto libre: etiquetas arriba, texto a todo el ancho (sin las 2 columnas de la rejilla) */
 .btab .btab__sb p.btab__t { margin: 12px 0 0; font-size: 13px; line-height: 1.7; text-align: left; color: var(--burnthesky-white); }
 .btab .btab__sb p.btab__t b { font-weight: 600; color: var(--btab-acc); }
 .btab .btab__sb .btab__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
