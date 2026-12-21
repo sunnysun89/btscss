@@ -386,19 +386,7 @@ ul#picture_legend { display: none !important; }
   pointer-events: none;
 }
 
-#page-header .navbar ul.linklist.navlinks {
-  display: flex !important;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  white-space: nowrap;
-}
 
-#page-header .navbar ul.linklist.navlinks li {
-  float: none;
-  margin: 0;
-  padding: 0;
-}
 
 #page-header a.mainmenu {
   font: var(--burnthesky-fs-sm) / var(--burnthesky-navbar-h) var(--burnthesky-ff-mono);
@@ -542,12 +530,6 @@ ul.topiclist dd.views {
   text-align: center;
 }
 
-ul.topiclist dd.lastpost {
-  flex: 0 0 260px;
-  width: auto !important;
-  padding: 12px 18px !important;
-  text-align: left;
-}
 
 /* -- Cabecera de categoría -- */
 ul.topiclist li.header {
@@ -653,7 +635,12 @@ ul.topiclist li.row dd dfn {
 }
 
 /* Último mensaje */
-ul.topiclist dd.lastpost { font: var(--burnthesky-fs-sm) / 1.6 var(--burnthesky-ff-mono); }
+ul.topiclist dd.lastpost { font: var(--burnthesky-fs-sm) / 1.6 var(--burnthesky-ff-mono); 
+  flex: 0 0 260px;
+  width: auto !important;
+  padding: 12px 18px !important;
+  text-align: left;
+}
 ul.topiclist dd.lastpost dfn { display: none; }
 ul.topiclist dd.lastpost > span { display: block; color: var(--burnthesky-gray-lt); }
 ul.topiclist dd.lastpost a { color: var(--burnthesky-white); }
@@ -1139,7 +1126,6 @@ table td {
   color: var(--burnthesky-white);
 }
 
-table tr:hover td { background: var(--burnthesky-red-wash); }
 
 /* -- Login / acuerdo de registro -- */
 fieldset.fld_connexion {
@@ -1879,7 +1865,6 @@ p.copyright a:hover { color: var(--burnthesky-red-vivid); }
 }
 
 @media (max-width: 640px) {
-  :root { --burnthesky-navbar-h: 44px; }
 
   #page-header a.mainmenu {  letter-spacing: 2px; }
 
@@ -1958,15 +1943,14 @@ table th {
 
 table tr:hover td {
   background-color: var(--burnthesky-red-wash) !important;
+
+  background: var(--burnthesky-red-wash);;
 }
 
 #gfooter {
   background: transparent !important;
 }
 
-/* Velo sobre la foto de fondo: sin él la nebulosa compite con el texto.
-   --burnthesky-veil-a / -b = opacidad del velo arriba / abajo (menos = se ve más la imagen y su textura; antes .82 / .92). */
-:root { --burnthesky-veil-a: .82; --burnthesky-veil-b: .92; }
 body {
   background-image:
     radial-gradient(ellipse 60% 45% at 12% 8%, rgba(var(--burnthesky-accent-rgb), .16), transparent 70%),
@@ -2030,9 +2014,6 @@ body {
 }
 
 
-#mural .rmuralinfo > tbody > tr > td {
-  padding: 0 0 14px;
-}
 
 
 /* usuarios activos con barra */
@@ -2183,9 +2164,19 @@ body {
   align-items: stretch;
   gap: 4px;
   height: auto;
+
+  display: flex !important;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
 }
 
-#page-header .navbar ul.linklist.navlinks li { text-align: center; }
+#page-header .navbar ul.linklist.navlinks li { text-align: center; 
+  float: none;
+  margin: 0;
+  padding: 0;
+}
 
 #page-header a.mainmenu {
   display: block;
@@ -2575,15 +2566,7 @@ div#tabs a[href*="contact"] {
 
 #rneonfooter table { width: 100%; }
 
-#rneonfooter td.raffiliates,
-#rneonfooter td.rpartners {
-  vertical-align: middle;
-}
 
-#rneonfooter td.raffiliates img,
-#rneonfooter td.rpartners img {
-  vertical-align: middle;
-}
 
 #rneonfooter td.raffiliates a:hover img,
 #rneonfooter td.rpartners a:hover img {
@@ -2703,7 +2686,7 @@ form[name="form_login"] .user_login_form label {
 
 
 /* ============================================================================
-   19 · NOTIFICACIONES
+   19bis · NOTIFICACIONES
    Foroactivo posiciona #notif_list con left/bottom (la toolbar original va
    abajo). Con `left` presente y `right` también, gana `left`: por eso la
    ventana salía a la izquierda. Se anulan left, bottom, transform y margin, y
@@ -2732,7 +2715,7 @@ form[name="form_login"] .user_login_form label {
 
 
 /* ============================================================================
-   20 · BANNER Y MURAL
+   20bis · BANNER Y MURAL
    El JS mueve #startindex a #rheader, que está FUERA de #main: por eso hay
    que darle su propio ancho, centrado y el hueco de la navbar fija.
    ========================================================================== */
@@ -2805,14 +2788,6 @@ form[name="form_login"] .user_login_form label {
   pointer-events: none;
 }
 
-/* degradado inferior: da lectura al título sobre cualquier imagen */
-#headercontainer #header::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
 
 #headercontainer .rbgimg {
   position: absolute;
@@ -2904,6 +2879,8 @@ form[name="form_login"] .user_login_form label {
 #mural .rmuralinfo > tbody > tr > td {
   vertical-align: top;
   border-left: 1px solid var(--burnthesky-line);
+
+  padding: 0 0 14px;
 }
 #mural .rmuralinfo > tbody > tr > td:first-child { border-left: 0; }
 /* Columnas, en este orden: 1 Recent topics · 2 Noticias · 3 Búsquedas · 4 Staff */
@@ -2969,15 +2946,6 @@ form[name="form_login"] .user_login_form label {
 }
 #mural .rstaffmemb a:hover img { filter: none; border-color: var(--burnthesky-red); }
 
-/* Recent topics: widget NATIVO de Foroactivo (js lo coloca en .rsubsrecent).
-   Conserva los colores de grupo de los nombres; aquí solo se ajusta la caja y la
-   tipografía (la del foro). Variables: --burnthesky-recent-h (alto máximo),
-   --burnthesky-recent-ff (fuente), --burnthesky-recent-fs (tamaño). */
-:root {
-  --burnthesky-recent-h: 340px;
-  --burnthesky-recent-ff: var(--burnthesky-ff-sans);
-  --burnthesky-recent-fs: 13px;
-}
 #mural .rsubsrecent,
 #mural #comments_scroll_div {
   max-height: var(--burnthesky-recent-h);
@@ -2999,9 +2967,10 @@ form[name="form_login"] .user_login_form label {
   position: static !important; height: auto !important; transform: none !important;
   float: none !important; width: auto !important; max-width: 100% !important; text-indent: 0 !important;
 }
-#mural .rrecent-nativo {  display: block !important; visibility: visible !important; }
 #mural .rrecent-nativo, #mural .rrecent-nativo * { margin-top: 0 !important; padding-top: 0 !important; min-height: 0 !important; }
-#mural .rrecent-nativo { padding: 10px 14px 12px !important; height: var(--burnthesky-recent-h) !important; max-height: none !important; overflow: hidden; }
+#mural .rrecent-nativo { padding: 10px 14px 12px !important; height: var(--burnthesky-recent-h) !important; max-height: none !important; overflow: hidden; 
+  display: block !important; visibility: visible !important;;
+}
 /* la pista debe poder moverse (transform) aunque se fuerce todo lo demás */
 #mural .rrecent-nativo .rrecent__track { will-change: transform; }
 #mural .rrecent-nativo .rrecent__dup, #mural .rrecent-nativo .rrecent__dup * { transform: none !important; }
@@ -3083,7 +3052,7 @@ form[name="form_login"] .user_login_form label {
 
 
 /* ============================================================================
-   21 · MENSUAL
+   21bis · MENSUAL
    Dos grupos (Héroes del mes / Los más buscados), tres tarjetas cada uno,
    imagen 250x300 y texto al lado. Solo CSS, sin JS.
 
@@ -3285,7 +3254,7 @@ form[name="form_login"] .user_login_form label {
 
 
 /* ============================================================================
-   22 · PIE: ESTADÍSTICAS, DATABASE (GRUPOS) Y AFILIADOS
+   22bis · PIE: ESTADÍSTICAS, DATABASE (GRUPOS) Y AFILIADOS
    Referencias: capturas de estadísticas y DATABASE. Todo son ventanas con
    cabecera de tres puntos, igual que el mural.
    · .rdb ...... panel DATABASE que inyecta js-indice.js (donut + grupos)
@@ -3515,6 +3484,8 @@ form[name="form_login"] .user_login_form label {
   text-align: left;
   background: transparent !important;
   border: 0;
+
+  vertical-align: middle;
 }
 #rneonfooter td.raffiliates { flex: 1 1 340px; border-right: 1px solid var(--burnthesky-line); }
 #rneonfooter td.rpartners   { flex: 1 1 300px; }
@@ -3549,6 +3520,8 @@ form[name="form_login"] .user_login_form label {
   border: 0;
   filter: grayscale(1) brightness(.8);
   transition: filter var(--burnthesky-ease-img);
+
+  vertical-align: middle;
 }
 #rneonfooter td.raffiliates a:hover,
 #rneonfooter td.rpartners a:hover {
@@ -3945,7 +3918,7 @@ li.row:hover .rforimg { filter: none; }
 
 
 /* ============================================================================
-   24 · PERFIL (ficha de personaje)  ·  plantilla profile_view_body + js-perfil.js
+   24bis · PERFIL (ficha de personaje)  ·  plantilla profile_view_body + js-perfil.js
    ----------------------------------------------------------------------------
    AJUSTES RÁPIDOS
    --burnthesky-pf-avatar-w ... ancho de la columna del avatar
@@ -4332,7 +4305,6 @@ li.row:hover .rforimg { filter: none; }
 }
 .rstat:hover { transform: translateY(calc(-1 * var(--burnthesky-lift))); border-color: var(--burnthesky-red); box-shadow: 0 8px 28px var(--burnthesky-red-ghost-2); }
 .rstat--power { border-left: 3px solid var(--burnthesky-red);  }
-.rstat .rtile__v {  line-height: 1; }
 .rstat--power .rtile__v {  color: var(--burnthesky-red-vivid);  }
 .rstat.is-empty .rtile__v { color: var(--burnthesky-gray); }
 .rstat > .rtile__l { order: -1; letter-spacing: 2px; }
@@ -4394,13 +4366,15 @@ li.row:hover .rforimg { filter: none; }
 /* barra superior: última conexión + "Tu última visita fue" */
 .rperfil__top { flex-wrap: wrap; row-gap: 6px; }
 .rperfil__last b { display: inline !important; }
-.rstat .rtile__v { hyphens: manual; font-size: 18px; }
+.rstat .rtile__v { hyphens: manual; font-size: 18px; 
+  line-height: 1;;
+}
 .rstat--power .rtile__v { font-size: 24px; }
 .rtile__v .field_uneditable, .rimp__d .field_uneditable { display: inline; }
 
 
 /* ============================================================================
-   25 · EDITAR PERFIL (panel de usuario: /profile?mode=editprofile y pestañas)
+   25bis · EDITAR PERFIL (panel de usuario: /profile?mode=editprofile y pestañas)
    Referencia: secciones con título grande y línea, filas etiqueta | campo
    relleno, pestañas como botones centrados, botones de acción al pie.
    AJUSTES: --burnthesky-ucp-label-w (ancho de la columna de etiquetas)
@@ -4523,7 +4497,7 @@ body:has(#cp-main) div#tabs ul li.activetab a {
 
 
 /* ==========================================================================
-   26 · LIMPIEZA: textos por defecto y donut
+   26bis · LIMPIEZA: textos por defecto y donut
    · Título nativo "Ver el perfil :: Usuario" fuera (la ficha ya trae el alias)
    · Donut de grupos fuera: quedan las tarjetas de grupo con su barra
    ========================================================================== */
@@ -4627,7 +4601,6 @@ body:has(#rperfil) h1.page-title { display: none !important; }
      (se ve como texto y no responde al clic).
    ========================================================================== */
 #rstatscontainer > .rnewestuser { margin: 0; align-self: stretch; }
-#rstatscontainer > .rlogged { align-self: stretch; }
 
 #rstatscontainer .rlogged .rwindowheader a[href*="viewonline"] {
   pointer-events: none;
@@ -4711,7 +4684,9 @@ html, body { overflow-x: clip; }   /* el ancho 100vw incluye la barra de scroll 
     "neon   neon";
   align-items: stretch;
 }
-#rstatscontainer > .rlogged         { grid-area: logged; flex: none; }
+#rstatscontainer > .rlogged         { grid-area: logged; flex: none; 
+  align-self: stretch;;
+}
 #rstatscontainer > .ronlineuserslist{ grid-area: online; }
 #rstatscontainer > .rnewestuser     { grid-area: newest; flex: none; }
 #rstatscontainer > .rdb             { grid-area: rdb; margin: 0; }
@@ -5094,7 +5069,9 @@ body:not(:has(.topiclist.forums)) .rmensual {
 #main        { margin-left: calc(var(--burnthesky-content-left) + var(--burnthesky-main-shift, 0px)); }
 #page-footer { margin-left: calc(var(--burnthesky-content-left) + var(--burnthesky-footer-shift, 0px)); }
 @media (max-width: 640px) {
-  :root { --burnthesky-sidebar-w: 0px; }
+  :root { --burnthesky-sidebar-w: 0px; 
+  --burnthesky-navbar-h: 44px;;
+}
 }
 
 
@@ -5111,11 +5088,6 @@ body:not(:has(.topiclist.forums)) .rmensual {
    40.4  Cifras tabulares y mejores saltos de línea
    40.5  Anclas que no quedan tapadas por barras fijas
    ========================================================================== */
-:root {
-  --burnthesky-ease-fast:   .3s ease;   /* microinteracciones nuevas; los hovers grandes siguen con --burnthesky-ease */
-  --burnthesky-forimg-fade: 58%;        /* dónde empieza a fundirse la portada (100% = sin fundido) */
-  --burnthesky-pg-size:     30px;       /* lado de las casillas de paginación */
-}
 
 /* -- 40.1 Portada fundida --------------------------------------------------
    Antes la imagen terminaba en un borde duro. Con una máscara se desvanece
@@ -5178,9 +5150,6 @@ ul.topiclist.topics a.topictitle { text-wrap: balance; }
 .rfordesc,
 .postbody .content { text-wrap: pretty; }
 
-/* -- 40.5 Anclas ------------------------------------------------------------
-   Al saltar a un mensaje (#p123, "ir al último") la barra fija ya no lo tapa. */
-html { scroll-padding-top: 64px; }
 
 
 /* ============================================================================
@@ -5635,12 +5604,6 @@ a.rbtn-main img { display: none; }
   border-radius: 10px !important;
   box-shadow: none !important;
 }
-.sceditor-toolbar .sceditor-button {
-  filter: none !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
 .sceditor-toolbar .sceditor-button div {
   filter: invert(1) grayscale(1) brightness(.85);
   opacity: .9;
@@ -5654,7 +5617,6 @@ a.rbtn-main img { display: none; }
 /* los emoticonos son a color: sin invertir */
 .sceditor-toolbar .sceditor-button-emoticon div { filter: none; opacity: .95; }
 .sceditor-toolbar .sceditor-button-emoticon:hover div { filter: none; opacity: 1; }
-.sceditor-toolbar .sceditor-button { color: var(--burnthesky-gray-lt) !important; }
 
 
 /* ============================================================================
@@ -5690,20 +5652,20 @@ a.rbtn-main img { display: none; }
 .sceditor-dropdown,
 .sceditor-dropdown * { box-sizing: content-box; }
 .sceditor-toolbar .sceditor-group { padding: 1px 2px !important; margin: 0 4px 2px 0 !important; }
-.sceditor-toolbar .sceditor-button { margin: 1px !important; }
+.sceditor-toolbar .sceditor-button { margin: 1px !important; 
+  filter: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+
+  color: var(--burnthesky-gray-lt) !important;;
+}
 
 
 /* ============================================================================
    44 · BOTONES DE CONTACTO BAJO EL AVATAR (perfil, mensaje privado, playlist)
    Los crea js-post.js. Iconos: Capucciicons (cp-user, cp-envelope-o, cp-music-note).
    ========================================================================== */
-:root {
-  --burnthesky-contact-size:   40px;      /* alto (y ancho mínimo) de cada botón */
-  --burnthesky-contact-icon:   16px;      /* tamaño del icono */
-  --burnthesky-contact-label:  none;      /* none = solo icono (el nombre sale al pasar el ratón); inline = icono + texto */
-  --burnthesky-contact-gap:    8px;
-  --burnthesky-contact-bg:     var(--burnthesky-void-3);   /* fondo de los botones (sin borde) */
-}
 .rcontactfields { flex-wrap: wrap; gap: var(--burnthesky-contact-gap); }
 .rcontactfields a.rcbtn {
   display: inline-flex;
@@ -5810,7 +5772,6 @@ a.rbtn-main img { display: none; }
 .rperfil__extra { display: none !important; }
 .rperfil__avatar .rpower { margin-top: 14px; }
 .rperfil__avatar .rbars { margin-top: 14px; }
-.rperfil__avatar .rcontactfields.rpf-bajo { justify-content: flex-start; }
 
 
 /* ============================================================================
@@ -5818,11 +5779,6 @@ a.rbtn-main img { display: none; }
    Bajo el banner: rango, estadísticas, Poder perfil, su detalle y las barras.
    Frase bajo la identidad. Imagen del aliado (250x150) al final de la columna central.
    ========================================================================== */
-:root {
-  --burnthesky-pf-ally-w:      250px;     /* imagen del aliado: ancho */
-  --burnthesky-pf-ally-h:      150px;     /* imagen del aliado: alto */
-  --burnthesky-pf-empty:       block;     /* huecos vacíos del perfil (aliado, detalle del poder): block = visibles, none = ocultos */
-}
 .rperfil__info { display: flex; flex-direction: column; gap: var(--burnthesky-gap); }
 .rperfil__info > * { margin-top: 0; }
 .rperfil__info .rperfil__stats { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -5869,20 +5825,13 @@ a.rbtn-main img { display: none; }
    quedan fuera de las pestañas y se ven siempre.
    Cambia los tamaños desde aquí.
    ========================================================================== */
-:root {
-  --burnthesky-pf-power-fs:   20px;      /* tamaño de letra de "Nivel de poder" y "Poder" */
-  --burnthesky-pf-rel-size:   100px;     /* mini avatar circular de relaciones */
-  --burnthesky-pf-rel-col:    150px;     /* ancho mínimo de cada relación */
-  --burnthesky-pf-multi-w:    250px;     /* multicuentas: ancho */
-  --burnthesky-pf-multi-h:    150px;     /* multicuentas: alto */
-  --burnthesky-pf-term-bg:    #100d14;   /* fondo de la terminal */
-  --burnthesky-pf-term-fg:    #d6d6d6;   /* texto de la terminal */
-}
 
 /* -- pestaña 1 · columna izquierda -- */
 .rperfil__avatar { display: flex; flex-direction: column; }
 .rperfil__avatar > * { flex: none; }
-.rperfil__avatar .rcontactfields.rpf-bajo { margin-top: 14px; }
+.rperfil__avatar .rcontactfields.rpf-bajo { margin-top: 14px; 
+  justify-content: flex-start;;
+}
 .rperfil__sep { width: 100%; height: 0; margin: 14px 0 0; border: 0; border-top: 1px solid var(--burnthesky-line); }
 .rperfil__avatar .rperfil__nav { margin: 14px 0 0; justify-content: flex-start; }
 .rperfil__avatar .rperfil__ally { margin-top: 14px; }
@@ -5999,12 +5948,6 @@ a.rbtn-main img { display: none; }
 .rrel__it:is(:hover, .is-hover) .rrel__n { color: var(--burnthesky-red-vivid); }
 .rrel__n { transition: color var(--burnthesky-ease); }
 
-/* hover de multicuentas */
-.rmulti__it:is(:hover, .is-hover) {
-  transform: translateY(calc(-1 * var(--burnthesky-lift)));
-  border-color: var(--burnthesky-red-vivid);
-  box-shadow: 0 8px 28px var(--burnthesky-red-ghost-2);
-}
 .rmulti__n { transition: color var(--burnthesky-ease), background var(--burnthesky-ease); }
 .rmulti__it:is(:hover, .is-hover) .rmulti__n { color: var(--burnthesky-red-vivid); }
 
@@ -6036,7 +5979,7 @@ a.rbtn-main img { display: none; }
 /* ============================================================================
    50 · PERFIL: poder y barras bajo el avatar, terminal con scroll, Alianza al lado de la imagen
    ========================================================================== */
-:root { --burnthesky-pf-term-h: 220px; }   /* alto máximo de Curiosidades antes de usar scroll */
+   /* alto máximo de Curiosidades antes de usar scroll */
 .rperfil__powerbox { display: flex; flex-direction: column; gap: var(--burnthesky-gap); margin-top: 14px; }
 .rperfil__powerbox .rstat { width: 100%; }
 .rperfil__powerbox .rstat--power .rtile__v,
@@ -6070,7 +6013,6 @@ a.rbtn-main img { display: none; }
    Transición corta (.35s) en lugar de la lenta de los banners, zoom suave de la
    imagen y color completo. Ajusta --burnthesky-pf-hover-zoom.
    ========================================================================== */
-:root { --burnthesky-pf-hover-zoom: 1.1; --burnthesky-pf-hover-t: .35s ease; }
 .rrel__ph img, .rmulti__it img { transition: transform var(--burnthesky-pf-hover-t), filter var(--burnthesky-pf-hover-t); }
 .rrel__it:is(:hover, .is-hover) .rrel__ph img,
 .rmulti__it:is(:hover, .is-hover) img { transform: scale(var(--burnthesky-pf-hover-zoom)); filter: none !important; }
@@ -6079,8 +6021,12 @@ a.rbtn-main img { display: none; }
   border-color: var(--burnthesky-red-vivid);
   box-shadow: 0 0 0 4px var(--burnthesky-red-ghost-2), 0 0 18px var(--burnthesky-red-ghost-2);
 }
-.rmulti__it { transition: filter var(--burnthesky-pf-hover-t), transform var(--burnthesky-pf-hover-t), border-color var(--burnthesky-pf-hover-t), box-shadow var(--burnthesky-pf-hover-t); }
-.rmulti__it:is(:hover, .is-hover) { filter: none !important; }
+.rmulti__it:is(:hover, .is-hover) { filter: none !important; 
+  /* hover de multicuentas */
+  transform: translateY(calc(-1 * var(--burnthesky-lift)));
+  border-color: var(--burnthesky-red-vivid);
+  box-shadow: 0 8px 28px var(--burnthesky-red-ghost-2);
+}
 .rrel__it, .rmulti__it { cursor: pointer; }
 
 /* barras en la columna derecha */
@@ -6095,7 +6041,9 @@ a.rbtn-main img { display: none; }
 .rmulti-wrap { position: relative; }
 .rmulti { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 6px 2px 10px; }
 .rmulti::-webkit-scrollbar { display: none; }
-.rmulti__it { flex: none; scroll-snap-align: start; }
+.rmulti__it { flex: none; scroll-snap-align: start; 
+  transition: filter var(--burnthesky-pf-hover-t), transform var(--burnthesky-pf-hover-t), border-color var(--burnthesky-pf-hover-t), box-shadow var(--burnthesky-pf-hover-t);;
+}
 .rmulti__arrow {
   position: absolute; top: 50%; z-index: 3;
   width: 30px; height: 30px; margin-top: -15px; padding: 0;
@@ -6128,12 +6076,6 @@ a.rbtn-main img { display: none; }
    Ajustes: --burnthesky-idx-side-w (columna derecha), --burnthesky-idx-img-h
    (imagen), --burnthesky-idx-av (avatar), --burnthesky-idx-bg (opacidad del fondo).
    ========================================================================== */
-:root {
-  --burnthesky-idx-side-w: 310px;
-  --burnthesky-idx-img-h:  84px;
-  --burnthesky-idx-av:     56px;
-  --burnthesky-idx-bg:     .22;
-}
 .forabg ul.topiclist.forums > li.row.rc3-row {
   display: block !important;
   position: relative;
@@ -6271,21 +6213,6 @@ a.rc3__btn:hover .rc3__arrow { transform: translateX(4px); }
    resplandor suave. Para volver al estilo anterior, borra esta sección y
    restaura las variables.
    ========================================================================== */
-:root {
-  --burnthesky-r-sm: 10px;
-  --burnthesky-r-md: 10px;
-  --burnthesky-r-lg: 10px;
-  --burnthesky-peach:    #f2c4a5;
-  --burnthesky-lavender: #b9a8e6;
-  --burnthesky-sage:     #a9d6bd;
-  /* acento del perfil: el JS lo recalcula según el color del grupo del usuario (js-post.js → paletaPerfil) */
-  --burnthesky-accent-rgb: 237, 135, 149;
-  --burnthesky-accent-2:   #b9a8e6;
-  --burnthesky-accent-3:   #f2c4a5;
-  --burnthesky-glow:     0 10px 34px rgba(var(--burnthesky-accent-rgb), .14);       /* resplandor de tarjetas */
-  --burnthesky-glow-hover: 0 12px 36px rgba(var(--burnthesky-accent-rgb), .26);     /* ... al pasar el ratón */
-  --burnthesky-soft-bg:  linear-gradient(145deg, rgba(var(--burnthesky-accent-rgb), .06), rgba(185, 168, 230, .04) 60%, transparent);
-}
 
 /* -- esquinas suaves en todos los componentes (:where = no pisa los círculos ya definidos) -- */
 :where(.forabg, .forumbg, .panel, .post, .rforumstats, .rdb, .rdb__g, .rdb__apart, .rmes3-card, #mural, #rneonfooter,
@@ -6360,7 +6287,11 @@ a.rc3__btn:hover .rc3__arrow { transform: translateX(4px); }
 
 /* -- selección y scroll -- */
 ::selection { background: rgba(var(--burnthesky-accent-rgb), .55); }
-html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky-void); }
+html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky-void); 
+  /* -- 40.5 Anclas ------------------------------------------------------------
+   Al saltar a un mensaje (#p123, "ir al último") la barra fija ya no lo tapa. */
+  scroll-padding-top: 64px;;
+}
 
 /* -- fondo de la tarjeta de foro: sin imagen en gris, con color suave -- */
 .forabg ul.topiclist.forums > li.row.rc3-row::before { filter: saturate(.7); }
@@ -6388,10 +6319,6 @@ html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky
 
 /* descripción del poder unida al recuadro de Poder */
 .rstat--poder.con-desc { gap: 8px; }
-.rstat--poder .rperfil__powerdesc {
-  order: 3; min-height: 0; margin: 4px 0 0; padding: 10px 0 0;
-  background: none; border: 0; border-top: 1px solid rgba(var(--burnthesky-accent-rgb), .18); border-radius: 0;
-}
 .rstat--poder .rperfil__powerdesc.vacio { display: var(--burnthesky-pf-empty); }
 .rperfil__nicks:empty { display: none; }
 
@@ -6402,13 +6329,14 @@ html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky
 .rrel > * { flex: 0 0 var(--burnthesky-pf-rel-col); scroll-snap-align: start; }
 .rrel__a { display: block; }
 
-/* scroll fino en las cajas de texto */
-:root { --burnthesky-pf-scroll-h: 160px; }
 .rcrono__b, .rperfil__powerdesc, .ralian__txt, .rterm__body {
   overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(var(--burnthesky-accent-rgb), .45) transparent;
 }
 .rcrono__b { max-height: var(--burnthesky-pf-scroll-h); }
-.rstat--poder .rperfil__powerdesc { max-height: 110px; }
+.rstat--poder .rperfil__powerdesc { max-height: 110px; 
+  order: 3; min-height: 0; margin: 4px 0 0; padding: 10px 0 0;
+  background: none; border: 0; border-top: 1px solid rgba(var(--burnthesky-accent-rgb), .18); border-radius: 0;
+}
 .ralian__txt { max-height: 120px; }
 .rcrono__b::-webkit-scrollbar, .rperfil__powerdesc::-webkit-scrollbar, .ralian__txt::-webkit-scrollbar, .rterm__body::-webkit-scrollbar { width: 6px; }
 .rcrono__b::-webkit-scrollbar-thumb, .rperfil__powerdesc::-webkit-scrollbar-thumb, .ralian__txt::-webkit-scrollbar-thumb, .rterm__body::-webkit-scrollbar-thumb { background: rgba(var(--burnthesky-accent-rgb), .45); border-radius: 10px; }
@@ -6426,7 +6354,6 @@ html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky
    imagen de fondo del foro.
    --burnthesky-banner-fade ... dónde empieza el degradado (60% = a partir del 60% del alto)
    ========================================================================== */
-:root { --burnthesky-banner-up: 0px; --burnthesky-banner-fade: 62%; }
 #headercontainer #header {
   margin-top: calc(-1 * var(--burnthesky-banner-up));
   height: calc(var(--burnthesky-banner-h) + var(--burnthesky-banner-up));
@@ -6434,7 +6361,14 @@ html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky
   -webkit-mask-image: linear-gradient(180deg, #000 var(--burnthesky-banner-fade), transparent 100%);
           mask-image: linear-gradient(180deg, #000 var(--burnthesky-banner-fade), transparent 100%);
 }
-#headercontainer #header::after { background: none; }
+#headercontainer #header::after { background: none; 
+  /* degradado inferior: da lectura al título sobre cualquier imagen */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
 
 
 /* premios nativos: el módulo original se oculta, sus medallas pasan al Medallero */
@@ -6459,11 +6393,6 @@ html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky
    Variables: --burnthesky-stats-gap (separación), --burnthesky-stats-fs (tamaño),
    --burnthesky-stats-bg (fondo de la franja).
    ========================================================================== */
-:root {
-  --burnthesky-stats-gap: 28px;
-  --burnthesky-stats-fs: 12px;
-  --burnthesky-stats-bg: rgba(var(--burnthesky-accent-rgb), .08);
-}
 /* el mensaje toma un velo suave del color de su grupo */
 .post[data-bts-grupo] { background-image: var(--burnthesky-soft-bg) !important; }
 .post[data-bts-grupo] .rpost-head .author { color: var(--burnthesky-red-vivid); }
@@ -6495,12 +6424,6 @@ html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky
    Variables: --burnthesky-ml-w (ancho de la tarjeta), --burnthesky-ml-ratio (proporción), --burnthesky-ml-gap (separación), --burnthesky-ml-fade (altura del degradado).
    El color de cada tarjeta (--g) lo pone el script según el grupo.
    ========================================================================== */
-:root {
-  --burnthesky-ml-w: 250px;       /* ancho de la tarjeta (tamaño del avatar: 250x400) */
-  --burnthesky-ml-ratio: 250 / 400;
-  --burnthesky-ml-gap: 14px;
-  --burnthesky-ml-fade: 62%;
-}
 .rmiembros {
   display: grid; grid-template-columns: repeat(auto-fill, var(--burnthesky-ml-w));
   justify-content: center; gap: var(--burnthesky-ml-gap); margin: 18px 0;
@@ -6711,10 +6634,6 @@ html { scrollbar-color: rgba(var(--burnthesky-accent-rgb), .35) var(--burnthesky
    Variables: --burnthesky-topic-title-fs (tamaño del título), --burnthesky-topic-bar-bg (fondo de la barra de botones)
    Sin los botones "Compartir" y "¡Más!".
    ========================================================================== */
-:root {
-  --burnthesky-topic-title-fs: clamp(24px, 3.4vw, 30px);
-  --burnthesky-topic-bar-bg: transparent;
-}
 body:has(.rpostcontainer) h1.page-title {
   margin: 0 0 12px; padding: 6px 0 14px;
   font-size: var(--burnthesky-topic-title-fs); line-height: 1.1; letter-spacing: -.5px;
@@ -7082,20 +7001,6 @@ body:has(.rpostcontainer) h1.page-title {
 .bts-rail-btn i { pointer-events: none; }
 @media (max-width: 640px) { .bts-rail-tools { display: none; } }
 
-/* ---- Tema claro: html[data-bts-tema="claro"] (se guarda en el navegador de cada persona) ---- */
-html[data-bts-tema="claro"] {
-  color-scheme: light;
-  --burnthesky-void:      #f3eef2;
-  --burnthesky-void-2:    #ffffff;
-  --burnthesky-void-3:    #ebe4ea;
-  --burnthesky-white:     #241e29;
-  --burnthesky-gray:      #7b7285;
-  --burnthesky-gray-lt:   #544c5d;
-  --burnthesky-gray-dim:  #ddd5dc;
-  --burnthesky-line:      #d9d0d8;
-  --burnthesky-line-2:    #bdb1be;
-  --burnthesky-red-glow:  rgba(200, 91, 112, .28);
-}
 html[data-bts-tema="claro"] body { background-color: #e8e0e6; background-blend-mode: screen; }
 html[data-bts-tema="claro"] #page-header .navbar { background: rgba(255, 255, 255, .6) !important; box-shadow: 0 10px 40px rgba(60, 40, 70, .15) !important; }
 
@@ -7130,12 +7035,11 @@ html[data-bts-tema="claro"] #page-header .navbar { background: rgba(255, 255, 25
     margin: 0 !important; padding: 0 !important; line-height: 1 !important; overflow: visible;
     font-size: 0 !important; letter-spacing: 0 !important; /* anula el &nbsp; que Foroactivo deja tras el enlace nativo y que lo desplazaba */
   }
-  #page-header .navbar ul.linklist.navlinks > li a.mainmenu {
-    display: flex !important; align-items: center; justify-content: center;
-    box-sizing: border-box; width: 100%; height: 100% !important; margin: 0 !important; padding: 0 !important; line-height: 1 !important;
-  }
   /* el icono se centra de forma absoluta en el botón: da igual qué lleve dentro el enlace (texto, <i>, espacios), todos quedan en el mismo eje */
-  #page-header .navbar ul.linklist.navlinks > li a.mainmenu { position: relative; }
+  #page-header .navbar ul.linklist.navlinks > li a.mainmenu { position: relative; 
+  display: flex !important; align-items: center; justify-content: center;
+    box-sizing: border-box; width: 100%; height: 100% !important; margin: 0 !important; padding: 0 !important; line-height: 1 !important;;
+}
   #page-header .navbar ul.linklist.navlinks > li a.mainmenu > * { display: none !important; }
   #page-header .navbar ul.linklist.navlinks > li a.mainmenu::before {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -7163,12 +7067,6 @@ html[data-bts-tema="claro"] #mural .rnews__text, html[data-bts-tema="claro"] #mu
 html[data-bts-tema="claro"] #headercontainer .rtitle { color: #f6f0f4; text-shadow: 0 2px 22px rgba(0, 0, 0, .6); }
 html[data-bts-tema="claro"] #headercontainer .rdesc { color: #eae3ec; text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
 
-/* 68d. Tema claro: columna de perfil de los mensajes (avatar, frase, poder y barras) */
-html[data-bts-tema="claro"] {
-  --burnthesky-post-bar-box:   #ffffff;
-  --burnthesky-post-bar-line:  var(--burnthesky-line);
-  --burnthesky-post-bar-track: #e7dee6;
-}
 html[data-bts-tema="claro"] .postprofile { background: color-mix(in srgb, var(--burnthesky-void-3) 75%, transparent) !important; border-right-color: var(--burnthesky-line) !important; }
 html[data-bts-tema="claro"] .rphrase .postprofile-field-content { color: var(--burnthesky-gray-lt); }
 html[data-bts-tema="claro"] .rpower .postprofile-field-label { color: var(--burnthesky-gray-lt); }
@@ -7180,9 +7078,6 @@ html[data-bts-tema="claro"] .rc3__desc .rfordesc, html[data-bts-tema="claro"] .r
 html[data-bts-tema="claro"] .rc3__chips { background: rgba(255, 255, 255, .55); color: var(--burnthesky-gray-lt); }
 
 
-/* 69. Fuente del texto de los posts: Poppins (variable --burnthesky-ff-post).
-   Dentro del mensaje se redefinen las fuentes de texto, así las tablillas (btab, expediente) también la heredan. */
-:root { --burnthesky-ff-post: 'Poppins', 'DM Sans', 'Segoe UI', Arial, sans-serif; }
 .postbody .content, .signature_div {
   --burnthesky-ff-sans: var(--burnthesky-ff-post);
   --burnthesky-ff-mono: var(--burnthesky-ff-post);
@@ -7223,7 +7118,25 @@ html[data-bts-tema="claro"] .rpost-inv .rimp__ico.is-blank { border-color: #a99d
 html[data-bts-tema="claro"] .rpost-inv .rimp:not(.is-on) .rimp__txt { color: var(--burnthesky-gray-lt); }
 
 /* Panel de datos al pasar el ratón por el avatar: en tema claro, velo claro con texto oscuro */
-html[data-bts-tema="claro"] { --burnthesky-post-hover-bg: rgba(250, 246, 249, .92); }
+html[data-bts-tema="claro"] { --burnthesky-post-hover-bg: rgba(250, 246, 249, .92); 
+  /* ---- Tema claro: html[data-bts-tema="claro"] (se guarda en el navegador de cada persona) ---- */
+  color-scheme: light;
+  --burnthesky-void:      #f3eef2;
+  --burnthesky-void-2:    #ffffff;
+  --burnthesky-void-3:    #ebe4ea;
+  --burnthesky-white:     #241e29;
+  --burnthesky-gray:      #7b7285;
+  --burnthesky-gray-lt:   #544c5d;
+  --burnthesky-gray-dim:  #ddd5dc;
+  --burnthesky-line:      #d9d0d8;
+  --burnthesky-line-2:    #bdb1be;
+  --burnthesky-red-glow:  rgba(200, 91, 112, .28);
+
+  /* 68d. Tema claro: columna de perfil de los mensajes (avatar, frase, poder y barras) */
+  --burnthesky-post-bar-box:   #ffffff;
+  --burnthesky-post-bar-line:  var(--burnthesky-line);
+  --burnthesky-post-bar-track: #e7dee6;
+}
 html[data-bts-tema="claro"] .ravatar .rprofilecontent, html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field-content { color: var(--burnthesky-white); }
 html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { border-bottom-color: var(--burnthesky-line); }
 
@@ -7344,7 +7257,6 @@ html[data-bts-tema="claro"] .ravatar .rprofilecontent .postprofile-field { borde
 }
 .bts-crumbs a { color: var(--burnthesky-gray-lt) !important; text-decoration: none !important; transition: color var(--burnthesky-ease); }
 .bts-crumbs a:hover { color: var(--burnthesky-red-vivid) !important; }
-.bts-crumbs .bts-sep {    letter-spacing: 0; }
 .bts-crumbs a:last-of-type { color: var(--burnthesky-white) !important; }
 
 /* fuentes de la lista de temas */
@@ -7384,15 +7296,10 @@ li.row.bts-tico dl.icon dt { padding-left: calc(var(--burnthesky-topic-ico) + 44
 .rtico[data-tipo="lock"] { color: var(--burnthesky-gray-lt); }
 .rtico[data-tipo="anuncio"], .rtico[data-tipo="global"], .rtico[data-tipo="nota"] { color: var(--burnthesky-red-vivid); border-color: var(--burnthesky-red-dark); }
 
-/* 81. Temas en tarjetas (js-post.js: foroVista): icono + título + contadores | imagen del último mensaje */
-:root { --burnthesky-topic-last-w: 250px; --burnthesky-topic-last-h: 96px; }   /* imagen del último mensaje: ancho y alto mínimo */
+   /* imagen del último mensaje: ancho y alto mínimo */
 .forumbg:has(.rtema-li) { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
 .forumbg:has(.rtema-li)::before, .forumbg:has(.rtema-li)::after { display: none !important; }
 .forumbg:has(.rtema-li) ul.topiclist:not(.topics) { display: none !important; }
-ul.topiclist.topics li.row.rtema-li {
-  background: transparent !important; border: 0 !important; box-shadow: none !important;
-  padding: 0 !important; margin: 0 0 12px !important;
-}
 ul.topiclist.topics li.row.rtema-li:hover { background: transparent !important; box-shadow: none !important; }
 ul.topiclist.topics li.row.rtema-li > dl { display: none !important; }
 .rtema { display: grid; grid-template-columns: minmax(0, 1fr) var(--burnthesky-topic-last-w); gap: 12px; }
@@ -7445,7 +7352,10 @@ body:has(.rtema-li) .topic-actions .pathname-box { flex: 0 0 100%; }
 
 /* 82. Ajustes de las tarjetas de tema y de la barra de ruta / botones */
 .forumbg:has(.rtema-li) li.header { display: none !important; }
-ul.topiclist.topics li.row.rtema-li { display: block !important; width: 100%; }
+ul.topiclist.topics li.row.rtema-li { display: block !important; width: 100%; 
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; margin: 0 0 12px !important;
+}
 .rtema { width: 100%; }
 .rtema__who { display: inline-flex; align-items: baseline; gap: 6px; }
 .rtema__by { justify-content: flex-start; }
@@ -7474,6 +7384,8 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   font-size: 0 !important; line-height: 0; color: transparent;
   border-top: 1.5px solid var(--burnthesky-red); border-right: 1.5px solid var(--burnthesky-red);
   transform: rotate(45deg);
+
+  letter-spacing: 0;;
 }
 .bts-crumbs a, .bts-crumbs a > span { display: inline-flex; align-items: center; line-height: 1.4; }
 
@@ -7566,17 +7478,6 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 /* 85b. Separación entre bloques de la tablilla de guía */
 .bguia .bguia__cols + *, .bguia ol.bguia__lista + * { margin-top: 18px; }
 
-/* 86. Foros dobles (.rdoubleforum) y simples (.rsingleforum) en el índice.
-   El título y los contadores ocupan toda la fila de arriba (antes quedaban en la columna del texto y los
-   contadores acababan detrás de la imagen); debajo, texto y enlaces a la izquierda y la imagen a la derecha.
-   El título baja a --burnthesky-fortitle-doble y solo se parte entre palabras, nunca dentro de una. */
-:root {
-  --burnthesky-fortitle-doble: 18px;
-  --burnthesky-idx-side-w-doble: 290px;   /* columna derecha (imagen + último mensaje) en foro doble */
-  --burnthesky-idx-img-h-doble:  170px;   /* alto de la imagen en foro doble (antes 84px) */
-  --burnthesky-idx-side-w-simple: 400px;  /* idem en foro simple */
-  --burnthesky-idx-img-h-simple:  190px;
-}
 .forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)) .rc3 {
   grid-template-columns: minmax(0, 1fr) var(--burnthesky-idx-side-w-doble);
   grid-template-rows: auto auto 1fr;
@@ -7592,7 +7493,6 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .forabg ul.topiclist.forums > li.row.rc3-row:is(:has(.rdoubleforum), :has(.rsingleforum)) .rc3__side  { grid-row: 2 / span 2; }
 /* imagen más grande y con más color: las zonas de rol deben destacar frente a las categorías de administración */
 .forabg ul.topiclist.forums > li.row.rc3-row:has(.rdoubleforum) .rc3__img { height: var(--burnthesky-idx-img-h-doble);  filter: grayscale(.35) brightness(.9); }
-.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__img { height: var(--burnthesky-idx-img-h-simple); filter: grayscale(.35) brightness(.9); }
 /* apilado: el foro doble (medio ancho) antes que el simple */
 @media (max-width: 1100px) {
   .forabg ul.topiclist.forums > li.row.rc3-row:has(.rdoubleforum) .rc3 { grid-template-columns: minmax(0, 1fr); }
@@ -7618,7 +7518,9 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__desc  { grid-column: 1 / span 2; grid-row: 2; }
 .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__chips { grid-column: 1 / span 2; grid-row: 3; }
 .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side  { display: contents; }
-.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__img   { grid-column: 3; grid-row: 2 / span 4; align-self: start; }
+.forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__img   { grid-column: 3; grid-row: 2 / span 4; align-self: start; 
+  height: var(--burnthesky-idx-img-h-simple); filter: grayscale(.35) brightness(.9);;
+}
 .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__av    { grid-column: 1; grid-row: 4 / span 2; align-self: start; margin-top: 4px; }
 .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn { grid-column: 2; grid-row: 4; }
 .forabg ul.topiclist.forums > li.row.rc3-row:has(.rsingleforum) .rc3__side > .rc3__btn--user { grid-row: 5; }
@@ -7651,16 +7553,10 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 }
 .rc3__chips a:hover::after, .rc3__chips a:focus-visible::after { transform: scaleX(1); }
 
-/* 86.4 Color del grupo del último autor: el degradado (de derecha a izquierda) va SOLO en el botón del autor (.rc3__btn--user),
-   ya no en toda la fila. El JS (indiceV3) guarda --user-color en el botón. Sin mensajes no hay botón de autor, así que no hay degradado.
-   Intensidad: --burnthesky-idx-glow (opacidad en el borde derecho) y --burnthesky-idx-glow-alcance (hasta dónde llega). */
-:root { --burnthesky-idx-glow: 36%; --burnthesky-idx-glow-alcance: 70%; }
 .rc3__btn--user[style*="--user-color"] {
   background-image: linear-gradient(270deg, color-mix(in srgb, var(--user-color) var(--burnthesky-idx-glow), transparent), transparent var(--burnthesky-idx-glow-alcance));
 }
 
-/* 86.5 Las zonas de rol y los foros no reaccionan al pasar el ratón (sí lo hacen sus títulos, enlaces y subforos). */
-.forabg ul.topiclist.forums > li.row:hover { transform: none; box-shadow: none !important; border-color: var(--burnthesky-line) !important; }
 .forabg ul.topiclist.forums > li.row.rc3-row:hover::before { opacity: var(--burnthesky-idx-bg); filter: grayscale(1); }
 .forabg ul.topiclist.forums > li.row.rc3-row:hover .rc3__av { transform: none; box-shadow: none; }
 .forabg ul.topiclist.forums > li.row.rc3-row:hover .rc3__img { filter: grayscale(1) brightness(.8); }
@@ -7738,10 +7634,11 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
 .btw > :last-child { border-bottom: 0; }
 .btw__ava { flex: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; position: relative; }
 .btw__ava img { width: 100%; height: 100%; }
-.btw__post--hilo { border-bottom: 0; padding-bottom: 0; }
 .btw__post--hilo .btw__ava { overflow: visible; }
 .btw__post--hilo .btw__ava::after { content: ''; position: absolute; left: 21px; top: 90px; bottom: -100vh; width: 2px; background: var(--btw-line); max-height: calc(100% + 600px); }
-.btw__post--hilo { position: relative; overflow: hidden; }
+.btw__post--hilo { position: relative; overflow: hidden; 
+  border-bottom: 0; padding-bottom: 0;;
+}
 .btw__post--hilo .btw__ava img { border-radius: 50%; }
 .btw__body { flex: 1; min-width: 0; padding-bottom: 2px; }
 .btw__head { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 13.5px; }
@@ -8303,6 +8200,102 @@ body:has(.rtema-li) .topic-actions > .bts-nav-marcar { order: 2; flex: 0 0 auto;
   --burnthesky-glass-blur:     20px;     /* desenfoque; 0px = sin blur */
   --burnthesky-glass:          color-mix(in srgb, var(--burnthesky-void-2) var(--burnthesky-glass-a), transparent);
   --burnthesky-glass-in:       color-mix(in srgb, var(--burnthesky-void) var(--burnthesky-glass-in-a), transparent);
+
+  /* Velo sobre la foto de fondo: sin él la nebulosa compite con el texto.
+   --burnthesky-veil-a / -b = opacidad del velo arriba / abajo (menos = se ve más la imagen y su textura; antes .82 / .92). */
+  --burnthesky-veil-a: .82; --burnthesky-veil-b: .92;;
+
+  /* Recent topics: widget NATIVO de Foroactivo (js lo coloca en .rsubsrecent).
+   Conserva los colores de grupo de los nombres; aquí solo se ajusta la caja y la
+   tipografía (la del foro). Variables: --burnthesky-recent-h (alto máximo),
+   --burnthesky-recent-ff (fuente), --burnthesky-recent-fs (tamaño). */
+  --burnthesky-recent-h: 340px;
+  --burnthesky-recent-ff: var(--burnthesky-ff-sans);
+  --burnthesky-recent-fs: 13px;
+
+  --burnthesky-ease-fast:   .3s ease;   /* microinteracciones nuevas; los hovers grandes siguen con --burnthesky-ease */
+  --burnthesky-forimg-fade: 58%;        /* dónde empieza a fundirse la portada (100% = sin fundido) */
+  --burnthesky-pg-size:     30px;       /* lado de las casillas de paginación */
+
+  --burnthesky-contact-size:   40px;      /* alto (y ancho mínimo) de cada botón */
+  --burnthesky-contact-icon:   16px;      /* tamaño del icono */
+  --burnthesky-contact-label:  none;      /* none = solo icono (el nombre sale al pasar el ratón); inline = icono + texto */
+  --burnthesky-contact-gap:    8px;
+  --burnthesky-contact-bg:     var(--burnthesky-void-3);   /* fondo de los botones (sin borde) */
+
+  --burnthesky-pf-ally-w:      250px;     /* imagen del aliado: ancho */
+  --burnthesky-pf-ally-h:      150px;     /* imagen del aliado: alto */
+  --burnthesky-pf-empty:       block;     /* huecos vacíos del perfil (aliado, detalle del poder): block = visibles, none = ocultos */
+
+  --burnthesky-pf-power-fs:   20px;      /* tamaño de letra de "Nivel de poder" y "Poder" */
+  --burnthesky-pf-rel-size:   100px;     /* mini avatar circular de relaciones */
+  --burnthesky-pf-rel-col:    150px;     /* ancho mínimo de cada relación */
+  --burnthesky-pf-multi-w:    250px;     /* multicuentas: ancho */
+  --burnthesky-pf-multi-h:    150px;     /* multicuentas: alto */
+  --burnthesky-pf-term-bg:    #100d14;   /* fondo de la terminal */
+  --burnthesky-pf-term-fg:    #d6d6d6;   /* texto de la terminal */
+
+  --burnthesky-pf-term-h: 220px;;
+
+  --burnthesky-pf-hover-zoom: 1.1; --burnthesky-pf-hover-t: .35s ease;;
+
+  --burnthesky-idx-side-w: 310px;
+  --burnthesky-idx-img-h:  84px;
+  --burnthesky-idx-av:     56px;
+  --burnthesky-idx-bg:     .22;
+
+  --burnthesky-r-sm: 10px;
+  --burnthesky-r-md: 10px;
+  --burnthesky-r-lg: 10px;
+  --burnthesky-peach:    #f2c4a5;
+  --burnthesky-lavender: #b9a8e6;
+  --burnthesky-sage:     #a9d6bd;
+  /* acento del perfil: el JS lo recalcula según el color del grupo del usuario (js-post.js → paletaPerfil) */
+  --burnthesky-accent-rgb: 237, 135, 149;
+  --burnthesky-accent-2:   #b9a8e6;
+  --burnthesky-accent-3:   #f2c4a5;
+  --burnthesky-glow:     0 10px 34px rgba(var(--burnthesky-accent-rgb), .14);       /* resplandor de tarjetas */
+  --burnthesky-glow-hover: 0 12px 36px rgba(var(--burnthesky-accent-rgb), .26);     /* ... al pasar el ratón */
+  --burnthesky-soft-bg:  linear-gradient(145deg, rgba(var(--burnthesky-accent-rgb), .06), rgba(185, 168, 230, .04) 60%, transparent);
+
+  /* scroll fino en las cajas de texto */
+  --burnthesky-pf-scroll-h: 160px;;
+
+  --burnthesky-banner-up: 0px; --burnthesky-banner-fade: 62%;;
+
+  --burnthesky-stats-gap: 28px;
+  --burnthesky-stats-fs: 12px;
+  --burnthesky-stats-bg: rgba(var(--burnthesky-accent-rgb), .08);
+
+  --burnthesky-ml-w: 250px;       /* ancho de la tarjeta (tamaño del avatar: 250x400) */
+  --burnthesky-ml-ratio: 250 / 400;
+  --burnthesky-ml-gap: 14px;
+  --burnthesky-ml-fade: 62%;
+
+  --burnthesky-topic-title-fs: clamp(24px, 3.4vw, 30px);
+  --burnthesky-topic-bar-bg: transparent;
+
+  /* 69. Fuente del texto de los posts: Poppins (variable --burnthesky-ff-post).
+   Dentro del mensaje se redefinen las fuentes de texto, así las tablillas (btab, expediente) también la heredan. */
+  --burnthesky-ff-post: 'Poppins', 'DM Sans', 'Segoe UI', Arial, sans-serif;;
+
+  /* 81. Temas en tarjetas (js-post.js: foroVista): icono + título + contadores | imagen del último mensaje */
+  --burnthesky-topic-last-w: 250px; --burnthesky-topic-last-h: 96px;;
+
+  /* 86. Foros dobles (.rdoubleforum) y simples (.rsingleforum) en el índice.
+   El título y los contadores ocupan toda la fila de arriba (antes quedaban en la columna del texto y los
+   contadores acababan detrás de la imagen); debajo, texto y enlaces a la izquierda y la imagen a la derecha.
+   El título baja a --burnthesky-fortitle-doble y solo se parte entre palabras, nunca dentro de una. */
+  --burnthesky-fortitle-doble: 18px;
+  --burnthesky-idx-side-w-doble: 290px;   /* columna derecha (imagen + último mensaje) en foro doble */
+  --burnthesky-idx-img-h-doble:  170px;   /* alto de la imagen en foro doble (antes 84px) */
+  --burnthesky-idx-side-w-simple: 400px;  /* idem en foro simple */
+  --burnthesky-idx-img-h-simple:  190px;
+
+  /* 86.4 Color del grupo del último autor: el degradado (de derecha a izquierda) va SOLO en el botón del autor (.rc3__btn--user),
+   ya no en toda la fila. El JS (indiceV3) guarda --user-color en el botón. Sin mensajes no hay botón de autor, así que no hay degradado.
+   Intensidad: --burnthesky-idx-glow (opacidad en el borde derecho) y --burnthesky-idx-glow-alcance (hasta dónde llega). */
+  --burnthesky-idx-glow: 36%; --burnthesky-idx-glow-alcance: 70%;;
 }
 
 /* -- Paneles de cristal (sin imagen de fondo) -- */
@@ -8325,7 +8318,10 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
   background-color: var(--burnthesky-glass-in) !important;
 }
 /* la fila del foro no pierde el realce al pasar el ratón */
-.forabg ul.topiclist.forums > li.row:hover { background-color: color-mix(in srgb, var(--burnthesky-void) 62%, transparent) !important; }
+.forabg ul.topiclist.forums > li.row:hover { background-color: color-mix(in srgb, var(--burnthesky-void) 62%, transparent) !important; 
+  /* 86.5 Las zonas de rol y los foros no reaccionan al pasar el ratón (sí lo hacen sus títulos, enlaces y subforos). */
+  transform: none; box-shadow: none !important; border-color: var(--burnthesky-line) !important;;
+}
 
 /* tablillas dentro de un mensaje: ya están sobre cristal, no se apila otro blur */
 .post .btab, .post .bguia, .post .bts-box, .post .bts-tablilla, .post .burnts-sheet {
