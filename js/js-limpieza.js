@@ -1,4 +1,3 @@
-/* --- js-limpieza.js --- */
 /* Quita el texto por defecto de Foroactivo: "Tu última visita fue…", "Fecha y hora actual…"
    y la tira de enlaces (mensajes desde la última visita, tus mensajes, sin respuesta,
    marcar foros como leídos). Espera al DOM porque el script va en <head>. */
@@ -36,4 +35,3 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", limpiar);
   else limpiar();
 })();
-

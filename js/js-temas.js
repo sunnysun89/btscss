@@ -1,3 +1,8 @@
+(function(){
+/* --- temas: solo con posts o editor --- */
+/* Las comprobaciones se hacen con el DOM listo: si el script carga en la cabecera, aún no existe nada. */
+function btsRun(){
+if (!document.querySelector('.post') && !document.querySelector('.sceditor-container')) return;
 /* Temas: solo para los temas.
    Campos de perfil con clase slugificada, color del autor como
    --user-color del post, portada e icono del perfil en el banner del post.
@@ -120,3 +125,7 @@ if (document.readyState === "loading") {
   setTimeout(btsDarkEditor, 1500);
   setTimeout(btsDarkEditor, 4000);
 }
+
+}
+if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", btsRun); } else { btsRun(); }
+})();

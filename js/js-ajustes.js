@@ -1,4 +1,3 @@
-/* --- js-ajustes.js --- */
 /* 1) Índice: reordena el footer (estadísticas, conectados, bienvenida con avatar, grupos con iconos).
    2) Perfil: la ficha se reparte en tres pestañas; el inventario y medallero
       (.rinv) se quedan fuera de las pestañas, siempre visibles.
@@ -423,4 +422,3 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar);
   else arrancar();
 })();
-

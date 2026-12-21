@@ -1,3 +1,4 @@
+/* --- switcheroo: siempre --- */
 /* MultiSwitcher: cambio rápido de cuenta. En todas las páginas.
    Implementa el contrato #szSw de la hoja (no renombrar IDs/clases).
 
@@ -10,6 +11,7 @@
    usar en ordenadores compartidos. Para olvidar una cuenta, doble clic en su
    nombre (pide confirmación). */
 (function () {
+  function btsSw() {
   "use strict";
   if (window.__szSw) return;
   window.__szSw = true;
@@ -174,4 +176,6 @@
     if (!root.classList.contains("open")) return;
     if (!root.contains(ev.target)) root.classList.remove("open");
   });
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", btsSw); } else { btsSw(); }
 })();

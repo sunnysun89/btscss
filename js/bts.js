@@ -1,9 +1,9 @@
 /* ==========================================================================
    BTS todo-en-uno — pegar UNA vez en el gestor de Javascript, "En todas
    las páginas". Cada bloque lleva su propio guardián: solo corre donde
-   tiene que correr. Editar los ficheros sueltos de skin/js/ y regenerar
-   este paquete (mismo orden que aquí).
-   Orden: botones, banner, índice, temas, subforos, categorías, perfil, switcheroo.
+   tiene que correr. FUENTE ÚNICA: este archivo. Los js-*.js sueltos de la
+   carpeta js/ son copias de cada bloque (cada cambio se aplica en los dos).
+   Bloques (en este orden): banner, índice, temas, post, subforos, categorías, perfil, limpieza, ajustes, miembros, switcheroo.
    ========================================================================== */
 
 if (window.console) console.log("[BTS] bts.js cargado v1.9");
