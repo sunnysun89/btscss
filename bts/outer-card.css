@@ -2060,10 +2060,7 @@ body {
 /* barra de navegación del mural */
 
 
-/* --- mensual: rotación automática, una tarjeta visible por grupo ---
-   Sin JavaScript: las 3 tarjetas se apilan y un keyframe las turna (9s por
-   ciclo, 3s cada una). Solo CSS, así funciona esté o no instalado el JS.
-   En móvil o sin movimiento: tarjetas apiladas, todas visibles. */
+/* --- mensual: una tarjeta visible por grupo; se pasa con las flechas --- */
 
 .rmes3 {
   margin-bottom: var(--burnthesky-gap);
@@ -2076,8 +2073,6 @@ body {
   left: 0;
 }
 
-
-.rmes3:hover .rmes3-card { animation-play-state: paused; }
 
 .rmes3-card__img {
   border-bottom: 1px solid var(--burnthesky-line);
@@ -2111,15 +2106,6 @@ body {
 
 
 @media (max-width: 640px) {
-  .rmes3-card {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    animation: none;
-    width: 100%;
-    margin-bottom: var(--burnthesky-gap);
-  }
-  .rmes3-card:last-child { margin-bottom: 0; }
   #mural .rmuralcontainer > table,
   #mural .rmuralcontainer > table > tbody,
   #mural .rmuralcontainer > table > tbody > tr,
@@ -2607,8 +2593,6 @@ form[name="form_login"] .user_login_form label {
 
 
 @media (prefers-reduced-motion: reduce) {
-  .rmes3-card { animation: none; opacity: 0; visibility: hidden; }
-  .rmes3-card:first-child { opacity: 1; visibility: visible; }
 }
 
 
@@ -2907,40 +2891,6 @@ form[name="form_login"] .user_login_form label {
 }
 #mural .rbusq a:hover img { filter: none; }
 
-/* Búsquedas rotativas: tres .rbusq__it apilados, mismo turno que "Héroes del mes" y "Más buscados" (9s, 3s cada uno) */
-#mural .rbusq:has(> .rbusq__it) { display: grid; }
-#mural .rbusq > .rbusq__it {
-  grid-area: 1 / 1;
-  position: relative;
-  min-width: 0;
-  padding-bottom: 10px;
-  opacity: 0;
-  visibility: hidden;
-  animation: burnthesky-rotate 9s infinite;
-}
-#mural .rbusq > .rbusq__it::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--burnthesky-red);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: burnthesky-progress 9s linear infinite;
-}
-#mural .rbusq > .rbusq__it:nth-child(2), #mural .rbusq > .rbusq__it:nth-child(2)::after { animation-delay: 3s; }
-#mural .rbusq > .rbusq__it:nth-child(3), #mural .rbusq > .rbusq__it:nth-child(3)::after { animation-delay: 6s; }
-#mural .rbusq:hover > .rbusq__it, #mural .rbusq:hover > .rbusq__it::after { animation-play-state: paused; }
-/* con una sola búsqueda no hay nada que rotar */
-#mural .rbusq > .rbusq__it:only-child { opacity: 1; visibility: visible; animation: none; }
-#mural .rbusq > .rbusq__it:only-child::after { display: none; }
-/* igual que las tarjetas del mes: con "reducir movimiento" la rotación sigue */
-@media (prefers-reduced-motion: reduce) {
-  #mural .rbusq > .rbusq__it:not(:only-child) { animation: burnthesky-rotate 9s infinite !important; }
-  #mural .rbusq > .rbusq__it:nth-child(2) { animation-delay: 3s !important; }
-  #mural .rbusq > .rbusq__it:nth-child(3) { animation-delay: 6s !important; }
-  #mural .rbusq:hover > .rbusq__it { animation-play-state: paused !important; }
-}
 
 #mural .rbusq strong {
   display: block;
@@ -3145,41 +3095,8 @@ form[name="form_login"] .user_login_form label {
   border: 0;
   opacity: 0;
   visibility: hidden;
-  animation: burnthesky-rotate 9s infinite;
 }
 
-.rmes3 > .rmes3-card:nth-child(1) { animation-delay: 0s; }
-.rmes3 > .rmes3-card:nth-child(2) { animation-delay: 3s; }
-.rmes3 > .rmes3-card:nth-child(3) { animation-delay: 6s; }
-
-/* barra de progreso del turno */
-.rmes3-card::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--burnthesky-red);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: burnthesky-progress 9s linear infinite;
-}
-.rmes3 > .rmes3-card:nth-child(1)::after { animation-delay: 0s; }
-.rmes3 > .rmes3-card:nth-child(2)::after { animation-delay: 3s; }
-.rmes3 > .rmes3-card:nth-child(3)::after { animation-delay: 6s; }
-
-.rmes3:hover .rmes3-card,
-.rmes3:hover .rmes3-card::after { animation-play-state: paused; }
-
-/* Contra la sección 17 (reducir movimiento): solo la rotación sigue viva */
-@media (prefers-reduced-motion: reduce) {
-  .rmes3 > .rmes3-card { animation: burnthesky-rotate 9s infinite !important; }
-  .rmes3 > .rmes3-card:nth-child(1) { animation-delay: 0s !important; }
-  .rmes3 > .rmes3-card:nth-child(2) { animation-delay: 3s !important; }
-  .rmes3 > .rmes3-card:nth-child(3) { animation-delay: 6s !important; }
-  .rmes3:hover .rmes3-card { animation-play-state: paused !important; }
-}
 
 .rmes3-card__img {
   display: block;
@@ -3234,21 +3151,6 @@ form[name="form_login"] .user_login_form label {
   color: var(--burnthesky-gray-lt);
   white-space: normal;
   overflow: visible;
-}
-
-@keyframes burnthesky-rotate {
-  0%        { opacity: 0; visibility: visible; }
-  4%        { opacity: 1; visibility: visible; }
-  33.3%     { opacity: 1; visibility: visible; }
-  37.3%     { opacity: 0; visibility: visible; }
-  37.4%,
-  100%      { opacity: 0; visibility: hidden; }
-}
-
-@keyframes burnthesky-progress {
-  0%        { transform: scaleX(0); }
-  33.3%     { transform: scaleX(1); }
-  100%      { transform: scaleX(1); }
 }
 
 /* -- Responsive -- */
@@ -8443,3 +8345,47 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
 }
 .post .inner > .corners-top,
 .post .inner > .corners-bottom { display: none !important; }
+
+/* ============================================================================
+   98 · FLECHAS LATERALES (Búsquedas, Héroes del mes, Más buscados)
+   Sin rotación automática: se ve una entrada y se pasa con ‹ › (js-carrusel).
+   Sin el JS se ve la primera.
+   ========================================================================== */
+#mural .rbusq { position: relative; }
+#mural .rbusq:has(> .rbusq__it) { display: grid; }
+#mural .rbusq > .rbusq__it { grid-area: 1 / 1; min-width: 0; }
+#mural .rbusq > .rbusq__it,
+.rmes3 > .rmes3-card { opacity: 0; visibility: hidden; transition: opacity var(--burnthesky-ease), visibility var(--burnthesky-ease); }
+#mural .rbusq:not(.bts-car) > .rbusq__it:first-child,
+#mural .rbusq > .rbusq__it.is-on,
+.rmes3:not(.bts-car) > .rmes3-card:first-child,
+.rmes3 > .rmes3-card.is-on { opacity: 1; visibility: visible; }
+.bts-car__btn {
+  position: absolute; top: 50%; z-index: 4;
+  width: 32px; height: 40px; margin-top: -20px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 16, 26, .75); border: 0; border-radius: 10px;
+  color: var(--burnthesky-gray-lt); font-size: 16px; line-height: 1; cursor: pointer;
+  transition: color .25s ease, background .25s ease;
+}
+.bts-car__btn:hover, .bts-car__btn:focus-visible { color: #fff; background: rgba(var(--burnthesky-accent-rgb), .55); }
+.bts-car__btn i { pointer-events: none; }
+.bts-car__btn--prev { left: 6px; }
+.bts-car__btn--next { right: 6px; }
+#mural .rbusq > .bts-car__btn { top: 82px; }   /* a la altura de la imagen (140px) */
+
+/* ============================================================================
+   99 · STAFF: imagen ancha (90px de alto) con «Nombre - Rango» al pasar el ratón
+   ========================================================================== */
+#mural .rstaffc { gap: 8px 10px; }
+#mural .rstaffmemb { display: flex; flex-direction: column; align-items: center; width: 150px; max-width: 100%; }
+#mural .rstaffmemb a { display: block; width: 100%; }
+#mural .rstaffmemb img { width: 100%; height: 90px; margin: 0; object-position: center 25%; }
+#mural .rstaffmemb .rstaffmemb__n {
+  display: block; margin-top: 6px; text-align: center;
+  font: var(--burnthesky-fs-xs) / 1.4 var(--burnthesky-ff-mono); letter-spacing: 1px; color: var(--burnthesky-white);
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity var(--burnthesky-ease), transform var(--burnthesky-ease);
+}
+#mural .rstaffmemb:hover .rstaffmemb__n, #mural .rstaffmemb:focus-within .rstaffmemb__n { opacity: 1; transform: none; }
+@media (hover: none) { #mural .rstaffmemb .rstaffmemb__n { opacity: 1; transform: none; } }
