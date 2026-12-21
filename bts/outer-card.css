@@ -2907,6 +2907,41 @@ form[name="form_login"] .user_login_form label {
 }
 #mural .rbusq a:hover img { filter: none; }
 
+/* Búsquedas rotativas: tres .rbusq__it apilados, mismo turno que "Héroes del mes" y "Más buscados" (9s, 3s cada uno) */
+#mural .rbusq:has(> .rbusq__it) { display: grid; }
+#mural .rbusq > .rbusq__it {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  padding-bottom: 10px;
+  opacity: 0;
+  visibility: hidden;
+  animation: burnthesky-rotate 9s infinite;
+}
+#mural .rbusq > .rbusq__it::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--burnthesky-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: burnthesky-progress 9s linear infinite;
+}
+#mural .rbusq > .rbusq__it:nth-child(2), #mural .rbusq > .rbusq__it:nth-child(2)::after { animation-delay: 3s; }
+#mural .rbusq > .rbusq__it:nth-child(3), #mural .rbusq > .rbusq__it:nth-child(3)::after { animation-delay: 6s; }
+#mural .rbusq:hover > .rbusq__it, #mural .rbusq:hover > .rbusq__it::after { animation-play-state: paused; }
+/* con una sola búsqueda no hay nada que rotar */
+#mural .rbusq > .rbusq__it:only-child { opacity: 1; visibility: visible; animation: none; }
+#mural .rbusq > .rbusq__it:only-child::after { display: none; }
+/* igual que las tarjetas del mes: con "reducir movimiento" la rotación sigue */
+@media (prefers-reduced-motion: reduce) {
+  #mural .rbusq > .rbusq__it:not(:only-child) { animation: burnthesky-rotate 9s infinite !important; }
+  #mural .rbusq > .rbusq__it:nth-child(2) { animation-delay: 3s !important; }
+  #mural .rbusq > .rbusq__it:nth-child(3) { animation-delay: 6s !important; }
+  #mural .rbusq:hover > .rbusq__it { animation-play-state: paused !important; }
+}
+
 #mural .rbusq strong {
   display: block;
   margin: 10px 0 4px;
