@@ -8389,3 +8389,48 @@ ul.topiclist li.header, .postprofile, .rforumstats .rstatsc p.page-bottom,
 }
 #mural .rstaffmemb:hover .rstaffmemb__n, #mural .rstaffmemb:focus-within .rstaffmemb__n { opacity: 1; transform: none; }
 @media (hover: none) { #mural .rstaffmemb .rstaffmemb__n { opacity: 1; transform: none; } }
+
+/* ============================================================================
+   100 · TEMA CLARO: banner suavizado y más contraste (sin dejar de ser claro)
+   ========================================================================== */
+html[data-bts-tema="claro"] {
+  --burnthesky-void:      #ece5eb;
+  --burnthesky-void-2:    #fdfbfd;
+  --burnthesky-void-3:    #ded4dd;
+  --burnthesky-white:     #17121c;   /* texto principal */
+  --burnthesky-gray:      #5f5669;
+  --burnthesky-gray-lt:   #393141;   /* texto secundario */
+  --burnthesky-line:      #c5b8c5;
+  --burnthesky-line-2:    #9d8e9f;
+  --burnthesky-red:       #ad3b57;
+  --burnthesky-red-vivid: #b0264a;
+  --burnthesky-glass-a:     80%;     /* paneles más opacos: se separan del fondo */
+  --burnthesky-glass-in-a:  72%;
+  --burnthesky-glass:       color-mix(in srgb, var(--burnthesky-void-2) var(--burnthesky-glass-a), transparent);
+  --burnthesky-glass-in:    color-mix(in srgb, var(--burnthesky-void) var(--burnthesky-glass-in-a), transparent);
+}
+html[data-bts-tema="claro"] body { background-color: #cfc1ce; }
+
+/* bordes y sombra visibles en los paneles */
+html[data-bts-tema="claro"] :is(.forabg, .forumbg, .post, .panel, .rforumstats, .rdb, #rneonfooter, .rinv, .rmensual__grupo),
+html[data-bts-tema="claro"] #mural .rmuralinfo,
+html[data-bts-tema="claro"] #mural .rmuralnav {
+  border: 1px solid var(--burnthesky-line) !important;
+  box-shadow: 0 6px 22px rgba(70, 40, 70, .16) !important;
+}
+
+/* banner: claro y teñido de malva, con el título oscuro */
+html[data-bts-tema="claro"] #headercontainer .rbgimg {
+  filter: grayscale(1) contrast(.55) brightness(1.75) sepia(.35) hue-rotate(270deg);
+}
+html[data-bts-tema="claro"] #headercontainer .rtitle { color: #241a2a; text-shadow: 0 1px 18px rgba(255, 255, 255, .75); }
+html[data-bts-tema="claro"] #headercontainer .rdesc  { color: #2f2536; text-shadow: 0 1px 10px rgba(255, 255, 255, .85); }
+
+/* flechas laterales: claras, con el icono oscuro */
+html[data-bts-tema="claro"] .bts-car__btn { background: rgba(255, 255, 255, .88); color: var(--burnthesky-white); box-shadow: 0 2px 10px rgba(50, 30, 55, .28); }
+html[data-bts-tema="claro"] .bts-car__btn:hover, html[data-bts-tema="claro"] .bts-car__btn:focus-visible { background: var(--burnthesky-red-vivid); color: #fff; }
+
+/* nombres con el color de su grupo (dorado, etc.): se oscurecen para que se lean */
+html[data-bts-tema="claro"] a[href^="/u"] [style*="color"],
+html[data-bts-tema="claro"] a[href^="/u"][style*="color"],
+html[data-bts-tema="claro"] [style*="color"] > a[href^="/u"] { filter: brightness(.62) saturate(1.3); }
