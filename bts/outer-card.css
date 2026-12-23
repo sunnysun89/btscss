@@ -8549,3 +8549,33 @@ html[data-bts-tema="claro"] #headercontainer .rdesc  { color: #2c2640; }
 .rc3__desc, .rc3__chips { border-color: transparent !important; border-radius: var(--burnthesky-r-md); background: rgba(var(--burnthesky-accent-rgb), .08); }
 .rc3__btn { border-color: transparent; border-radius: var(--burnthesky-r-md); }
 html[data-bts-tema="claro"] .rc3__desc, html[data-bts-tema="claro"] .rc3__chips { background: rgba(95, 78, 142, .09); }
+
+/* ============================================================================
+   103 · Anexos con la estética nueva y cabeceras de categoría a ras del borde
+   ========================================================================== */
+/* los anexos usan la paleta del foro, no la del grupo de quien los publica */
+html:not([data-bts-tema="claro"]) :is(.bguia, .btab, .bdlg) {
+  --burnthesky-red: #8274ad; --burnthesky-red-vivid: #b4a8da; --burnthesky-red-dark: #3b3355;
+  --burnthesky-accent-rgb: 150, 134, 196; --burnthesky-accent-2: #625d7f; --burnthesky-accent-3: #8f89a8;
+}
+html[data-bts-tema="claro"] :is(.bguia, .btab, .bdlg) {
+  --burnthesky-red: #5f4e8e; --burnthesky-red-vivid: #4d3b7e; --burnthesky-red-dark: #3b2f60;
+  --burnthesky-accent-rgb: 95, 78, 142; --burnthesky-accent-2: #7a7399; --burnthesky-accent-3: #8f89a8;
+}
+.bguia { border: 1px solid var(--burnthesky-line) !important; box-shadow: var(--burnthesky-glow) !important; }
+.bguia .bguia__titulo, .bguia .bguia__seccion { text-transform: uppercase !important; font-weight: 400 !important; letter-spacing: .08em !important; }
+.bguia .bguia__seccion b { font-weight: 400; }
+.bguia .bguia__intro, .bguia .bguia__caja, .bguia .bdlg__caja {
+  border-color: transparent; background: rgba(var(--burnthesky-accent-rgb), .08);
+}
+.bguia .bguia__intro { border-left-color: var(--burnthesky-red); }
+.bguia .bguia__linea { height: 1px; background: var(--burnthesky-line-2); }
+.bguia .bguia__tag { border-radius: 999px; }
+
+/* cabecera de categoría: sin el margen lateral de Foroactivo y con la misma curva que el panel */
+.forabg, .forumbg { padding: 0 !important; }
+.forabg > .inner, .forumbg > .inner { padding: 0 !important; margin: 0 !important; }
+.forabg ul.topiclist li.header, .forumbg ul.topiclist li.header {
+  margin: 0 !important; width: 100%; box-sizing: border-box;
+  border-radius: var(--burnthesky-r-md) var(--burnthesky-r-md) 0 0 !important;
+}
