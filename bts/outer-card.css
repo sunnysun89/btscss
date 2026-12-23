@@ -2926,10 +2926,10 @@ form[name="form_login"] .user_login_form label {
   object-position: top center;
   background: #100d14;
   border: 1px solid var(--burnthesky-line-2);
-  filter: grayscale(1) brightness(.85);
+  filter: none;
   transition: filter var(--burnthesky-ease-img), border-color var(--burnthesky-ease);
 }
-#mural .rstaffmemb a:hover img { filter: none; border-color: var(--burnthesky-red); }
+#mural .rstaffmemb a:hover img, #mural .rstaffmemb a:focus-visible img { filter: grayscale(1) brightness(.6); border-color: var(--burnthesky-red); }
 
 #mural .rsubsrecent,
 #mural #comments_scroll_div {
@@ -3108,10 +3108,10 @@ form[name="form_login"] .user_login_form label {
   background: #100d14;
   border: 0;
   border-right: 1px solid var(--burnthesky-line);
-  filter: grayscale(1) brightness(.8) contrast(1.05);
+  filter: none;
   transition: filter var(--burnthesky-ease-img);
 }
-.rmes3-card:hover .rmes3-card__img { filter: none; }
+.rmes3-card:hover .rmes3-card__img { filter: grayscale(1) brightness(.6); }
 
 .rmes3-card__body {
   display: flex;
