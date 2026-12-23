@@ -44,7 +44,7 @@
                     salen firmes sin tocar cada regla)
    · Inter ........ texto, etiquetas y campos
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap');
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
 
 
@@ -8448,3 +8448,104 @@ html[data-bts-tema="claro"] [style*="color"] > a[href^="/u"] { filter: brightnes
   .rmensual { align-items: center; }
   .rmensual__grupo { flex: 0 0 auto; width: calc(100% - 84px); max-width: 370px; }
 }
+
+/* ============================================================================
+   102 · TEMA NOIR (oscuro): violeta apagado, paneles planos y grano (oscuro y claro)
+   Copia del CSS anterior: backups/outer-card.v202.css
+   ========================================================================== */
+html:not([data-bts-tema="claro"]) {
+  --burnthesky-void:      #0e0b12;
+  --burnthesky-void-2:    #16131e;
+  --burnthesky-void-3:    #232030;
+  --burnthesky-white:     #e8e5ef;
+  --burnthesky-gray:      #77708d;
+  --burnthesky-gray-lt:   #aca6c0;
+  --burnthesky-gray-dim:  #262234;
+  --burnthesky-line:      #2c2739;
+  --burnthesky-line-2:    #443d5c;
+  --burnthesky-red:       #8274ad;                 /* el rosa pasa a lavanda apagado */
+  --burnthesky-red-vivid: #b4a8da;
+  --burnthesky-red-dark:  #3b3355;
+  --burnthesky-red-ghost:   rgba(150, 134, 196, .32);
+  --burnthesky-red-ghost-2: rgba(150, 134, 196, .16);
+  --burnthesky-red-glow:    rgba(150, 134, 196, .30);
+  --burnthesky-red-wash:    rgba(150, 134, 196, .07);
+  --burnthesky-accent-rgb: 150, 134, 196;
+  --burnthesky-accent-2:   #625d7f;
+  --burnthesky-accent-3:   #8f89a8;
+  --burnthesky-dot-1:      #a8404f;                /* único acento cálido: el rojo del cigarrillo */
+  --burnthesky-glow:       0 14px 34px rgba(0, 0, 0, .45);
+  --burnthesky-glow-hover: 0 16px 40px rgba(0, 0, 0, .6);
+  --burnthesky-radius: 10px; --burnthesky-r-sm: 6px; --burnthesky-r-md: 10px; --burnthesky-r-lg: 12px;
+  --bts-banda: #2a2540;
+  --burnthesky-glass-a: 94%; --burnthesky-glass-in-a: 88%; --burnthesky-glass-blur: 0px;
+  --burnthesky-glass:    color-mix(in srgb, var(--burnthesky-void-2) var(--burnthesky-glass-a), transparent);
+  --burnthesky-glass-in: color-mix(in srgb, var(--burnthesky-void) var(--burnthesky-glass-in-a), transparent);
+  --burnthesky-ff-display: 'Antonio', 'Oswald', 'Arial Narrow', sans-serif;   /* condensada, como el rótulo de las imágenes */
+}
+html:not([data-bts-tema="claro"]) body { background-color: #0a080e; }
+
+/* la misma paleta en claro: papel lavanda, tinta violeta */
+html[data-bts-tema="claro"] {
+  --burnthesky-void:      #e7e3ed;
+  --burnthesky-void-2:    #f9f8fc;
+  --burnthesky-void-3:    #dbd6e5;
+  --burnthesky-white:     #17131f;
+  --burnthesky-gray:      #5d576d;
+  --burnthesky-gray-lt:   #373142;
+  --burnthesky-gray-dim:  #d3cedd;
+  --burnthesky-line:      #c4bed1;
+  --burnthesky-line-2:    #998fac;
+  --burnthesky-red:       #5f4e8e;
+  --burnthesky-red-vivid: #4d3b7e;
+  --burnthesky-red-dark:  #3b2f60;
+  --burnthesky-red-ghost:   rgba(95, 78, 142, .30);
+  --burnthesky-red-ghost-2: rgba(95, 78, 142, .16);
+  --burnthesky-red-glow:    rgba(95, 78, 142, .24);
+  --burnthesky-red-wash:    rgba(95, 78, 142, .08);
+  --burnthesky-accent-rgb: 95, 78, 142;
+  --burnthesky-accent-2:   #7a7399;
+  --burnthesky-accent-3:   #8f89a8;
+  --burnthesky-dot-1:      #a8404f;
+  --burnthesky-radius: 10px; --burnthesky-r-sm: 6px; --burnthesky-r-md: 10px; --burnthesky-r-lg: 12px;
+  --burnthesky-glass-a: 92%; --burnthesky-glass-in-a: 84%; --burnthesky-glass-blur: 0px;
+  --burnthesky-glass:    color-mix(in srgb, var(--burnthesky-void-2) var(--burnthesky-glass-a), transparent);
+  --burnthesky-glass-in: color-mix(in srgb, var(--burnthesky-void) var(--burnthesky-glass-in-a), transparent);
+  --burnthesky-ff-display: 'Antonio', 'Oswald', 'Arial Narrow', sans-serif;
+  --burnthesky-post-hover-bg: rgba(249, 248, 252, .94);
+  --burnthesky-post-bar-track: #e0dbe9;
+  --bts-banda: #d8d1e8;
+}
+html[data-bts-tema="claro"] body { background-color: #cbc5d8; }
+html[data-bts-tema="claro"] #headercontainer .rbgimg { filter: grayscale(1) contrast(.55) brightness(1.75) sepia(.3) hue-rotate(215deg); }
+html[data-bts-tema="claro"] #headercontainer .rtitle { color: #1f1a2c; }
+html[data-bts-tema="claro"] #headercontainer .rdesc  { color: #2c2640; }
+
+/* paneles planos con filo fino */
+:is(html[data-bts-tema="claro"], html:not([data-bts-tema="claro"])) :is(.forabg, .forumbg, .post, .panel, .rforumstats, .rdb, #rneonfooter, .rinv, .rmensual__grupo, .btab, .bts-box),
+:is(html[data-bts-tema="claro"], html:not([data-bts-tema="claro"])) #mural :is(.rmuralinfo, .rmuralnav) {
+  border: 1px solid var(--burnthesky-line) !important;
+  box-shadow: var(--burnthesky-glow) !important;
+}
+/* cabeceras de panel: banda lisa con línea superior, sin degradado */
+:is(html[data-bts-tema="claro"], html:not([data-bts-tema="claro"])) :is(.btab__sh, .forabg .header, .forumbg .header) {
+  background: linear-gradient(90deg, var(--bts-banda), var(--burnthesky-void-2)) !important;
+  border-bottom: 1px solid var(--burnthesky-line-2) !important;
+}
+/* rótulos en mayúsculas espaciadas, finos */
+:is(html[data-bts-tema="claro"], html:not([data-bts-tema="claro"])) :is(.table-title, .table-title h2, .table-title h2 a, .btab__sh, .rmes3-card__name, #headercontainer .rtitle) {
+  text-transform: uppercase !important; font-weight: 300 !important; letter-spacing: .08em !important;
+}
+/* grano fotográfico sobre toda la página */
+:is(html[data-bts-tema="claro"], html:not([data-bts-tema="claro"])) body::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; opacity: .09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* detalles: fichas suaves, contadores en pastilla y cajas interiores sin filo */
+.forabg ul.topiclist.forums > li.row.rc3-row { border: 1px solid var(--burnthesky-line) !important; }
+.rc3__badge { border-radius: 999px !important; border-color: transparent; padding: 5px 11px; }
+.rc3__desc, .rc3__chips { border-color: transparent !important; border-radius: var(--burnthesky-r-md); background: rgba(var(--burnthesky-accent-rgb), .08); }
+.rc3__btn { border-color: transparent; border-radius: var(--burnthesky-r-md); }
+html[data-bts-tema="claro"] .rc3__desc, html[data-bts-tema="claro"] .rc3__chips { background: rgba(95, 78, 142, .09); }
