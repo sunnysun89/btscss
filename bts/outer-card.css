@@ -8579,3 +8579,24 @@ html[data-bts-tema="claro"] :is(.bguia, .btab, .bdlg) {
   margin: 0 !important; width: 100%; box-sizing: border-box;
   border-radius: var(--burnthesky-r-md) var(--burnthesky-r-md) 0 0 !important;
 }
+
+/* 103b · un mensaje con anexo no toma el color del grupo (brillo, fecha, adornos).
+   Las variables del grupo vienen en el style del mensaje (JS), por eso el !important. */
+html:not([data-bts-tema="claro"]) .post:has(.bguia, .btab) {
+  --burnthesky-red: #8274ad !important; --burnthesky-red-vivid: #b4a8da !important; --burnthesky-red-dark: #3b3355 !important;
+  --burnthesky-red-ghost: rgba(150, 134, 196, .32) !important; --burnthesky-red-ghost-2: rgba(150, 134, 196, .16) !important;
+  --burnthesky-red-glow: rgba(150, 134, 196, .30) !important; --burnthesky-red-wash: rgba(150, 134, 196, .07) !important;
+  --burnthesky-accent-rgb: 150, 134, 196 !important; --burnthesky-accent-2: #625d7f !important; --burnthesky-accent-3: #8f89a8 !important;
+  --burnthesky-dot-1: #a8404f !important; --burnthesky-dot-2: #8f89a8 !important; --burnthesky-dot-3: #625d7f !important;
+  --burnthesky-glow: 0 14px 34px rgba(0, 0, 0, .45) !important; --burnthesky-glow-hover: 0 14px 34px rgba(0, 0, 0, .45) !important;
+  --burnthesky-soft-bg: none !important;
+}
+html[data-bts-tema="claro"] .post:has(.bguia, .btab) {
+  --burnthesky-red: #5f4e8e !important; --burnthesky-red-vivid: #4d3b7e !important; --burnthesky-red-dark: #3b2f60 !important;
+  --burnthesky-red-ghost: rgba(95, 78, 142, .32) !important; --burnthesky-red-ghost-2: rgba(95, 78, 142, .16) !important;
+  --burnthesky-red-glow: rgba(95, 78, 142, .30) !important; --burnthesky-red-wash: rgba(95, 78, 142, .07) !important;
+  --burnthesky-accent-rgb: 95, 78, 142 !important; --burnthesky-accent-2: #7a7399 !important; --burnthesky-accent-3: #8f89a8 !important;
+  --burnthesky-dot-1: #a8404f !important; --burnthesky-dot-2: #8f89a8 !important; --burnthesky-dot-3: #7a7399 !important;
+  --burnthesky-glow: 0 6px 22px rgba(70, 40, 70, .16) !important; --burnthesky-glow-hover: 0 6px 22px rgba(70, 40, 70, .16) !important;
+  --burnthesky-soft-bg: none !important;
+}
