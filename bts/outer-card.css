@@ -8613,7 +8613,8 @@ html[data-bts-tema="claro"] .post:has(.bguia, .btab) {
 .btab .btab__aviso-c p { margin: 0; text-align: justify; font-size: 13.5px; line-height: 1.75; color: var(--burnthesky-white); }
 .btab .btab__aviso-c b { color: var(--burnthesky-red-vivid); }
 .btab .btab__aviso-c u { text-decoration: underline; text-decoration-color: var(--burnthesky-red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.btab .btab__foto { margin: 0 0 12px; height: 100px; overflow: hidden; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); }
+.btab .btab__foto { margin: 0 0 14px; height: 220px; overflow: hidden; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); }
 .btab .btab__foto img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: filter .25s ease; }
 .btab .btab__foto:hover img { filter: grayscale(1) brightness(.6); }
 .btab .btab__foto br, .btab .btab__aviso-top > br { display: none; }
+@media (max-width: 700px) { .btab .btab__foto { height: 130px; } }
