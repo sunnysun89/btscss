@@ -8602,7 +8602,7 @@ html[data-bts-tema="claro"] .post:has(.bguia, .btab) {
 }
 
 /* ============================================================================
-   104 · Ubicaciones: aviso inicial y miniatura en cada lugar
+   104 · Ubicaciones: aviso, cabeceras, enlaces y ficha de cada lugar
    ========================================================================== */
 .btab .btab__aviso-top { margin: 0 0 18px; text-align: left; }
 .btab .btab__aviso-t {
@@ -8613,8 +8613,12 @@ html[data-bts-tema="claro"] .post:has(.bguia, .btab) {
 .btab .btab__aviso-c p { margin: 0; text-align: justify; font-size: 13.5px; line-height: 1.75; color: var(--burnthesky-white); }
 .btab .btab__aviso-c b { color: var(--burnthesky-red-vivid); }
 .btab .btab__aviso-c u { text-decoration: underline; text-decoration-color: var(--burnthesky-red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.btab .btab__panel p.btab__t { display: flow-root; }
-.btab img.btab__mini { float: left; width: 96px; height: 96px; max-width: none; margin: 4px 14px 6px 0; object-fit: cover; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); transition: filter .25s ease; }
-.btab img.btab__mini:hover { filter: grayscale(1) brightness(.6); }
+.btab img.btab__header { display: block; width: 100%; max-width: 600px; height: 180px; margin: 0 auto 14px; object-fit: cover; border: 1px solid var(--burnthesky-line); border-radius: var(--burnthesky-r-md); transition: filter .25s ease; }
+.btab img.btab__header:hover { filter: grayscale(1) brightness(.6); }
 .btab .btab__aviso-top > br { display: none; }
-@media (max-width: 700px) { .btab img.btab__mini { width: 64px; height: 64px; margin-right: 10px; } }
+.btab .btab__lugares { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 10px; }
+.btab .btab__lugares br { display: none; }
+.btab .btab__lugares a { padding: 7px 14px; border-radius: 999px; background: rgba(var(--burnthesky-accent-rgb), .1); font-size: 12px; color: var(--burnthesky-white); text-decoration: none; transition: background .25s ease; }
+.btab .btab__lugares a:hover { background: rgba(var(--burnthesky-accent-rgb), .28); }
+.btab .btab__lugar-t { margin: 0 0 12px; padding: 0; border: 0; text-align: center; font: 400 24px / 1.2 var(--burnthesky-ff-display); letter-spacing: .08em !important; text-transform: uppercase !important; color: var(--burnthesky-white); }
+@media (max-width: 700px) { .btab img.btab__header { height: 120px; } }
