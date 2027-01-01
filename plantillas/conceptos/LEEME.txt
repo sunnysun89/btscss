@@ -1,4 +1,4 @@
 CONCEPTOS (anexos) · un código por subforo, todos en una sola línea, listos para pegar en modo código fuente / HTML.
-01-anomalias · 02-clases · 03-categorias-sociales · 04-organizaciones-corporaciones · 05-leyes-contratos · 06-sistemas · 07-ubicaciones · 08-canon-npc · 09-combate-respuesta (se copia en cada respuesta de un combate) · 11-ubicacion-tema (un tema por lugar) · 10-ubicaciones-rellenas
+01-anomalias · 02-clases · 03-categorias-sociales · 04-organizaciones-corporaciones · 05-leyes-contratos · 06-sistemas · 07-ubicaciones · 08-canon-npc · 09-combate-respuesta (se copia en cada respuesta de un combate) · 11-ubicacion-tema (un tema por lugar) · 12-solicitud-combate (para pedir combates o entrenamientos) · 10-ubicaciones-rellenas
 Estilos: secciones 85, 96, 97 y 99 de bts/outer-card.css (guía con pestañas, ventanas, bloque de diálogo y piezas extra).
 Las imágenes son marcadores (placehold.co): cambia cada URL por la tuya. Los enlaces de las opciones de diálogo (href="#") hay que sustituirlos por el del subforo.
