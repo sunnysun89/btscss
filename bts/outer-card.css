@@ -44,7 +44,7 @@
                     salen firmes sin tocar cada regla)
    · Inter ........ texto, etiquetas y campos
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&display=swap');
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
 
 
@@ -8621,3 +8621,51 @@ html[data-bts-tema="claro"] .post:has(.bguia, .btab) {
 .btab .btab__lugares a:hover { background: rgba(var(--burnthesky-accent-rgb), .28); }
 .btab .btab__lugar-t { margin: 0 0 12px; padding: 0; border: 0; text-align: center; font: 400 24px / 1.2 var(--burnthesky-ff-display); letter-spacing: .08em !important; text-transform: uppercase !important; color: var(--burnthesky-white); }
 @media (max-width: 700px) { .btab img.btab__header { height: 120px; } }
+
+/* ============================================================================
+   105 · Recortes de periódico (.brec): collage vertical y banda (.brec--banda)
+   Papel lila, bordes rasgados y esquinas quemadas. Mismo aspecto en tema claro y oscuro.
+   ========================================================================== */
+.brec { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 440px; margin: 18px auto; padding: 8px 10px; box-sizing: border-box; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)) drop-shadow(0 0 16px rgba(150, 134, 196, .25)); }
+.brec *, .brec *::before, .brec *::after { box-sizing: border-box; }
+.brec br { display: none; }
+.brec .brec__p {
+  position: relative; width: 100%; margin: -7px 0 0; padding: 20px 20px 18px; text-align: center; color: #17131f;
+  background:
+    radial-gradient(circle at 100% 100%, rgba(38, 14, 20, .95) 0, rgba(110, 52, 48, .6) 16px, rgba(150, 110, 90, .25) 34px, transparent 58px),
+    repeating-linear-gradient(94deg, rgba(40, 28, 70, .045) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 20% 10%, #ebe8f2, #d3cee0 75%, #c2bbd4);
+  clip-path: polygon(0 5px, 7% 1px, 15% 6px, 26% 0, 38% 5px, 49% 2px, 61% 7px, 72% 1px, 84% 6px, 93% 0, 100% 4px, 99% 36%, 100% 68%, 98.5% calc(100% - 12px), 95% calc(100% - 3px), 88% calc(100% - 7px), 76% 100%, 63% calc(100% - 5px), 51% calc(100% - 1px), 39% calc(100% - 7px), 27% calc(100% - 2px), 14% calc(100% - 6px), 5% 100%, 0 calc(100% - 4px), 1.2% 62%, 0 31%);
+}
+.brec .brec__p:first-child { margin-top: 0; }
+.brec .brec__p:nth-child(odd) { transform: rotate(-1.1deg); width: 97%; }
+.brec .brec__p:nth-child(even) {
+  transform: rotate(.9deg);
+  background:
+    radial-gradient(circle at 0 0, rgba(38, 14, 20, .92) 0, rgba(110, 52, 48, .55) 14px, rgba(150, 110, 90, .22) 30px, transparent 50px),
+    repeating-linear-gradient(86deg, rgba(40, 28, 70, .05) 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 80% 90%, #e4e0ed, #cbc5da 70%, #bab2ce);
+  clip-path: polygon(0 2px, 9% 7px, 21% 1px, 33% 6px, 46% 0, 57% 5px, 69% 2px, 81% 7px, 91% 2px, 100% 6px, 98.8% 41%, 100% 73%, 99% 100%, 91% calc(100% - 6px), 80% calc(100% - 1px), 68% calc(100% - 7px), 55% calc(100% - 2px), 44% calc(100% - 6px), 31% 100%, 19% calc(100% - 5px), 8% calc(100% - 1px), 0 calc(100% - 7px), 1% 55%, 0 24%);
+}
+.brec .brec__cabecera { font: 900 30px / 1.1 'Playfair Display', Georgia, serif; text-transform: uppercase; letter-spacing: .02em; border-top: 3px double #17131f; border-bottom: 3px double #17131f; padding: 6px 0; }
+.brec .brec__titular { font: 900 23px / 1.18 'Playfair Display', Georgia, serif; }
+.brec .brec__titular--alto { font: 400 44px / 1 var(--burnthesky-ff-display), sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.brec .brec__bajada { margin-top: 6px; font: 400 12px / 1.5 'Poppins', sans-serif; color: #3d3750; }
+.brec .brec__fecha { display: inline-block; margin-bottom: 8px; padding: 2px 10px; background: #17131f; color: #e4e0ed; font: 400 11px / 1.6 'Special Elite', 'Courier New', monospace; letter-spacing: .08em; }
+.brec .brec__maq { font: 400 12.5px / 1.75 'Special Elite', 'Courier New', monospace; text-align: left; }
+.brec .brec__x { background: #17131f; color: transparent; user-select: none; padding: 0 2px; }
+.brec .brec__m { background: linear-gradient(transparent 52%, rgba(130, 100, 200, .45) 52% 92%, transparent 92%); }
+.brec .brec__sello { display: inline-block; margin-top: 8px; padding: 3px 12px; border: 3px double #5f4e8e; color: #5f4e8e; font: 700 13px / 1.4 var(--burnthesky-ff-display), sans-serif; letter-spacing: .22em; text-transform: uppercase; transform: rotate(-5deg); opacity: .85; }
+.brec img.brec__foto { display: block; width: 100%; max-width: 100%; height: 150px; margin: 0 0 8px; object-fit: cover; border: 0; border-radius: 0; filter: grayscale(1) contrast(1.25) brightness(.9); }
+
+/* banda para separar párrafos */
+.brec--banda { flex-direction: row; align-items: center; justify-content: center; max-width: 100%; margin: 22px auto; }
+.brec.brec--banda .brec__p { flex: 1 1 0; width: auto; min-width: 0; margin: 0 0 0 -8px; padding: 16px 18px; }
+.brec.brec--banda .brec__p:first-child { margin-left: 0; }
+.brec.brec--banda .brec__p--ancho { flex: 1.9 1 0; z-index: 1; }
+.brec--banda .brec__titular { font-size: 20px; }
+.brec--banda .brec__maq { font-size: 11px; line-height: 1.65; }
+@media (max-width: 700px) {
+  .brec--banda { flex-direction: column; }
+  .brec.brec--banda .brec__p, .brec.brec--banda .brec__p--ancho { flex: none; width: 100%; margin: -7px 0 0; }
+}
