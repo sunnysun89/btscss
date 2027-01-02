@@ -44,7 +44,7 @@
                     salen firmes sin tocar cada regla)
    · Inter ........ texto, etiquetas y campos
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;700&family=Poppins:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Caveat:wght@600&display=swap');
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
 
 
@@ -8669,3 +8669,10 @@ html[data-bts-tema="claro"] .post:has(.bguia, .btab) {
   .brec--banda { flex-direction: column; }
   .brec.brec--banda .brec__p, .brec.brec--banda .brec__p--ancho { flex: none; width: 100%; margin: -7px 0 0; }
 }
+
+/* 105b · recorte negro, anotación a mano y código binario */
+.brec .brec__p.brec__p--noche:nth-child(n) { color: #f1eef8; padding: 30px 22px 22px; background: radial-gradient(circle at 100% 0, rgba(150, 70, 50, .55), transparent 70px), repeating-linear-gradient(92deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 4px), radial-gradient(ellipse at 30% 20%, #2a2535, #0d0b12 75%); }
+.brec .brec__p--noche .brec__titular { font-size: 34px; text-align: left; }
+.brec .brec__p--noche .brec__bajada { color: #b9b2cc; text-align: right; }
+.brec .brec__mano { display: inline-block; margin-top: 8px; padding: 0 14px; font: 600 24px / 1.4 'Caveat', cursive; color: #5a3d9e; border: 2px solid rgba(110, 80, 180, .7); border-radius: 50% 46% 52% 44%; transform: rotate(-4deg); }
+.brec .brec__bin { font: 400 17px / 1.7 'Special Elite', 'Courier New', monospace; letter-spacing: .08em; word-spacing: .4em; }
